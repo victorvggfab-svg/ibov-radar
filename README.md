@@ -1,11 +1,11 @@
 # IBOV Radar — Guia de Publicação Automática (GitHub Pages + GitHub Actions)
 
-Este pacote contém tudo o que você precisa para colocar o **IBOV Radar** no ar 24h por dia, atualizando automaticamente os ativos do IBOVESPA com a API do Gemini, sem precisar deixar seu computador ligado.
+[Abrir o IBOV Radar](https://victorvggfab-svg.github.io/ibov-radar/). As abas de análise ordenam os ativos pela nota decrescente, com desempate pelo código. As seleções Top 15 mantêm a ordem do arquivo de dezembro de 2026.
 
 ## O que vem neste pacote
-- `index.html`: Interface web completa (já vem com 7 ativos de dez/2026 embutidos e carrega automaticamente `data/ibov_data.json` assim que publicado).
+- O painel importa os pareceres, traz busca e filtros, compara ações e FIIs e simula renda. O gráfico compara apenas ativos da mesma classe.
 - `ibov_pipeline.py`: Script Python que consulta B3 (`yfinance`), Banco Central (Selic/IPCA/Dólar), notícias RSS e gera o JSON estruturado via Gemini API.
-- `.github/workflows/atualizar.yml`: Robô agendado no GitHub Actions (roda toda sexta-feira às 18h BRT e também sob demanda).
+- O GitHub Actions separa as cotações dos pareceres gerados pelo Gemini.
 - `requirements.txt`: Lista de bibliotecas Python instaladas automaticamente pelo robô.
 - `data/ibov_data.json`: Arquivo onde as análises atualizadas ficam salvas.
 
@@ -37,7 +37,7 @@ Em **Settings → Pages → Source**, escolha **GitHub Actions**. O fluxo `publi
 
 ### 5. Escopo e atualização
 
-O agendamento de sexta-feira às 18h de Brasília usa `ibov` (76 ativos). Em **Actions → Atualizar Dados IBOV Radar → Run workflow**, escolha `top15` (padrão manual) ou `ibov`. Uma lista de códigos separados por espaços, como `PETR4 VALE3`, prevalece sobre a seleção. A atualização parcial preserva as demais análises. Confira a data individual e os erros no registro da execução, pois um resultado parcial também pode ser publicado.
+O fluxo Atualizar Dados IBOV Radar usa core (15 ações e 15 FIIs das seleções mensais) de hora em hora das 10h37 às 18h37 de Brasília. Às sextas, às 20h, usa ibov para revisar as 76 ações. São até 270 análises diárias mais 76 semanais, sujeitas à disponibilidade, quota e eventual cobrança do provedor. Falhas preservam os pareceres anteriores. Consulte a data em cada ficha. Em Actions → Atualizar Dados IBOV Radar → Run workflow, escolha core, top15, ibov, ifix15, ifix ou all. Para substituir a seleção, informe códigos separados por espaço e escolha auto, stock ou fii.
 
 O catálogo segue a lista fornecida em dezembro de 2026, com EMBJ3 para Embraer. A composição é fixa até a próxima revisão. A análise e o comparador oferecem filtros por categoria. O simulador agrupa os ativos no seletor.
 
@@ -61,4 +61,12 @@ O fluxo Mercado IBOV e FIIs roda todos os dias, de hora em hora entre 10h37 e 18
 
 O aplicativo busca a publicação ao abrir, ao reconectar e no minuto 47 de cada hora, das 10h47 às 18h47 de Brasília, enquanto ativo. Retoma a sincronização ao voltar ao primeiro plano. Sem rede usa os fechamentos já salvos. Um aparelho desconectado ou suspenso não recebe novas publicações. Os horários do GitHub Actions podem sofrer atrasos.
 
-O arquivo data/market.json contém os preços, variações, extremos e proventos disponíveis. A publicação agrega esses dados ao JSON do PWA. Variações usam preços de fechamento sem ajuste por dividendos, com referência na última sessão disponível até 30 ou 365 dias antes. O DY histórico soma as distribuições registradas nos últimos 365 dias e divide pelo preço. Os retornos projetados recalculam o potencial até os alvos originais, mantendo o valor projetado de proventos por unidade. Os pareceres e fundamentos não são gerados a cada consulta. O fluxo semanal de IA cobre apenas ações. Os três pareceres de FIIs continuam manuais.
+O arquivo data/market.json contém os preços, variações, extremos e proventos disponíveis. A publicação agrega esses dados ao JSON do PWA. Variações usam preços de fechamento sem ajuste por dividendos, com referência na última sessão disponível até 30 ou 365 dias antes. O DY histórico soma as distribuições registradas nos últimos 365 dias e divide pelo preço. Os retornos projetados recalculam o potencial até os alvos originais, mantendo o valor projetado de proventos por unidade. Os pareceres e fundamentos não são gerados a cada consulta.
+
+## Notas dos fundos
+
+O catálogo contém 99 códigos. KISU11 e SNFF11 estão em liquidação e ficam sem nota. Cada fundo com dados suficientes recebe uma nota de mercado. Para cada indicador, o cálculo usa 10 × (quantidade de resultados piores + metade dos demais empatados) / (quantidade de registros válidos − 1). A média simples exige pelo menos cinco indicadores e é arredondada a uma casa decimal.
+
+Entram DY e variação da cota em 12 meses, meses com distribuição nos 12 meses civis anteriores, mediana do volume financeiro de 60 pregões, volatilidade anualizada e queda máxima. Menor volatilidade e quedas menos profundas favorecem a nota. O comparativo inclui segmentos diferentes. A nota não considera o risco de crédito nem a qualidade da gestão.
+
+Os 15 pareceres incorporados ao painel podem ser atualizados pela automação. A nota do parecer permanece separada da classificação quantitativa. Nas fichas exclusivamente quantitativas, as simulações de ±10% na cota repetem o DY passado apenas para mostrar a sensibilidade do resultado.
