@@ -138,11 +138,35 @@
     </div>
   </div>
 
+  <!-- Last Update & Auto-Refresh Schedule Bar -->
+  <div id="update-status-bar" class="bg-emerald-50 dark:bg-slate-900/90 border-b border-emerald-200/80 dark:border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-700 dark:text-slate-200">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-800 dark:text-emerald-300">
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+          <span>Última coleta de preços</span>
+        </span>
+        <strong id="last-update-time" class="text-slate-900 dark:text-white">Carregando…</strong>
+        <span id="last-update-source" class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300">Base embutida</span>
+        <span id="last-update-coverage" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600 dark:text-slate-400">
+        <span class="inline-flex items-center gap-1">
+          <i data-lucide="refresh-cw" class="w-3 h-3 text-emerald-600 dark:text-emerald-400"></i>
+          <span>Coletas <strong class="text-slate-800 dark:text-slate-200">10h37–18h37, de hora em hora</strong></span>
+        </span>
+        <span>•</span>
+        <span>Próxima janela <strong id="next-update-time" class="text-emerald-700 dark:text-emerald-400">calculando...</strong></span>
+      </div>
+      <div role="status" id="sync-state" class="w-full text-[11px] text-slate-600 dark:text-slate-300"></div>
+    </div>
+  </div>
+
   <!-- Main Content -->
   <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
 
     <!-- ==================== VIEW 1: ANÁLISE DE ATIVO ==================== -->
-    <div role="status" id="sync-state" class="text-xs font-medium mb-3 text-slate-600 dark:text-slate-300">Carregando a base…</div>
+
     <dialog id="install-guide" class="rounded-2xl max-w-sm w-11/12 p-6 m-auto bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 backdrop:bg-slate-900/60">
       <h2 class="font-bold text-lg">Instalar IBOV Radar</h2>
       <p class="text-sm my-4"><b>iPhone e iPad</b><br>No Safari, toque em Compartilhar → Adicionar à Tela de Início. Ative “Abrir como App da Web”, se aparecer, e toque em Adicionar.</p>
@@ -2098,8 +2122,12 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
     }
 
     function exportCurrentJson() {
+      const exported=new Date().toISOString();
       const bundle = {
-        updated_at: new Date().toISOString(),
+        updated_at: exported,
+        updated_at_brt: formatBrtFromIso(exported),
+        schedule: scheduleText,
+        market_checked_at: market?.checked || null,
         stocks: STOCKS, fiis: FIIS, market
       };
       const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
@@ -2922,16 +2950,58 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
       v.buyStatus=price<asset.buyMin?'Abaixo da faixa':price>asset.buyMax?'Acima da faixa':'Dentro da faixa';
       return v;
     }
+    // ==================== LAST UPDATE & SCHEDULE STATUS ====================
+    function formatBrtFromIso(isoStr) {
+      if (!isoStr) return null;
+      const dt = new Date(String(isoStr).replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC$/, '$1T$2:00Z'));
+      if (Number.isNaN(dt.getTime())) return null;
+      try {
+        const datePart = new Intl.DateTimeFormat('pt-BR', {
+          timeZone: 'America/Sao_Paulo',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        }).format(dt);
+        const timePart = new Intl.DateTimeFormat('pt-BR', {
+          timeZone: 'America/Sao_Paulo',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(dt).replace(':', 'h');
+        return `${datePart} às ${timePart} (BRT)`;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const scheduleText='Diária, a cada hora, das 10h37 às 18h37 (BRT)';
+    let importedAt='';
+    function nextSlot(now,minute){
+      const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).format(now).split(':').map(Number);
+      const mins=parts[0]*60+parts[1];
+      let next=10*60+minute;
+      while(next<=mins)next+=60;
+      if(next>18*60+minute)next=24*60+10*60+minute;
+      return {label:(next>=1440?'Amanhã':'Hoje')+' às '+Math.floor(next%1440/60)+'h'+minute+' (BRT)',
+              wait:(next-mins)*60000-now.getSeconds()*1000-now.getMilliseconds()};
+    }
+    function refreshWindow(){
+      byId('next-update-time').textContent=nextSlot(new Date(),37).label;
+    }
     function showSync(){
-      const stampTime=market?.checked ? new Date(market.checked).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})+' BRT':baseTime;
+      refreshWindow();
       const quotes=rows();
       const lastDay=Object.values(quotes).map(x=>x.day).sort().pop();
-      const coverage=market ? catalog.filter(k=>quotes[k]).length+' ações e '+IFIX_CATALOG.filter(x=>quotes[x.ticker]).length+' FIIs com preço' : '';
-      byId('sync-state').textContent=baseTime ? [
-        offline()?'Base salva no dispositivo • fechamento '+(lastDay?brDay(lastDay):'indisponível'):'Coleta horária • preços sujeitos a atraso',
-        'Consulta '+stampTime,coverage,market?.missing?.length?'Sem atualização em '+market.missing.length+' ativos':'',
-        offlineReady?'Disponível offline':''
-      ].filter(Boolean).join(' · ') : 'Sem base sincronizada. Exibindo exemplos.';
+      const coverage=market ? catalog.filter(k=>quotes[k]).length+' ações e '+IFIX_CATALOG.filter(x=>quotes[x.ticker]).length+' FIIs com preço' : 'Sem preços sincronizados';
+      byId('last-update-time').textContent=formatBrtFromIso(market?.checked)||'Sem registro de coleta';
+      byId('last-update-source').textContent=!market?'Base embutida':offline()?'Cópia local':'Automática • Yahoo Finance';
+      byId('last-update-coverage').textContent=coverage+' · '+Object.keys(STOCKS).length+' análises de ações e '+Object.keys(FIIS).length+' de FIIs';
+      byId('sync-state').textContent=[
+        baseTime?(offline()?'Base salva no dispositivo • fechamento '+(lastDay?brDay(lastDay):'indisponível'):'Coleta horária • preços sujeitos a atraso'):'Sem base sincronizada. Exibindo exemplos.',
+        market?.missing?.length?'Sem atualização em '+market.missing.length+' ativos':'',
+        offlineReady?'Disponível offline':'',
+        importedAt?'Análises importadas manualmente • '+importedAt:''
+      ].filter(Boolean).join(' · ');
     }
     function repaintMarket(){
       showSync();
@@ -2948,10 +3018,8 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
       }else failures=0;
     }
     function scheduleSync(){
-      const now=new Date(), next=new Date(now);
-      next.setMinutes(47,0,0);
-      if(next<=now)next.setHours(next.getHours()+1);
-      setTimeout(()=>{if(navigator.onLine)autoLoadHostedData();scheduleSync()},next-now);
+      const slot=nextSlot(new Date(),47);
+      setTimeout(()=>{if(navigator.onLine)autoLoadHostedData();scheduleSync()},slot.wait);
     }
     function setupInstall(){
       const btn=byId('install-app');
@@ -2968,7 +3036,10 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
       };
       window.addEventListener('offline',repaintMarket);
       scheduleSync();
+      refreshWindow();
+      setInterval(refreshWindow,30000);
       document.addEventListener('visibilitychange',()=>{
+        if(!document.hidden)refreshWindow();
         if(!document.hidden && navigator.onLine && (localData||Date.now()-lastSync>300000))autoLoadHostedData();
       });
       window.addEventListener('online',()=>{
@@ -3025,6 +3096,10 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
           try {
             const parsed = JSON.parse(String(reader.result || '{}'));
             const count = mergeImportedJson(parsed);
+            if(count>0){
+              importedAt=formatBrtFromIso(parsed.updated_at)||String(parsed.updated_at_brt||formatBrtFromIso(new Date().toISOString()));
+              showSync();
+            }
             if (count > 0) showToast(`${count} ativo(s) importado(s) com sucesso!`);
           } catch (err) {
             showToast('Erro ao ler o arquivo JSON.');
@@ -3134,6 +3209,7 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
+      showSync();
       autoLoadHostedData();
     }
     // ==================== AUTO-LOAD HOSTED JSON (GITHUB PAGES / VERCEL) ====================
