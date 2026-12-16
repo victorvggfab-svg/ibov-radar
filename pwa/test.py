@@ -33,6 +33,11 @@ try:
         data=json.loads((root/'data/ibov_data.json').read_text())
         if 'market' in data:
             close=data['market']['close']
+            assert page.inner_text('#last-update-source')=='Cópia local'
+            assert 'BRT' in page.inner_text('#last-update-time')
+            assert 'h37 (BRT)' in page.inner_text('#next-update-time')
+            assert 'análises de ações' in page.inner_text('#last-update-coverage')
+            saved_time=page.inner_text('#last-update-time')
             assert 'fechamento' in page.inner_text('#sync-state')
             if 'HGLG11' in close:
                 quote=close['HGLG11']
@@ -61,6 +66,8 @@ try:
                 assert page.inner_text('#stock-price')==fmt(close['WEGE3']['price'])
             ctx.set_offline(False)
             page.wait_for_function("document.querySelector('#sync-state').textContent.includes('Coleta horária')")
+            assert 'Automática' in page.inner_text('#last-update-source')
+            assert saved_time==page.inner_text('#last-update-time')
             if 'WEGE3' in data['market']['live']:
                 assert page.inner_text('#stock-price')==fmt(data['market']['live']['WEGE3']['price'])
             page.click('[data-tab=fiis]')
