@@ -30,8 +30,17 @@ try:
         page.click('[data-tab=fiis]')
         assert page.locator('#ifix-catalog-tbody tr').count()==99
         assert page.locator('[data-select-fii]').count()==3
-        assert page.inner_text('#fii-sim-cotas')=='175 cotas'
-        assert '204,75' in page.inner_text('#fii-sim-monthly')
+        data=json.loads((root/'data/ibov_data.json').read_text())
+        if 'market' in data:
+            close=data['market']['close']
+            assert 'fechamento' in page.inner_text('#sync-state')
+            if 'HGLG11' in close:
+                quote=close['HGLG11']
+                qty=int(25000/quote['price'])
+                assert page.inner_text('#fii-sim-cotas')==f'{qty} cotas'
+                assert f"{qty*quote.get('lastDiv',1.17):.2f}".replace('.',',') in page.inner_text('#fii-sim-monthly')
+            assert page.locator('#ifix-catalog-tbody tr').first.locator('td').count()>=9
+
         page.click('[data-fii-cat=Papel]')
         assert page.inner_text('#fii-ticker')=='KNCR11'
         page.fill('#ifix-catalog-search','XPML11')
@@ -44,6 +53,19 @@ try:
         assert 'HGLG11' in page.inner_text('#agent-json-text')
         page.click('[data-tab=analise]')
         assert page.locator('#stock-ticker').is_visible()
+        if 'market' in data:
+            fmt=lambda price:f'R$ {price:.2f}'.replace('.',',')
+            if 'WEGE3' in close:
+                page.select_option('#category',index=0)
+                page.fill('#ticker-search','WEGE3')
+                assert page.inner_text('#stock-price')==fmt(close['WEGE3']['price'])
+            ctx.set_offline(False)
+            page.wait_for_function("document.querySelector('#sync-state').textContent.includes('Coleta horária')")
+            if 'WEGE3' in data['market']['live']:
+                assert page.inner_text('#stock-price')==fmt(data['market']['live']['WEGE3']['price'])
+            page.click('[data-tab=fiis]')
+            if 'HGLG11' in data['market']['live']:
+                assert page.inner_text('#fii-price')==fmt(data['market']['live']['HGLG11']['price'])
         print(f'OK offline: {n} ativos, categorias, comparador e simulador')
         browser.close()
 finally:
