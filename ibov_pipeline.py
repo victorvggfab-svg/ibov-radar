@@ -366,13 +366,15 @@ def run_pipeline(tickers: list[str], output_path: Path, model_name: str, delay: 
         try:
             market_data = fetch_stock_market_data(tk)
             news = fetch_recent_news(tk, market_data["name"])
-            analysis = analyze_with_gemini(
-                client=client,
-                macro_data=macro_data,
-                stock_data=market_data,
-                news_list=news,
-                model_name=model_name,
-            )
+            for attempt in range(4):
+                try:
+                    analysis = analyze_with_gemini(client, macro_data, market_data, news, model_name)
+                    break
+                except Exception as exc:
+                    if getattr(exc, "code", None) not in (500, 502, 503, 504) or attempt == 3:
+                        raise
+                    time.sleep(5 * 2**attempt)
+            analysis.update(ticker=tk, price=market_data["price"], database=market_data["last_date"])
             db["stocks"][tk] = analysis
             # Salva após cada ativo para não perder progresso em execuções longas
             output_path.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
