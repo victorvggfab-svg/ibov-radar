@@ -430,7 +430,7 @@
           <div>
             <div class="flex items-center gap-2">
               <i data-lucide="layers" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
-              <h2 class="text-base font-bold text-slate-900 dark:text-white">Carteira Oficial do IBOVESPA (76 Ações — Dez/2026)</h2>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">Catálogo de ações (76 Ações — Dez/2026)</h2>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Clique em qualquer um dos 76 ativos para abrir sua análise acima. <strong id="ibov-catalog-count" class="text-emerald-600 dark:text-emerald-400">76</strong> ativos exibidos.</p>
           </div>
@@ -471,14 +471,13 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Ranking Mensal • Dezembro/2026</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Selic 13,75% • Dólar R$ 5,77 • PIB 27E 0,70%</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-2">TOP 15 Ações do IBOVESPA para o Mês</h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Seleção baseada nos 6 pilares fundamentalistas, balanços do 3T26 e posicionamento frente ao cenário macro (priorizando qualidade de balanço, ROE elevado, proteção cambial, seguradoras/bancos beneficiados pela Selic e utilities descontadas).</p>
+<p class="text-xs text-slate-500">Seleção do arquivo de dezembro de 2026. A ordem original é fixa. Consulte a aba de análise para ver a classificação por nota atualizada.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <select id="top-acoes-sort" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100">
-              <option value="rank">Ordenar: Ranking Fundamentalista</option>
+              <option value="rank">Ordenar: Ordem do arquivo</option>
               <option value="totalReturn">Ordenar: Maior Retorno Total Base</option>
               <option value="dy">Ordenar: Maior Dividend Yield Est.</option>
             </select>
@@ -618,7 +617,7 @@
 
             <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/80 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
               <div>
-                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Nota FII</p>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Nota de mercado</p>
                 <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 leading-tight"><span id="fii-score">8,8</span><span class="text-sm font-medium text-slate-400">/10</span></p>
               </div>
             </div>
@@ -660,7 +659,7 @@
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Renda Isenta &amp; Total</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Rendimentos e retorno</span>
             <i data-lucide="coins" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
           </div>
           <p id="fii-kpi-dy" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">DY 9,4% a.a.</p>
@@ -701,12 +700,13 @@
         </div>
       </div>
 
+      <details id="original-report" class="p-4 rounded-xl bg-white dark:bg-slate-900 text-sm"><summary class="font-bold cursor-pointer">Parecer original e critérios fundamentalistas</summary><div id="original-body" class="mt-3 space-y-2"></div></details>
       <!-- 6 FII Pillars: Radar Chart + Detailed Cards -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <i data-lucide="radar" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Diagnóstico Específico de FIIs (6 Pilares IFIX)</h2>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Indicadores de mercado do fundo</h2>
           </div>
           <span class="text-xs text-slate-500 dark:text-slate-400">Critérios dedicados para fundos imobiliários (0 a 10)</span>
         </div>
@@ -844,9 +844,9 @@
           <div>
             <div class="flex items-center gap-2">
               <i data-lucide="layers" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-              <h2 class="text-base font-bold text-slate-900 dark:text-white">Carteira Oficial do IFIX — 99 FIIs por Categoria (Dez/2026)</h2>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">Catálogo do arquivo — 99 FIIs por Categoria (Dez/2026)</h2>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">FIIs não integram o IBOVESPA; este é o universo oficial do IFIX na B3. Clique em um fundo analisado para abrir ou copie o comando do <code>ibov_pipeline.py</code>.</p>
+<p class="text-xs text-slate-500">Escolha um fundo para abrir a análise. Os fundos em liquidação ficam no fim da lista.</p>
           </div>
           <div class="relative w-full lg:w-64 shrink-0">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -890,14 +890,13 @@
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Ranking Mensal • Dezembro/2026</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">IFIX 3.471 pts • Selic 13,75% • NTN-B 2037 IPCA+7,35%</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-2">TOP 15 FIIs do IFIX para o Mês</h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Seleção estratégica barbell para dezembro/2026: combina CRIs High Grade (CDI+ e IPCA+) entregando 12,3% a 14,5% de DY isento de IR com fundos de Tijolo e Renda Urbana líderes negociando com 10% a 19% de desconto sobre o valor patrimonial (P/VP).</p>
+<p class="text-xs text-slate-500">Seleção do arquivo de dezembro de 2026. A ordem original é fixa. Consulte a aba de análise para ver a classificação por nota atualizada.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <select id="top-fiis-sort" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100">
-              <option value="rank">Ordenar: Ranking Fundamentalista</option>
+              <option value="rank">Ordenar: Ordem do arquivo</option>
               <option value="dy">Ordenar: Maior DY 12M (Isento)</option>
               <option value="pvp">Ordenar: Menor P/VP (Maior Desconto)</option>
               <option value="totalReturn">Ordenar: Maior Retorno Total Base</option>
@@ -1015,7 +1014,7 @@
 
       <!-- 6-Pillar Radar Comparison -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white">Comparação dos 6 Pilares Fundamentalistas</h3>
+<h3 id="comparison-title" class="font-semibold">Comparação por indicadores</h3>
         <div class="relative h-80">
           <canvas id="compare-radar-chart"></canvas>
         </div>
@@ -5312,7 +5311,7 @@ isFull:getFiiForView(x.ticker).overallScore!=null,
         { label: 'Cotação Atual', fn: (s) => s.price !== null ? `<strong>${fmtBRL(s.price)}</strong>` : '<span class="text-slate-400">—</span>' },
         { label: 'Variação 12M', fn: (s) => s.var12m !== null ? `<span class="${s.var12m >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'} font-semibold">${fmtPct(s.var12m)}</span>` : '—' },
         { label: 'Nota Geral (0–10)', fn: (s) => s.overallScore !== null ? `<strong class="text-emerald-600 dark:text-emerald-400">${s.overallScore.toFixed(1).replace('.', ',')}</strong>` : '—' },
-        { label: hasFiis && !hasStocks ? 'Liquidez / Peso IFIX' : (isMixed ? 'P/L (Ação) ou Peso (FII)' : 'P/L (12M)'), fn: (s) => extractCompareMetric(s, 'pl') },
+        { label: hasFiis && !hasStocks ? 'Liquidez / Peso IFIX' : (isMixed ? 'P/L (Ação) ou Liquidez (FII)' : 'P/L (12M)'), fn: (s) => extractCompareMetric(s, 'pl') },
         { label: 'P/VP', fn: (s) => extractCompareMetric(s, 'pvp') },
         { label: hasFiis && !hasStocks ? 'Destaque Operacional' : (isMixed ? 'ROE (Ação) ou Operacional (FII)' : 'ROE / ROIC'), fn: (s) => extractCompareMetric(s, 'roe') },
         { label: 'Dividend Yield (12M)', fn: (s) => extractCompareMetric(s, 'dy') },
@@ -5366,9 +5365,12 @@ state.stockCategory='Todos';state.searchQuery=byId('ticker-search').value='';
       const colors = getChartColors();
       const canvas = document.getElementById('compare-radar-chart');
       if (compareChart) compareChart.destroy();
-      const radarLabels = isMixed
-        ? ['Pilar 1 (Qualidade/Saúde)', 'Pilar 2 (Rentab./Vacância)', 'Pilar 3 (Aloc./Renda)', 'Pilar 4 (Moat/Liquidez)', 'Pilar 5 (Governança)', 'Pilar 6 (Valuation)']
-        : list[0].pillars.map((p) => p.name);
+      compareChart=null;
+      const comparable=!isMixed&&list.length>0&&list.every(x=>x.overallScore!=null&&x.pillars.length===6);
+      canvas.parentElement.hidden=!comparable;
+      byId('comparison-title').textContent=comparable?'Comparação por indicadores':isMixed?'As ações têm nota fundamentalista e os FIIs têm nota de mercado. Para comparar os seis indicadores no gráfico, selecione ativos de uma mesma classe.':'Selecione ativos com seis indicadores disponíveis.';
+      if(!comparable)return;
+      const radarLabels=list[0].pillars.map(p=>p.name);
 
       compareChart = new Chart(canvas, {
         type: 'radar',
@@ -5626,6 +5628,12 @@ byId('criteria').textContent=method;
       const f = getFiiForView(state.selectedFii);
       if (!f) return;
 
+      const original=FIIS[f.ticker];
+      byId('original-report').hidden=!original;
+      byId('original-body').replaceChildren();
+      if(original)for(const line of [original.database+' • Nota original '+original.overallScore+'/10',original.summary,...original.pillars.map(p=>p.name+' • '+p.score+'/10 — '+p.detail),...original.multiples.map(m=>m.label+' • '+m.value)]){
+        const par=document.createElement('p');par.textContent=line;byId('original-body').append(par);
+      }
       const fiiCatBanner = document.getElementById('fii-catalog-banner');
       if (fiiCatBanner) fiiCatBanner.classList.toggle('hidden', !f.isCatalogOnly);
 
@@ -5776,11 +5784,11 @@ byId('criteria').textContent=method;
       }
 
       tbody.innerHTML = filtered.map((item) => {
-const loaded=getFiiForView(item.ticker).overallScore!=null;
+const loaded=getFiiForView(item.ticker).overallScore!=null||inactive.has(item.ticker);
         const isCurrent = loaded && state.selectedFii === item.ticker;
         const isSelected = state.selectedFii === item.ticker;
         const actionBtn = `<div class="inline-flex items-center gap-1.5">
-          <button type="button" data-open-fii="${item.ticker}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${isSelected ? 'bg-indigo-600 text-white' : (loaded ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-200' : 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100')} transition">${isSelected ? 'Aberto' : (loaded ? 'Abrir Análise' : 'Analisar')}</button>
+          <button type="button" data-open-fii="${item.ticker}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${isSelected ? 'bg-indigo-600 text-white' : (loaded ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-200' : 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100')} transition">${inactive.has(item.ticker)?'Em liquidação':isSelected ? 'Aberto' : (loaded ? 'Abrir Análise' : 'Analisar')}</button>
           ${!loaded ? `<button type="button" data-copy-fii-cmd="${item.ticker}" class="px-2 py-1 rounded-lg text-[10px] font-medium border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">CLI</button>` : ''}
         </div>`;
         return `
