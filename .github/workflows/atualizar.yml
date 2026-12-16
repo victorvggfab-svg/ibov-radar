@@ -6,8 +6,16 @@ on:
     - cron: '0 21 * * 5'
   workflow_dispatch:
     inputs:
+      preset:
+        description: 'Preset de ativos (top15 = 15 principais | ibov = todos os 76 ativos do IBOVESPA)'
+        required: false
+        default: 'top15'
+        type: choice
+        options:
+          - top15
+          - ibov
       tickers:
-        description: 'Tickers separados por espaço (deixe em branco para rodar os 15 principais do IBOVESPA)'
+        description: 'Opcional: tickers específicos separados por espaço (sobrescreve o preset)'
         required: false
         default: ''
 
@@ -36,6 +44,7 @@ jobs:
       - name: Coletar dados da B3/BCB e gerar análises com Gemini
         env:
           PYTHONUNBUFFERED: "1"
+          PRESET: ${{ inputs.preset || 'ibov' }}
           TICKERS: ${{ github.event.inputs.tickers }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
@@ -44,7 +53,7 @@ jobs:
             read -ra symbols <<< "$TICKERS"
             python ibov_pipeline.py --tickers "${symbols[@]}" --output data/ibov_data.json
           else
-            python ibov_pipeline.py --preset top15 --output data/ibov_data.json
+            python ibov_pipeline.py --preset "$PRESET" --output data/ibov_data.json
           fi
 
       - name: Salvar data/ibov_data.json atualizado no repositório
