@@ -1,0 +1,34 @@
+name: Documentos dos FIIs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [fundos.py, .github/workflows/fundos.yml]
+  schedule:
+    - cron: '15 22 * * *'
+permissions:
+  contents: write
+concurrency: documentos-fii
+jobs:
+  fundos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pypdf
+      - run: python -u fundos.py
+      - name: Atualizar documentos
+        run: |
+          test -f data/fundos.json || exit 0
+          git config user.name "IBOV Radar Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/fundos.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza informes e fatos dos FIIs"
+          git pull --rebase origin main
+          git push origin HEAD:main
