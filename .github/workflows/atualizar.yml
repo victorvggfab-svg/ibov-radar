@@ -5,7 +5,11 @@ on:
     # Executa diariamente, a cada hora, das 10h37 às 18h37 (Horário de Brasília, UTC-3)
     # Equivalente em UTC: 13:37, 14:37, 15:37, 16:37, 17:37, 18:37, 19:37, 20:37 e 21:37
     - cron: '37 13-21 * * *'
+    - cron: '45 22 * * *'
     - cron: '0 23 * * 5'
+  push:
+    branches: [main]
+    paths: [.github/workflows/atualizar.yml]
   workflow_dispatch:
     inputs:
       preset:
@@ -14,6 +18,7 @@ on:
         default: 'core'
         type: choice
         options:
+          - lote
           - core
           - top15
           - ibov
@@ -55,7 +60,7 @@ jobs:
       - name: Coletar dados da B3/BCB e gerar análises com Gemini
         env:
           PYTHONUNBUFFERED: "1"
-          PRESET: ${{ inputs.preset || (github.event.schedule == '0 23 * * 5' && 'ibov') || 'core' }}
+          PRESET: ${{ inputs.preset || (github.event.schedule == '0 23 * * 5' && 'ibov') || (github.event.schedule == '37 13-21 * * *' && 'top15') || 'lote' }}
           ASSET_TYPE: ${{ inputs.asset_type || 'auto' }}
           TICKERS: ${{ github.event.inputs.tickers }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
