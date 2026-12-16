@@ -31,20 +31,26 @@ Este pacote contém tudo o que você precisa para colocar o **IBOV Radar** no ar
    - **Secret**: cole sua chave do Google AI Studio.
 4. Clique em **Add secret**. *(Opcional: se tiver conta na brapi.dev, adicione também `BRAPI_TOKEN`).*
 
-### 4. Publique o site gratuitamente (GitHub Pages ou Vercel)
-- **Pelo GitHub Pages (mais rápido)**:
-  1. Em **Settings → Pages**, em *Build and deployment → Source*, selecione **Deploy from a branch**.
-  2. Em *Branch*, escolha **main** e pasta **/ (root)** e clique em **Save**.
-  3. Em 1 a 2 minutos, o GitHub exibirá o link público do seu site (`https://seu-usuario.github.io/ibov-radar/`).
-- **Ou pela Vercel**:
-  1. Acesse [vercel.com](https://vercel.com), conecte sua conta GitHub, importe o repositório `ibov-radar` e clique em **Deploy**.
+### 4. Publicação no GitHub Pages
 
-### 5. Execute a primeira atualização manual
-1. No repositório do GitHub, clique na aba **Actions**.
-2. No menu lateral, clique em **Atualizar Dados IBOV Radar**.
-3. Clique no botão **Run workflow** (você pode deixar em branco para atualizar os 15 principais ativos do IBOVESPA ou digitar tickers específicos, como `PETR4 VALE3 ITUB4 WEGE3 SUZB3`).
-4. Assim que o check verde aparecer, recarregue o link do seu site: os novos ativos estarão carregados automaticamente!
+Em **Settings → Pages → Source**, escolha **GitHub Actions**. O fluxo `publicar.yml` publica o painel e o JSON após cada atualização bem-sucedida ou alteração do site na branch main.
 
----
+### 5. Escopo e atualização
+
+O agendamento de sexta-feira às 18h de Brasília usa `ibov` (76 ativos). Em **Actions → Atualizar Dados IBOV Radar → Run workflow**, escolha `top15` (padrão manual) ou `ibov`. Uma lista de códigos separados por espaços, como `PETR4 VALE3`, prevalece sobre a seleção. A atualização parcial preserva as demais análises. Confira a data individual e os erros no registro da execução, pois um resultado parcial também pode ser publicado.
+
+O catálogo segue a lista fornecida em dezembro de 2026, com EMBJ3 para Embraer. A composição é fixa até a próxima revisão. A análise e o comparador oferecem filtros por categoria. O simulador agrupa os ativos no seletor.
+
+| Categoria | Ativos | Códigos |
+|---|---:|---|
+| Bancos, Serviços Financeiros e Seguros | 11 | ITUB4, BBDC4, BBDC3, BPAC11, BBAS3, SANB11, B3SA3, ITSA4, BBSE3, CXSE3, PSSA3 |
+| Energia Elétrica e Saneamento | 13 | AXIA3, ENEV3, EQTL3, CPLE3, CMIG4, ENGI11, EGIE3, ISAE4, TAEE11, CPFE3, AURE3, SBSP3, CSMG3 |
+| Petróleo, Gás, Biocombustíveis e Distribuição | 7 | PETR4, PETR3, PRIO3, BRAV3, VBBR3, UGPA3, CSAN3 |
+| Mineração, Siderurgia e Papel & Celulose | 9 | VALE3, CMIN3, BRAP4, GGBR4, GOAU4, CSNA3, USIM5, SUZB3, KLBN11 |
+| Indústria, Bens de Capital, Logística e Mobilidade | 7 | WEGE3, EMBJ3, POMO4, RENT3, RAIL3, MOTV3, VAMO3 |
+| Varejo, Consumo, Alimentos e Bebidas | 11 | ABEV3, MBRF3, BEEF3, RADL3, ASAI3, LREN3, NATU3, VIVA3, AZZA3, MGLU3, CEAB3 |
+| Construção Civil e Shoppings | 8 | CYRE3, CURY3, TEND3, DIRR3, MRVE3, ALOS3, MULT3, IGTI11 |
+| Saúde, Bem-Estar e Educação | 7 | RDOR3, FLRY3, HYPE3, HAPV3, SMFT3, COGN3, YDUQ3 |
+| Telecomunicações e Tecnologia | 3 | VIVT3, TIMS3, TOTS3 |
 
 *Aviso Legal: Projeto de caráter estritamente informativo e educacional. Não constitui recomendação oficial de compra ou venda de valores mobiliários nos termos da Resolução CVM nº 20/2021.*
