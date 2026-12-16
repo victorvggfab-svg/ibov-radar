@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       preset:
-        description: 'Preset (core = 15 ações + 15 FIIs | top15 | ibov = 76 ações | ifix15 | ifix = 99 FIIs | all = 175 ativos)'
+        description: 'Preset (pendentes = FIIs sem parecer | lote = revisão diária | core = 15 ações + 15 FIIs | top15 | ibov = 76 ações | ifix15 | ifix = 99 FIIs | all = 175 ativos)'
         required: false
         default: 'core'
         type: choice
@@ -49,6 +49,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main
 
       - name: Configurar Python 3.11
         uses: actions/setup-python@v5
