@@ -44,6 +44,12 @@ try:
         print('OK fichas CVM',page.evaluate('Object.keys(filings).length'))
         count=page.evaluate('Object.keys(FIIS).length')
         print('OK pareceres distintos',count)
+        print('OK documentos',page.evaluate('Object.values(filings).filter(d=>d.docs?.length).length'))
+        page.fill('#fii-search','HGLG11')
+        assert page.locator('#filing a[href*="downloadDocumento"]').count()>0
+        page.fill('#fii-search','HCTR11')
+        if page.evaluate("getFiiForView('HCTR11').pvp===null"):
+            assert page.inner_text('#fii-kpi-target-price')=='—'
         assert page.evaluate('Object.values(reports).every(f=>f.pillars.length>=5 && f.scenarios.every(x=>Number.isFinite(x.price)))')
         assert page.evaluate('Object.values(reports).filter(f=>f.reference).every(f=>Math.abs(f.reference.target*f.reference.rate/100-f.reference.annual)<0.001)')
         page.fill('#fii-search','BBIG11')
