@@ -24,6 +24,7 @@ Exemplos de uso:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import sys
@@ -46,6 +47,104 @@ IBOV_TOP15 = [
     "WEGE3", "B3SA3", "ABEV3", "AXIA3", "RENT3",
     "SUZB3", "PRIO3", "BBSE3", "CXSE3", "RADL3",
 ]
+
+CATEGORIES = {
+  "Bancos, Serviços Financeiros e Seguros": [
+    "ITUB4",
+    "BBDC4",
+    "BBDC3",
+    "BPAC11",
+    "BBAS3",
+    "SANB11",
+    "B3SA3",
+    "ITSA4",
+    "BBSE3",
+    "CXSE3",
+    "PSSA3"
+  ],
+  "Energia Elétrica e Saneamento": [
+    "AXIA3",
+    "ENEV3",
+    "EQTL3",
+    "CPLE3",
+    "CMIG4",
+    "ENGI11",
+    "EGIE3",
+    "ISAE4",
+    "TAEE11",
+    "CPFE3",
+    "AURE3",
+    "SBSP3",
+    "CSMG3"
+  ],
+  "Petróleo, Gás, Biocombustíveis e Distribuição": [
+    "PETR4",
+    "PETR3",
+    "PRIO3",
+    "BRAV3",
+    "VBBR3",
+    "UGPA3",
+    "CSAN3"
+  ],
+  "Mineração, Siderurgia e Papel & Celulose": [
+    "VALE3",
+    "CMIN3",
+    "BRAP4",
+    "GGBR4",
+    "GOAU4",
+    "CSNA3",
+    "USIM5",
+    "SUZB3",
+    "KLBN11"
+  ],
+  "Indústria, Bens de Capital, Logística e Mobilidade": [
+    "WEGE3",
+    "EMBJ3",
+    "POMO4",
+    "RENT3",
+    "RAIL3",
+    "MOTV3",
+    "VAMO3"
+  ],
+  "Varejo, Consumo, Alimentos e Bebidas": [
+    "ABEV3",
+    "MBRF3",
+    "BEEF3",
+    "RADL3",
+    "ASAI3",
+    "LREN3",
+    "NATU3",
+    "VIVA3",
+    "AZZA3",
+    "MGLU3",
+    "CEAB3"
+  ],
+  "Construção Civil e Shoppings": [
+    "CYRE3",
+    "CURY3",
+    "TEND3",
+    "DIRR3",
+    "MRVE3",
+    "ALOS3",
+    "MULT3",
+    "IGTI11"
+  ],
+  "Saúde, Bem-Estar e Educação": [
+    "RDOR3",
+    "FLRY3",
+    "HYPE3",
+    "HAPV3",
+    "SMFT3",
+    "COGN3",
+    "YDUQ3"
+  ],
+  "Telecomunicações e Tecnologia": [
+    "VIVT3",
+    "TIMS3",
+    "TOTS3"
+  ]
+}
+IBOV_ALL = [tk for group in CATEGORIES.values() for tk in group]
 
 SYSTEM_PROMPT = """Você é um Analista de Investimentos Sênior (perfil CNPI / Gestor Long-Only) especializado em empresas listadas no IBOVESPA (B3).
 Sua missão é analisar o cenário macroeconômico brasileiro, os dados financeiros reais fornecidos e as notícias recentes de uma empresa para produzir um diagnóstico fundamentalista rigoroso nos 6 pilares:
@@ -359,37 +458,49 @@ def run_pipeline(tickers: list[str], output_path: Path, model_name: str, delay: 
     db["macro"] = macro_data
     db["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
+    def process(tk):
+        market_data = fetch_stock_market_data(tk)
+        news = fetch_recent_news(tk, market_data["name"])
+        for attempt in range(4):
+            try:
+                analysis = analyze_with_gemini(client, macro_data, market_data, news, model_name)
+                break
+            except Exception as exc:
+                if getattr(exc, "code", None) not in (500, 502, 503, 504) or attempt == 3:
+                    raise
+                time.sleep(5 * 2**attempt)
+        analysis.update(ticker=tk, price=market_data["price"], database=market_data["last_date"])
+        analysis["category"] = next((name for name, group in CATEGORIES.items() if tk in group), "Outros")
+        return analysis
+
     updated = 0
-    for idx, raw_ticker in enumerate(tickers, start=1):
-        tk = raw_ticker.upper().replace(".SA", "").strip()
-        print(f"[{idx}/{len(tickers)}] Processando {tk}...")
-        try:
-            market_data = fetch_stock_market_data(tk)
-            news = fetch_recent_news(tk, market_data["name"])
-            for attempt in range(4):
-                try:
-                    analysis = analyze_with_gemini(client, macro_data, market_data, news, model_name)
-                    break
-                except Exception as exc:
-                    if getattr(exc, "code", None) not in (500, 502, 503, 504) or attempt == 3:
-                        raise
-                    time.sleep(5 * 2**attempt)
-            analysis.update(ticker=tk, price=market_data["price"], database=market_data["last_date"])
-            db["stocks"][tk] = analysis
-            # Salva após cada ativo para não perder progresso em execuções longas
-            output_path.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
-            updated += 1
-            print(
-                f"   OK: {tk} | Cotação R$ {analysis['price']:.2f} | "
-                f"Nota {analysis['overallScore']:.1f} | Alvo R$ {analysis['targetPrice']:.2f} "
-                f"({analysis['verdictPersonal']})"
-            )
-        except Exception as exc:
-            print(f"   [ERRO] Falha ao processar {tk}: {exc}")
-
-        if idx < len(tickers) and delay > 0:
-            time.sleep(delay)
-
+    futures = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for idx, raw in enumerate(tickers):
+            tk = raw.upper().removesuffix(".SA").strip()
+            if idx and delay > 0:
+                time.sleep(delay)
+            futures[pool.submit(process, tk)] = tk
+        for future in as_completed(futures):
+            tk = futures[future]
+            try:
+                analysis = future.result()
+                db["stocks"][tk] = analysis
+                # Salva após cada ativo para não perder progresso em execuções longas
+                output_path.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+                updated += 1
+                print(
+                    f"   OK: {tk} | Cotação R$ {analysis['price']:.2f} | "
+                    f"Nota {analysis['overallScore']:.1f} | Alvo R$ {analysis['targetPrice']:.2f} "
+                    f"({analysis['verdictPersonal']})"
+                )
+            except Exception as exc:
+                print(f"   [ERRO] Falha ao processar {tk}: {exc}")
+    
+    for tk, row in db["stocks"].items():
+        row["category"] = next((name for name, group in CATEGORIES.items() if tk in group), "Outros")
+    if updated:
+        output_path.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
     if not updated:
         raise SystemExit("Nenhum ativo atualizado.")
     print(f"Ativos atualizados: {updated}/{len(tickers)}")
@@ -407,8 +518,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--preset",
-        choices=["top15"],
-        help="Usa a lista pré-configurada dos 15 papéis mais líquidos do IBOVESPA.",
+        choices=["top15", "ibov"],
+        help="Usa a lista dos 15 mais líquidos (top15) ou toda a carteira do IBOVESPA (ibov - 76 ativos).",
     )
     parser.add_argument(
         "--output",
@@ -431,7 +542,14 @@ def parse_args() -> argparse.Namespace:
 
 if __name__ == "__main__":
     args = parse_args()
-    selected = args.tickers or (IBOV_TOP15 if args.preset == "top15" else ["WEGE3", "BBSE3", "CXSE3"])
+    if args.tickers:
+        selected = args.tickers
+    elif args.preset == "ibov":
+        selected = IBOV_ALL
+    elif args.preset == "top15":
+        selected = IBOV_TOP15
+    else:
+        selected = ["WEGE3", "BBSE3", "CXSE3"]
     run_pipeline(
         tickers=selected,
         output_path=Path(args.output),
