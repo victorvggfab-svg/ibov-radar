@@ -9,6 +9,7 @@ android {
         versionCode 1
         versionName '1.0.0'
     }
+    if (System.getenv("UPLOAD_KEY")) {
     signingConfigs {
         upload {
             storeFile file(System.getenv('UPLOAD_KEY'))
@@ -18,4 +19,5 @@ android {
         }
     }
     buildTypes { release { signingConfig signingConfigs.upload } }
+    }
 }
