@@ -4567,7 +4567,11 @@ function enhance(f,d,q){
  }
  }
  }
- if(flag)note+=' Referência de renda suspensa até conferir a unidade de negociação.';
+ if(flag){
+ note+=' Referência de renda suspensa até conferir a unidade de negociação. Cenários do parecer exigem revisão.';
+ f.targetPrice=null;f.baseUpside=null;f.baseTotalReturn=null;f.buyZone='—';f.buyStatus='Em conferência';
+ f.verdictPersonal=f.verdictEdu='Em conferência';
+ }
  const analysis=flag?'P/VP em conferência. A diferença exige verificar eventos societários ou a unidade do informe.':`A cota está ${fmtPct(Math.abs(ratio-1)*100,false)} ${ratio<1?'abaixo':'acima'} do valor patrimonial de ${when}. A diferença pode refletir risco ou defasagem do laudo.`;
  const exposure=(d.CRI_CRA??d.CRI)>d.assets*.4?'A exposição a recebíveis exige acompanhar devedores, garantias e atrasos.':d.FII>d.assets*.4?'A carteira de fundos exige verificar sobreposição de ativos e taxas.':'Confira contratos, concentração de receita e custos de imóveis ociosos.';
  f.filing={parts,when,qtr,analysis,note,exposure};
@@ -4585,9 +4589,9 @@ function display(f){
  function add(txt,cls='text-sm',parent=el,tag='p'){
  const p=document.createElement(tag);p.className=cls;p.textContent=txt;parent.append(p);return p;
  }
- function link(txt,url){
+ function link(txt,url,parent=el){
  if(!/^https:\/\/(dados\.cvm\.gov\.br|news\.google\.com|fnet\.bmfbovespa\.com\.br|fnet\.b3\.com\.br)\//.test(url))return;
- const a=add(txt,'block text-xs text-indigo-600 dark:text-indigo-300 underline',el,'a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+ const a=add(txt,'block text-xs text-indigo-600 dark:text-indigo-300 underline',parent,'a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';
  }
  add('Fundamentos • '+f.ticker,'font-bold text-lg');
  add(`CVM ${when} · Entrega ${brDay(d.issued)} · CNPJ ${d.cnpj} · Gestão ${d.management} · Administrador ${d.admin}`,'text-xs text-slate-500');
@@ -4605,7 +4609,19 @@ function display(f){
  }
  link('Informe mensal da CVM · arquivo anual','https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_'+d.date.slice(0,4)+'.zip');
  if(d.quarter)link('Informe trimestral da CVM · arquivo anual','https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_'+d.quarter.slice(0,4)+'.zip');
- for(const item of d.docs||[])link(item.date+' · '+item.title,item.url);
+ add('Relatórios e fatos relevantes','font-semibold text-sm');
+ const docs=d.docs||[], report=docs.find(x=>/gerencial/i.test(x.title)),fact=docs.find(x=>/^fato relevante/i.test(x.title));
+ if(report){
+ link(report.date+' · Relatório gerencial mais recente',report.url);
+ add(d.pdf===report.url&&d.excerpt?.length?'Trechos extraídos para revisão. Consulte o PDF para ver o contexto completo.':'PDF localizado sem extração de trechos confirmada.','text-xs text-slate-500');
+ }else add('Sem relatório gerencial localizado na última consulta.','text-xs');
+ if(fact)link(fact.date+' · Fato relevante mais recente',fact.url);
+ const more=docs.filter(x=>x!==report&&x!==fact);
+ if(more.length){
+ const box=add('','space-y-2',el,'details');
+ add('Ver mais documentos ('+more.length+')','cursor-pointer text-xs font-semibold',box,'summary');
+ for(const item of more)link(item.date+' · '+item.title,item.url,box);
+ }
  add(d.docsCheck?'Consulta ao Fundos.NET em '+brDay(d.docsCheck):'Consulta automática ao Fundos.NET pendente. Confira fatos relevantes e relatórios gerenciais na fonte.','text-xs text-slate-500');
  link('Consultar documentos no Fundos.NET','https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM?cnpjFundo='+encodeURIComponent(d.cnpj));
  add(FIIS[f.ticker]?.reviewDate?'Parecer gerado por IA em '+brDay(FIIS[f.ticker].reviewDate):FIIS[f.ticker]?'Parecer do arquivo original. Revisão semanal pendente.':'Ficha calculada com dados públicos. Parecer de IA pendente.','text-xs font-semibold');
