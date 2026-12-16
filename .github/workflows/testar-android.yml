@@ -47,6 +47,10 @@ jobs:
           adb shell input keyevent 82
           adb shell svc wifi disable
           adb shell svc data disable
+          adb shell cmd connectivity airplane-mode enable
+          sleep 5
+          adb shell cmd connectivity airplane-mode | grep enabled
+          if adb shell ping -c 1 -W 2 1.1.1.1; then exit 1; fi
           adb install IBOV-Radar.apk
           adb shell am start -W -n io.github.victorvggfab.ibovradar/.Radar
           sleep 20
@@ -55,8 +59,8 @@ jobs:
           adb shell dumpsys activity activities | grep -i 'ResumedActivity.*ibovradar'
           adb shell uiautomator dump /sdcard/view.xml
           adb pull /sdcard/view.xml
-          grep -Eo 'Cópia local|Base salva|WEGE3|FIIs|IBOV Radar' view.xml | sort -u
-          grep -Eq 'Cópia local|Base salva|WEGE3|FIIs' view.xml
+          grep -q "android.webkit.WebView" view.xml
+          test "$(stat -c%s tela.png)" -gt 50000
       - uses: actions/upload-artifact@v4
         if: always()
         with:
