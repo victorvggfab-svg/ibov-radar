@@ -43,15 +43,83 @@ def listed():
     return a
 def detail(i):
     return b3('GetDetailFund',language='pt-br',idFNET=i['id'],idCEM=i['acronym'],typeFund='FII')
-try:
-    ds=docs(session(),'11728688000147')
-    print('RESULT',len(ds),str(ds[0])[:850])
-    for d in ds:
-        if 'gerencial' in str(d).lower(): print('RESULT',str(d)[:800]);break
-except Exception as e:print('RESULT',e)
-a=listed()
-print('RESULT',len(a),set(symbols)-a.keys())
-for k in ['PMLL11','TVRI11','PSEC11','PCIP11']:
-    if k in a:print('RESULT',k,str(detail(a[k]))[:700])
-q=archive('inf_trimestral',today.year)
-print('RESULT',next(x for x in table(q,'imovel') if code(key(x)[0])=='11728688000147'))
+import math,collections,xml.etree.ElementTree as ET
+def num(v):
+    try:
+        n=float(v.replace(',','.'))
+        return n if math.isfinite(n) else None
+    except Exception:return None
+path=Path('data/fundos.json')
+db=json.loads(path.read_text()) if path.exists() else {}
+aliases={'PMLL11':'26499833000132','TVRI11':'14410722000129','PSEC11':'35507457000171','PCIP11':'28729197000113'}
+def cvm():
+    z=archive('inf_mensal',today.year-(today.month==1))
+    rows=sorted(table(z,'geral'),key=lambda x:key(x)[1:],reverse=True)
+    byid={}
+    byisin={}
+    for x in rows:
+        byid.setdefault(code(key(x)[0]),x)
+        byisin.setdefault(x['Codigo_ISIN'].strip().upper()[2:6]+'11',x)
+    comp={key(x):x for x in table(z,'complemento')}
+    balance={key(x):x for x in table(z,'ativo_passivo')}
+    try:a=listed()
+    except Exception:a={}
+    for k in symbols:
+        x=byisin.get(k) or byid.get(aliases.get(k))
+        if not x and k in a:
+            try:x=byid.get(code(detail(a[k])['cnpj']))
+            except Exception:pass
+        if not x:continue
+        i=key(x)
+        if i not in comp or i not in balance:continue
+        m,b=comp[i],balance[i]
+        v=num(m['Valor_Patrimonial_Cotas'])
+        if not v or v<=0:continue
+        f=db.setdefault(k,{})
+        if f.get('date','')>i[1]:continue
+        f.update(cnpj=i[0],date=i[1],version=i[2],isin=x['Codigo_ISIN'],name=x['Nome_Fundo_Classe'],segment=x['Segmento_Atuacao'],admin=x['Nome_Administrador'],management=x['Tipo_Gestao'],issued=x['Data_Entrega'],vp=v,pl=num(m['Patrimonio_Liquido']),holders=num(m['Total_Numero_Cotistas']),assets=num(m['Valor_Ativo']),listed=k in a)
+        for field in ['Total_Passivo','Direitos_Bens_Imoveis','CRI','CRI_CRA','FII','Total_Necessidades_Liquidez','Obrigacoes_Aquisicao_Imoveis','Obrigacoes_Securitizacao_Recebiveis']:
+            f[field]=num(b.get(field))
+    print('RESULT mensal',len(db),set(symbols)-db.keys())
+def quarterly():
+    q=archive('inf_trimestral',today.year-(today.month<=4))
+    byid={code(f['cnpj']):f for f in db.values()}
+    latest={}
+    for x in table(q,'geral'):
+        i=key(x)
+        if code(i[0]) in byid:latest[i[0]]=max(i,latest.get(i[0],i))
+    properties=collections.defaultdict(list)
+    holdings=collections.defaultdict(list)
+    for n,group in [('imovel',properties),('ativo',holdings)]:
+        for x in table(q,n):
+            i=key(x)
+            if i==latest.get(i[0]):group[i].append(x)
+    for i in latest.values():
+        f=byid[code(i[0])]
+        if f.get('quarter','')>i[1]:continue
+        items=[x for x in properties[i] if x['Classe']=='Imóveis para renda acabados']
+        valid=[x for x in items if num(x['Percentual_Vacancia'])!=None and 0<=num(x['Percentual_Vacancia'])<=1 and (num(x['Area']) or 0)>0]
+        size=sum(num(x['Area']) for x in valid)
+        vacant=sum(num(x['Area'])*num(x['Percentual_Vacancia']) for x in valid)
+        positions=[x for x in holdings[i] if (num(x['Valor']) or 0)>0]
+        total=sum(num(x['Valor']) for x in positions)
+        f.update(quarter=i[1],buildings=len(items),sample=len(valid),vacancy=100*vacant/size if size else None,positions=len(positions),largest=100*max(num(x['Valor']) for x in positions)/total if total else None)
+def news(k):
+    url='https://news.google.com/rss/search?q='+k+'%20when:30d&hl=pt-BR&gl=BR&ceid=BR:pt-419'
+    try:
+        items=ET.fromstring(fetch(url)).findall('.//item')
+        db[k]['news']=[dict(title=x.findtext('title'),date=x.findtext('pubDate')[:16],url=x.findtext('link')) for x in items if k in x.findtext('title').upper()][:3]
+        db[k]['newsCheck']=str(today)
+    except Exception:pass
+def save():
+    path.write_text(json.dumps(db,ensure_ascii=False,sort_keys=True,allow_nan=False))
+cvm()
+quarterly()
+for url in ['https://fiis.com.br/hglg11/','https://www.fundsexplorer.com.br/funds/hglg11','https://www.fii.pro/fii/hglg11','https://investidor10.com.br/fiis/hglg11/']:
+    try:
+        h=fetch(url).decode('utf8','ignore')
+        print('RESULT',url,len(h),[(s,h.count(s),h[h.find(s)-40:h.find(s)+145]) for s in ['fnet.','downloadDocumento','Gerencial']])
+    except Exception as e:print('RESULT',e)
+with ThreadPoolExecutor(5) as pool:list(pool.map(news,db))
+print('RESULT news',sum(bool(f.get('news')) for f in db.values()))
+save()
