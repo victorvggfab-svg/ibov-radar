@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T20:21:03-03:00",
+  "updated_at": "2026-12-16T20:22:23-03:00",
   "macro": {
     "updated_at": "2026-12-16 23:04 UTC",
     "ibovespa_pontos": 163610.0,
@@ -26237,9 +26237,152 @@
       "profile": "Indicado para investidores de perfil moderado a arrojado que buscam diversificação indireta no mercado imobiliário através de um fundo de fundos com desconto patrimonial relevante e fluxo contínuo de rendimentos isentos de IR para pessoas físicas (Lei 11.033/2004).",
       "reviewDate": "2026-12-16",
       "reportDate": "2026-10-01"
+    },
+    "JSAF11": {
+      "ticker": "JSAF11",
+      "name": "JS ATIVOS FINANCEIROS FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+      "manager": "BANCO J SAFRA S.A",
+      "category": "Híbrido",
+      "segment": "Multicategoria",
+      "typeTag": "Fundo Híbrido / Multiestratégia",
+      "database": "2026-12-16",
+      "price": 6.21,
+      "vpc": 8.62545628133171,
+      "pvp": 0.7199619124428766,
+      "var30d": -4.31,
+      "var12m": -17.64,
+      "min52": 6.1,
+      "max52": 8.34,
+      "pl": "R$ 668.673.748,68",
+      "marketCap": "R$ 481.250.000,00",
+      "liquidity": "R$ 1,64 mi/dia",
+      "dy12m": 15.4589,
+      "lastDiv": 0.08,
+      "ffoYield": "N/D",
+      "opMain": "Multiestratégia",
+      "opSub": "Cotas de FIIs e CRIs",
+      "overallScore": 6.8,
+      "verdictPersonal": "Compra",
+      "verdictEdu": "Perfil Atrativo",
+      "verdictTone": "emerald",
+      "buyZone": "R$ 6,00 - R$ 6,50",
+      "buyMin": 6.0,
+      "buyMax": 6.5,
+      "buyStatus": "Na Zona de Compra",
+      "targetPrice": 7.5,
+      "baseUpside": 20.77,
+      "baseDY": 15.46,
+      "baseTotalReturn": 36.23,
+      "summary": "O JSAF11 é um fundo híbrido e multiestratégia gerido pelo Banco J. Safra, negociado com um significativo desconto patrimonial (P/VP de 0,72x) e oferecendo um dividend yield anualizado robusto de 15,46%. A carteira possui forte alocação em cotas de FIIs e CRIs, mantendo passivos totais controlados e boa liquidez diária na B3.",
+      "multiples": [
+        {
+          "label": "P/VP",
+          "value": "0,72x"
+        },
+        {
+          "label": "Dividend Yield (12M)",
+          "value": "15,46%"
+        },
+        {
+          "label": "Valor Patrimonial por Cota",
+          "value": "R$ 8,63"
+        },
+        {
+          "label": "Último Provento",
+          "value": "R$ 0,08"
+        }
+      ],
+      "news": [
+        {
+          "date": "14/12/2026",
+          "text": "FII Js A Fin (JSAF11) negociado com desconto atrativo e histórico recente de proventos estáveis."
+        },
+        {
+          "date": "19/11/2026",
+          "text": "JSAF11 mantém distribuição de dividendos com patamar anualizado de dois dígitos e cotas cotadas com deságio patrimonial superior a 20%."
+        }
+      ],
+      "pillars": [
+        {
+          "name": "Qualidade da Carteira",
+          "score": 7.0,
+          "detail": "Portfólio diversificado em cotas de FIIs e ativos de crédito imobiliário (CRIs), com mais de 50 posições na carteira."
+        },
+        {
+          "name": "Vacância / Crédito",
+          "score": 7.0,
+          "detail": "Exposição mista a fundos imobiliários e títulos de crédito, sem dados oficiais de inadimplência crítica reportados."
+        },
+        {
+          "name": "Renda & Previsibilidade",
+          "score": 8.0,
+          "detail": "Histórico consistente de distribuição linear de R$ 0,08 por cota ao mês, refletindo um DY de 15,46% a.a."
+        },
+        {
+          "name": "Alavancagem & Liquidez",
+          "score": 7.0,
+          "detail": "Passivo total de R$ 8,42 milhões frente a um patrimônio líquido superior a R$ 668 milhões. Liquidez média diária de R$ 1,64 milhão."
+        },
+        {
+          "name": "Gestão & Governança",
+          "score": 7.5,
+          "detail": "Sob a administração e gestão do tradicional Banco J. Safra S.A., garantindo governança institucional."
+        },
+        {
+          "name": "Valuation (P/VP)",
+          "score": 8.5,
+          "detail": "Negociado a um P/VP de 0,72x, o que representa um desconto de cerca de 28% em relação ao seu valor patrimonial."
+        }
+      ],
+      "greenFlags": [
+        "Desconto expressivo sobre o valor patrimonial (P/VP de 0,72x)",
+        "Dividend Yield de 12M elevado em 15,46%",
+        "Gestão institucional de renome (Banco J. Safra)",
+        "Boa liquidez diária na B3"
+      ],
+      "redFlags": [
+        "Volatilidade recente nas cotas com variação de 12M negativa de -17,64%",
+        "Complexidade inerente a fundos de fundos e multiestratégia (dupla taxa em alguns casos)"
+      ],
+      "methodology": "A análise deste FII híbrido baseia-se em critérios estritamente imobiliários e de crédito, avaliando o deságio patrimonial (P/VP), a consistência dos fluxos de rendimento distribuídos (DY 12M), a saúde financeira com base no informe trimestral e a qualidade da gestão.",
+      "scenarios": [
+        {
+          "name": "Pessimista",
+          "prem": "Manutenção do cenário macroeconômico adverso, compressão adicional nos preços das cotas de FIIs da carteira e aumento de provisões.",
+          "price": 5.5,
+          "dy": 13.5,
+          "total": 19.0
+        },
+        {
+          "name": "Base",
+          "prem": "Convergência gradual do valor de mercado em direção ao VP, mantendo a distribuição estável de rendimentos mensais de R$ 0,08.",
+          "price": 7.0,
+          "dy": 15.0,
+          "total": 27.68
+        },
+        {
+          "name": "Otimista",
+          "prem": "Queda nos juros futuros, valorização expressiva das cotas da carteira e fechamento parcial do desconto patrimonial (P/VP a 0,85x).",
+          "price": 7.8,
+          "dy": 14.5,
+          "total": 40.42
+        }
+      ],
+      "bullTriggers": [
+        "Ciclo de queda da taxa Selic favorecendo a reprecificação positiva de FIIs e CRIs",
+        "Fechamento do desconto patrimonial com o avanço do P/VP em direção a 0,85x-0,90x",
+        "Manutenção do patamar de dividendos mensais"
+      ],
+      "bearTriggers": [
+        "Manutenção de juros elevados por período prolongado pressionando o mercado secundário",
+        "Possível deterioração do crédito em ativos de recebíveis alocados na carteira"
+      ],
+      "profile": "Indicado para investidores com perfil moderado a arrojado que buscam alta renda mensal e potencial de ganho de capital através da compra de ativos descontados na Bolsa.",
+      "reviewDate": "2026-12-16",
+      "reportDate": "2026-10-01"
     }
   },
-  "updated_at_brt": "16/12/2026 às 20h21 (BRT)",
+  "updated_at_brt": "16/12/2026 às 20h22 (BRT)",
   "schedule": "Diária, a cada hora, das 10h37 às 18h37 (BRT)",
   "last_run": {
     "preset": "lote",
@@ -26251,7 +26394,7 @@
     "successes": 17
   },
   "initial_coverage": {
-    "updated_at": "2026-12-16T20:21:03-03:00",
-    "count": 96
+    "updated_at": "2026-12-16T20:22:23-03:00",
+    "count": 97
   }
 }
