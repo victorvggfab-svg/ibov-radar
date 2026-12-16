@@ -1,0 +1,43 @@
+name: Publicar IBOV Radar
+on:
+  workflow_run:
+    workflows: ["Atualizar Dados IBOV Radar"]
+    branches: [main]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: [index.html, data/ibov_data.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Preparar site
+        run: |
+          python -m json.tool data/ibov_data.json > /dev/null
+          mkdir -p site/data
+          cp index.html site/
+          cp data/ibov_data.json site/data/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
