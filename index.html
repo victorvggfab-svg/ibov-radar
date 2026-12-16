@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IBOV Radar — Análise Fundamentalista IBOVESPA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    input[type="range"] {
+      accent-color: #059669;
+    }
+    .dark input[type="range"] {
+      accent-color: #34d399;
+    }
+    .tab-btn {
+      transition: all 0.18s ease;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Macro Ticker Bar -->
+  <div class="bg-slate-900 text-slate-200 dark:bg-black border-b border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
+      <div class="flex items-center gap-2 font-semibold text-emerald-400">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Cenário Macro Brasil • Dez/2026</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300">
+        <span>IBOV: <strong class="text-white">163.124 pts</strong> <span class="text-emerald-400">(+0,41%)</span></span>
+        <span>Selic: <strong class="text-white">13,75% a.a.</strong> <span class="text-slate-400">(Focus 27: 13,0%)</span></span>
+        <span>IPCA Focus 26: <strong class="text-white">5,20%</strong></span>
+        <span>Dólar: <strong class="text-white">R$ 5,77</strong> <span class="text-slate-400">(Focus: R$ 5,60)</span></span>
+        <span>PIB 27E: <strong class="text-white">0,70%</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="trending-up" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">IBOV Radar</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"><span id="header-stock-count">7</span> ativos do IBOVESPA • B3</p>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav id="main-nav" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl overflow-x-auto max-w-full" aria-label="Navegação principal">
+        <button type="button" data-tab="analise" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
+          Análise de Ativo
+        </button>
+        <button type="button" data-tab="comparador" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Comparador
+        </button>
+        <button type="button" data-tab="simulador" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Simulador
+        </button>
+        <button type="button" data-tab="prompt" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Motor IA
+        </button>
+      </nav>
+
+      <!-- Global Controls -->
+      <div class="flex items-center gap-2">
+        <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+        <button type="button" id="btn-import-json" title="Importar base ibov_data.json gerada pelo script Python" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i>
+          <span class="hidden sm:inline">Importar JSON</span>
+        </button>
+        <button type="button" id="btn-cvm-mode" title="Alternar entre modo pessoal (com veredito direto) e modo público educacional (CVM)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+          <span id="cvm-mode-label">Modo Pessoal</span>
+        </button>
+        <button type="button" id="btn-theme" title="Alternar tema claro/escuro" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Alternar tema">
+          <i data-lucide="moon" id="theme-icon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CVM Educational Mode Notice Banner (hidden by default) -->
+  <div id="cvm-banner" class="hidden bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800/60">
+    <div class="max-w-7xl mx-auto px-4 py-2 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2">
+      <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+      <span><strong>Modo Educacional (CVM Res. 20/2021):</strong> Vereditos diretos de compra/venda foram substituídos por classificações de atratividade e cenários parametrizáveis para uso público informativo.</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+    <!-- ==================== VIEW 1: ANÁLISE DE ATIVO ==================== -->
+    <section id="view-analise" class="space-y-6 fade-in">
+      <!-- Stock Selector + Search Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" id="ticker-pills">
+          <!-- Populated via JS -->
+        </div>
+        <div class="relative w-full lg:w-72 shrink-0">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="ticker-search" type="text" placeholder="Filtrar ticker, empresa ou setor..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+      </div>
+
+      <!-- Hero Card: Stock Identity, Price, 52W Range, Overall Score & Verdict -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="stock-ticker" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">WEGE3</span>
+              <span id="stock-verdict-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Compra</span>
+              <span id="stock-governance-tag" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">100% ON • Tag Along 100%</span>
+            </div>
+            <p id="stock-name" class="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300">WEG S.A. • Máquinas e Equipamentos</p>
+            <p id="stock-database" class="text-xs text-slate-400">Base: fechamento 15/12/2026 (B3) • Resultados 3T26 (30/09/2026)</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Cotação Atual</p>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="stock-price" class="text-3xl font-extrabold text-slate-900 dark:text-white">R$ 46,54</span>
+                <span id="stock-var30" class="text-xs font-semibold text-rose-600 dark:text-rose-400">-9,30% (30d)</span>
+              </div>
+              <p id="stock-var12m" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">12 meses: -3,09% • Val. Mercado: R$ 195,34 bi</p>
+            </div>
+
+            <div class="h-12 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+
+            <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/80 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Nota Geral</p>
+                <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 leading-tight"><span id="stock-score">8,9</span><span class="text-sm font-medium text-slate-400">/10</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 52-Week Price Range Bar -->
+        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
+            <span>Mínima 52 sem: <strong id="stock-min52" class="text-slate-700 dark:text-slate-200">R$ 41,63</strong></span>
+            <span class="font-medium text-slate-600 dark:text-slate-300">Posição na faixa de 52 semanas</span>
+            <span>Máxima 52 sem: <strong id="stock-max52" class="text-slate-700 dark:text-slate-200">R$ 53,74</strong></span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full relative overflow-hidden">
+            <div id="range52-fill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 40%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Operational KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span id="kpi-buy-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Zona de Compra</span>
+            <i data-lucide="target" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          </div>
+          <p id="kpi-buy-zone" class="text-xl font-extrabold text-slate-900 dark:text-white mt-2">R$ 44,00 – R$ 47,50</p>
+          <p id="kpi-buy-status" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">Ativo dentro da zona de entrada</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span id="kpi-target-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Preço-Alvo (12m)</span>
+            <i data-lucide="crosshair" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+          </div>
+          <p id="kpi-target-price" class="text-xl font-extrabold text-slate-900 dark:text-white mt-2">R$ 56,00</p>
+          <p id="kpi-target-upside" class="text-xs text-blue-600 dark:text-blue-400 font-medium mt-1">Valorização Base: +20,3%</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Retorno Total (Base)</span>
+            <i data-lucide="percent" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          </div>
+          <p id="kpi-total-return" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">+22,5%</p>
+          <p id="kpi-dy-est" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Inclui DY estimado de 2,2% (12m)</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Invalidação (Stop)</span>
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
+          </div>
+          <p id="kpi-stop-price" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-2">R$ 41,50</p>
+          <p id="kpi-stop-note" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Perda da mín. 52s ou Mg. EBITDA &lt; 19%</p>
+        </div>
+      </div>
+
+      <!-- Executive Summary + Recent News -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Resumo Executivo &amp; Tese</h2>
+          </div>
+          <p id="stock-summary" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></p>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2" id="stock-multiples-chips">
+            <!-- Key Multiples Badges -->
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="newspaper" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Notícias &amp; Fatos Recentes</h2>
+          </div>
+          <ul id="stock-news" class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+            <!-- Populated via JS -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6 Pillars: Radar Chart + Detailed Cards -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="radar" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Diagnóstico Fundamentalista e de Gestão (6 Pilares)</h2>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Pontuação de 0 a 10 por critério</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 relative h-72">
+            <canvas id="pillars-radar-chart"></canvas>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3" id="pillars-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Green Flags & Red Flags -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-emerald-50/70 dark:bg-emerald-950/25 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 p-5 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold uppercase tracking-wide">Bandeiras Verdes (Diferenciais)</h3>
+          </div>
+          <ul id="stock-green-flags" class="space-y-2 text-sm text-emerald-950 dark:text-emerald-100"></ul>
+        </div>
+
+        <div class="bg-rose-50/70 dark:bg-rose-950/25 rounded-2xl border border-rose-200 dark:border-rose-900/60 p-5 space-y-3">
+          <div class="flex items-center gap-2 text-rose-800 dark:text-rose-300">
+            <i data-lucide="alert-octagon" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold uppercase tracking-wide">Bandeiras Vermelhas (Pontos de Atenção)</h3>
+          </div>
+          <ul id="stock-red-flags" class="space-y-2 text-sm text-rose-950 dark:text-rose-100"></ul>
+        </div>
+      </div>
+
+      <!-- Valuation & 3 Scenarios -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Valuation e Expectativa de Retorno (12 Meses)</h2>
+          </div>
+          <button type="button" id="btn-open-sim" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1">
+            <span>Ajustar premissas no Simulador</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <p id="stock-methodology" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                  <th class="py-2.5 pr-3 font-semibold">Cenário</th>
+                  <th class="py-2.5 px-2 font-semibold">Premissas</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">Preço</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">Var.</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">DY</th>
+                  <th class="py-2.5 pl-2 font-semibold text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody id="scenarios-tbody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="lg:col-span-5 relative h-64">
+            <canvas id="scenarios-bar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catalysts + Risk Profile -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold">Gatilhos de Alta</h3>
+          </div>
+          <ul id="stock-bull-triggers" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"></ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 text-rose-600 dark:text-rose-400">
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold">Gatilhos de Baixa / Riscos</h3>
+          </div>
+          <ul id="stock-bear-triggers" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"></ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold">Perfil &amp; Papel na Carteira</h3>
+          </div>
+          <p id="stock-profile" class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: COMPARADOR ==================== -->
+    <section id="view-comparador" class="hidden space-y-6 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Comparador Lado a Lado</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Selecione os ativos carregados para comparar fundamentos, múltiplos e retorno esperado.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" id="compare-checkboxes">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse" id="compare-table">
+            <!-- Populated via JS -->
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Comparação dos 6 Pilares Fundamentalistas</h3>
+        <div class="relative h-80">
+          <canvas id="compare-radar-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SIMULADOR ==================== -->
+    <section id="view-simulador" class="hidden space-y-6 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Simulador Interativo de Valuation (12 Meses)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Altere premissas de lucro, múltiplo e margem de segurança para testar a sensibilidade do preço-alvo.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="sim-ticker-select" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <!-- Populated dynamically -->
+            </select>
+            <button type="button" id="btn-sim-reset" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Restaurar Base
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Sliders -->
+          <div class="lg:col-span-5 space-y-5 bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-600 dark:text-slate-300">LPA Projetado 2027E (R$/ação)</span>
+                <span id="val-lpa" class="text-emerald-700 dark:text-emerald-400 font-bold">R$ 1,86</span>
+              </div>
+              <input id="slider-lpa" type="range" step="0.05" class="w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-600 dark:text-slate-300">Múltiplo P/L Alvo (x)</span>
+                <span id="val-pl" class="text-emerald-700 dark:text-emerald-400 font-bold">30,0x</span>
+              </div>
+              <input id="slider-pl" type="range" step="0.5" class="w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-600 dark:text-slate-300">Payout Estimado (%)</span>
+                <span id="val-payout" class="text-emerald-700 dark:text-emerald-400 font-bold">55%</span>
+              </div>
+              <input id="slider-payout" type="range" min="15" max="100" step="1" class="w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-600 dark:text-slate-300">Margem de Segurança Desejada (%)</span>
+                <span id="val-margin" class="text-emerald-700 dark:text-emerald-400 font-bold">18%</span>
+              </div>
+              <input id="slider-margin" type="range" min="5" max="35" step="1" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 flex justify-between">
+              <span>Cotação atual de referência:</span>
+              <strong id="sim-current-price" class="text-slate-900 dark:text-white">R$ 46,54</strong>
+            </div>
+          </div>
+
+          <!-- Live Outputs + Chart -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <p class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400">Preço-Alvo Simulado</p>
+                <p id="sim-out-target" class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">R$ 55,80</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <p class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400">Preço Teto (Compra)</p>
+                <p id="sim-out-buy" class="text-xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">R$ 45,76</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 col-span-2 sm:col-span-1">
+                <p class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400">Sinal Dinâmico</p>
+                <p id="sim-out-signal" class="text-sm font-extrabold mt-2 inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Compra</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <p class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400">Valorização (Upside)</p>
+                <p id="sim-out-upside" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">+19,9%</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <p class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400">DY Projetado (12m)</p>
+                <p id="sim-out-dy" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1">2,2%</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                <p class="text-[11px] uppercase font-semibold text-emerald-700 dark:text-emerald-300">Retorno Total</p>
+                <p id="sim-out-total" class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300 mt-1">+22,1%</p>
+              </div>
+            </div>
+
+            <div class="relative h-60 bg-slate-50 dark:bg-slate-800/40 rounded-2xl p-3 border border-slate-200 dark:border-slate-800">
+              <canvas id="sim-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: MOTOR IA (PROMPT & JSON) ==================== -->
+    <section id="view-prompt" class="hidden space-y-6 fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">System Prompt do Agente (Backend)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Instrução enviada à API do Gemini no script <code>ibov_pipeline.py</code>.</p>
+            </div>
+            <button type="button" id="btn-copy-prompt" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar Prompt</span>
+            </button>
+          </div>
+          <pre id="agent-prompt-text" class="text-xs bg-slate-950 text-slate-200 p-4 rounded-xl overflow-auto max-h-[420px] leading-relaxed whitespace-pre-wrap"></pre>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">Payload JSON (<span id="json-ticker-label">WEGE3</span>)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Compatível com o botão <strong>Importar JSON</strong> no topo.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-export-json" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Baixar Base</span>
+              </button>
+              <button type="button" id="btn-copy-json" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+                <i data-lucide="code" class="w-3.5 h-3.5"></i>
+                <span>Copiar JSON</span>
+              </button>
+            </div>
+          </div>
+          <pre id="agent-json-text" class="text-xs bg-slate-950 text-emerald-300 p-4 rounded-xl overflow-auto max-h-[420px] leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Legal Disclaimer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-8">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p><strong>Aviso Legal:</strong> Protótipo informativo e educacional alimentado por dados públicos (B3, RI das companhias e Relatório Focus de dez/2026). Não constitui recomendação oficial de compra ou venda de valores mobiliários nos termos da Resolução CVM nº 20/2021.</p>
+      <span class="shrink-0 font-medium text-slate-400">IBOV Radar • Dez/2026</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg">
+    <i data-lucide="check" class="w-4 h-4"></i>
+    <span id="toast-msg">Copiado!</span>
+  </div>
+
+  <script>
+    // ==================== GROUNDED DATASET (DEC 15-16, 2026 — 7 BLUE CHIPS IBOV) ====================
+    const STOCKS = {
+      WEGE3: {
+        ticker: 'WEGE3',
+        name: 'WEG S.A.',
+        sector: 'Máquinas e Equipamentos',
+        governanceTag: '100% ON • Tag Along 100%',
+        database: 'Base: fechamento 15/12/2026 (B3) • Resultados 3T26 (30/09/2026)',
+        price: 46.54,
+        var30d: -9.30,
+        var12m: -3.09,
+        min52: 41.63,
+        max52: 53.74,
+        marketCap: 'R$ 195,34 bi',
+        overallScore: 8.9,
+        verdictPersonal: 'Compra',
+        verdictEdu: 'Perfil Atrativo',
+        verdictTone: 'emerald',
+        buyZone: 'R$ 44,00 – R$ 47,50',
+        buyMin: 44.00,
+        buyMax: 47.50,
+        buyStatus: 'Ativo dentro da zona de entrada',
+        targetPrice: 56.00,
+        baseUpside: 20.3,
+        baseDY: 2.2,
+        baseTotalReturn: 22.5,
+        stopPrice: 'R$ 41,50',
+        stopNote: 'Perda da mín. 52s ou Mg. EBITDA < 19% por 2 trim.',
+        summary: 'A WEG segue como uma das empresas de maior qualidade operacional do IBOVESPA, combinando caixa líquido de R$ 2,59 bilhões, ROIC de 33,2% e receita majoritariamente dolarizada — proteção natural frente à Selic em 13,75% e ao dólar pressionado. Após recuar 9,3% nos últimos 30 dias, o papel voltou a negociar em patamar atrativo (~25,0x o lucro projetado de 2027) diante da expansão em GTD e geradores para data centers na América do Norte.',
+        multiples: [
+          { label: 'P/L 12M', value: '31,16x' },
+          { label: 'P/L 27E', value: '25,0x' },
+          { label: 'EV/EBITDA', value: '20,28x' },
+          { label: 'P/VP', value: '9,79x' },
+          { label: 'ROIC (3T26)', value: '33,2%' },
+          { label: 'ROE', value: '31,4%' },
+          { label: 'DY 12M', value: '3,3%' },
+          { label: 'Caixa Líq.', value: 'R$ 2,59 bi' }
+        ],
+        news: [
+          { date: '15/12/2026', text: 'Aprovou R$ 367,45 mi em JCP (R$ 0,07225 líq./ação; data-com 18/12/2026; pagamento 10/03/2027).' },
+          { date: '08/12/2026', text: 'Comunicou aquisição de participação majoritária na V.J. e resultados dos leilões de armazenamento no Brasil (07/12).' },
+          { date: 'Nov/2026', text: 'Investimento de ~R$ 840 mi em geradores na América do Norte (data centers) e aquisição de terreno na Índia (04/11).' }
+        ],
+        pillars: [
+          { name: 'Saúde Financeira', score: 9.8, detail: 'Caixa líquido R$ 2,59 bi; Dív. Líq./EBITDA -0,29x; Liq. Corrente 1,54x.' },
+          { name: 'Lucratividade', score: 9.2, detail: 'Receita 12M R$ 40,72 bi; Lucro 12M R$ 6,27 bi; Mg. EBITDA 21,6%; ROIC 33,2%.' },
+          { name: 'Alocação & CAPEX', score: 9.0, detail: 'CAPEX de R$ 905 mi no 3T26 focado em GTD/EUA/Índia; histórico sólido de retorno.' },
+          { name: 'Vantagens (Moat)', score: 9.2, detail: 'Verticalização industrial, escala global e liderança em motores e geradores Marathon.' },
+          { name: 'Governança', score: 9.5, detail: '100% ON, 100% tag along, controle familiar profissionalizado e previsibilidade.' },
+          { name: 'Valuation', score: 6.8, detail: 'P/L 12M de 31,16x exige execução; mas P/L 27E de ~25x está abaixo da média de 5 anos.' }
+        ],
+        greenFlags: [
+          'Balanço com caixa líquido de R$ 2,59 bi em ambiente de Selic a 13,75%.',
+          'ROIC acima de 33% mesmo durante ciclo intenso de CAPEX e aquisições.',
+          'Receita externa diversificada mitiga risco fiscal doméstico.'
+        ],
+        redFlags: [
+          'Lucro do 3T26 (R$ 1,67 bi; +0,9% a/a) veio ligeiramente abaixo do consenso (R$ 1,71 bi).',
+          'Compressão marginal da margem bruta (32,9%) por alta do cobre e tarifas nos EUA.',
+          'Múltiplo absoluto acima de 30x P/L deixa pouca tolerância a desaceleração.'
+        ],
+        methodology: 'Múltiplo-Alvo de P/L aplicado ao lucro projetado de 2027 (estimativa de mercado de R$ 7,8 bi; LPA ~R$ 1,86/ação), buscando margem de segurança de 15% a 21% na zona de entrada.',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Tarifas EUA + cobre alto + USD R$ 5,20 (LPA R$ 1,65 a 25x)', price: 41.25, upside: -11.4, dy: 2.0, total: -9.4 },
+          { name: 'Base', prem: 'Expansão GTD/data centers + USD R$ 5,55 (LPA R$ 1,86 a 30x)', price: 56.00, upside: 20.3, dy: 2.2, total: 22.5 },
+          { name: 'Otimista', prem: 'Forte tração EUA + USD > R$ 5,70 (LPA R$ 1,95 a 32x)', price: 62.50, upside: 34.3, dy: 2.5, total: 36.8 }
+        ],
+        bullTriggers: [
+          'Aceleração de receita em GTD e geradores para data centers com novas fábricas em 2027.',
+          'Sustentação do dólar acima de R$ 5,50 ampliando conversão de receita externa.',
+          'Diluição de custos fixos recompondo margem EBITDA acima de 22,5%.'
+        ],
+        bearTriggers: [
+          'Escalação de tarifas comerciais nos Estados Unidos.',
+          'Forte apreciação do real ou disparada adicional do cobre.',
+          'Custos de ramp-up acima do previsto nas novas unidades no 1S27.'
+        ],
+        profile: 'Perfil Moderado (Beta 0,44). Horizonte mínimo recomendado de 18 a 24 meses. Atua como posição estrutural (core) de crescimento composto e proteção cambial na carteira.',
+        sim: { lpa: 1.86, lpaMin: 1.30, lpaMax: 2.30, pl: 30.0, plMin: 20, plMax: 38, payout: 55, margin: 18 },
+        compareMetrics: { pl: '31,16x', pvp: '9,79x', roe: '31,4%', dy: '3,3%' }
+      },
+
+      ITUB4: {
+        ticker: 'ITUB4',
+        name: 'Itaú Unibanco Holding S.A.',
+        sector: 'Bancos / Intermediários Financeiros',
+        governanceTag: 'Nível 1 B3 • Líder Privado',
+        database: 'Base: fechamento 15/12/2026 (B3) • Resultados 3T26 (30/09/2026)',
+        price: 37.61,
+        var30d: -11.02,
+        var12m: -1.17,
+        min52: 37.30,
+        max52: 50.47,
+        marketCap: 'R$ 414,72 bi',
+        overallScore: 9.1,
+        verdictPersonal: 'Compra Forte',
+        verdictEdu: 'Perfil Muito Atrativo',
+        verdictTone: 'emerald',
+        buyZone: 'R$ 36,00 – R$ 39,50',
+        buyMin: 36.00,
+        buyMax: 39.50,
+        buyStatus: 'Ativo na mínima de 52s — zona atrativa',
+        targetPrice: 47.00,
+        baseUpside: 25.0,
+        baseDY: 5.5,
+        baseTotalReturn: 30.5,
+        stopPrice: 'R$ 34,50',
+        stopNote: 'Inadimplência NPL > 2,8% ou ROE < 19%',
+        summary: 'O Itaú Unibanco entregou mais um trimestre de excelência no 3T26, com lucro recorrente de R$ 12,62 bilhões (+6,2% a/a), ROE de 23,6% e carteira de crédito superando R$ 1,54 trilhão com inadimplência totalmente controlada (2,00%). Negociando praticamente na mínima de 52 semanas após cair 11% em 30 dias — a apenas 8,87x P/L — oferece rara combinação de qualidade defensiva e forte potencial de valorização.',
+        multiples: [
+          { label: 'P/L 12M', value: '8,87x' },
+          { label: 'P/VP', value: '1,89x' },
+          { label: 'ROE 3T26', value: '23,6%' },
+          { label: 'Basileia', value: '15,4%' },
+          { label: 'NPL > 90d', value: '2,00%' },
+          { label: 'Eficiência', value: '35,2%' },
+          { label: 'Lucro 12M', value: 'R$ 46,78 bi' },
+          { label: 'Carteira', value: 'R$ 1,54 tri' }
+        ],
+        news: [
+          { date: '04/11/2026', text: '3T26: lucro recorrente de R$ 12,62 bi (+6,2% a/a), ROE de 23,6% e índice de eficiência recorde de 35,2%.' },
+          { date: 'Nov/2026', text: 'Carteira de crédito ampliada atingiu R$ 1,544 trilhão (+10,2% a/a), acima do ponto médio do guidance de 2026.' },
+          { date: 'Dez/2026', text: 'Ações caíram 11% em 30 dias com abertura da curva de juros; casas como Genial reiteram Compra (alvo R$ 54,70).' }
+        ],
+        pillars: [
+          { name: 'Saúde Financeira', score: 9.5, detail: 'Basileia 15,4% (Capital Principal 12,7%) e inadimplência > 90d sob controle em 2,00%.' },
+          { name: 'Lucratividade', score: 9.4, detail: 'Lucro 12M de R$ 46,78 bi; ROE recorrente de 23,6% e índice de eficiência de 35,2%.' },
+          { name: 'Alocação & CAPEX', score: 8.8, detail: 'Forte geração orgânica de capital com histórico de dividendos extraordinários no 4T.' },
+          { name: 'Vantagens (Moat)', score: 9.3, detail: 'Liderança em alta renda, atacado e digitalização; menor custo de funding do setor.' },
+          { name: 'Governança', score: 9.0, detail: 'Gestão privada profissionalizada, previsibilidade de guidance e disciplina de risco.' },
+          { name: 'Valuation', score: 8.6, detail: 'P/L de 8,87x e P/VP de 1,89x na mínima de 52s para um banco de 23,6% de ROE.' }
+        ],
+        greenFlags: [
+          'ROE de 23,6% com inadimplência estável em 2,00% mesmo com Selic em 13,75%.',
+          'Índice de eficiência em 35,2% (referência absoluta entre grandes bancos).',
+          'Capital Principal em 12,7% sustenta distribuição adicional de proventos.'
+        ],
+        redFlags: [
+          'Desaceleração do PIB projetado de 2027 (0,70%) pode moderar o ritmo do crédito.',
+          'Receitas de serviços e seguros vieram levemente abaixo das projeções no 3T26.',
+          'Forte sensibilidade de fluxo estrangeiro ao risco fiscal brasileiro.'
+        ],
+        methodology: 'Múltiplo-Alvo de P/L sobre o LPA projetado de 2027 (R$ 4,70/ação, avanço de ~10,8% sobre 12M) a 10,0x P/L, somado a dividendos regulares e extraordinários estimados em ~5,5%.',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Piora de inadimplência com PIB fraco (LPA R$ 4,30 a 8,2x)', price: 35.25, upside: -6.3, dy: 4.5, total: -1.8 },
+          { name: 'Base', prem: 'ROE > 22% + crédito controlado (LPA R$ 4,70 a 10,0x)', price: 47.00, upside: 25.0, dy: 5.5, total: 30.5 },
+          { name: 'Otimista', prem: 'Re-rating com alívio fiscal/juros (LPA R$ 4,90 a 11,0x)', price: 53.90, upside: 43.3, dy: 6.5, total: 49.8 }
+        ],
+        bullTriggers: [
+          'Anúncio de dividendo extraordinário robusto referente ao exercício de 2026.',
+          'Manutenção de inadimplência abaixo de 2,1% e ROE acima de 23%.',
+          'Retorno do fluxo estrangeiro para blue chips financeiras na B3.'
+        ],
+        bearTriggers: [
+          'Deterioração macroeconômica elevando provisões para devedores duvidosos.',
+          'Aumento adicional da carga tributária sobre instituições financeiras.',
+          'Abertura adicional dos juros longos pressionando múltiplos bancários.'
+        ],
+        profile: 'Perfil Conservador a Moderado. Horizonte de 12 a 24 meses. Principal posição defensiva (core) do setor financeiro no IBOVESPA.',
+        sim: { lpa: 4.70, lpaMin: 3.80, lpaMax: 5.50, pl: 10.0, plMin: 7.0, plMax: 13.0, payout: 45, margin: 16 },
+        compareMetrics: { pl: '8,87x', pvp: '1,89x', roe: '23,6%', dy: '2,5%*' }
+      },
+
+      PETR4: {
+        ticker: 'PETR4',
+        name: 'Petrobras PN',
+        sector: 'Petróleo, Gás e Biocombustíveis',
+        governanceTag: 'Nível 2 B3 • Controle Estatal',
+        database: 'Base: fechamento 15/12/2026 (B3) • Resultados 3T26 (30/09/2026)',
+        price: 39.04,
+        var30d: -11.27,
+        var12m: 37.84,
+        min52: 27.32,
+        max52: 57.96,
+        marketCap: 'R$ 503,18 bi',
+        overallScore: 8.1,
+        verdictPersonal: 'Compra',
+        verdictEdu: 'Perfil Atrativo',
+        verdictTone: 'emerald',
+        buyZone: 'R$ 36,00 – R$ 40,00',
+        buyMin: 36.00,
+        buyMax: 40.00,
+        buyStatus: 'Ativo dentro da zona de entrada',
+        targetPrice: 46.00,
+        baseUpside: 17.8,
+        baseDY: 12.0,
+        baseTotalReturn: 29.8,
+        stopPrice: 'R$ 33,00',
+        stopNote: 'Quebra da política de dividendos ou Brent < US$ 60',
+        summary: 'A Petrobras segue com forte geração operacional no pré-sal (lucro líquido de R$ 39,75 bi no 3T26 e R$ 140,4 bi em 12M), alavancagem reduzida para 1,00x Dívida Líquida/EBITDA e novas plataformas (P-80 e P-82) chegando para o 1S27. A revisão para cima do CAPEX de 2026 (US$ 21–22 bi) pressionou as ações no último mês (-11,3%), mas a 3,58x P/L, 1,00x P/VP e DY acima de 12%, a margem de segurança compensa os riscos.',
+        multiples: [
+          { label: 'P/L 12M', value: '3,58x' },
+          { label: 'P/VP', value: '1,00x' },
+          { label: 'EV/EBITDA', value: '2,29x' },
+          { label: 'DY 12M', value: '12,4%' },
+          { label: 'ROE', value: '27,8%' },
+          { label: 'ROIC', value: '21,4%' },
+          { label: 'Dív. Líq./EBITDA', value: '1,00x' },
+          { label: 'Lucro 12M', value: 'R$ 140,4 bi' }
+        ],
+        news: [
+          { date: '10/11/2026', text: '3T26: lucro líquido de R$ 39,75 bi (US$ 7,7 bi) e anúncio de R$ 15,3 bi em dividendos (data-ex 22/12/2026).' },
+          { date: 'Nov/2026', text: 'Elevou guidance de CAPEX caixa de 2026 para US$ 21–22 bi, mas também elevou previsão de caixa operacional para US$ 45–50 bi.' },
+          { date: 'Nov/2026', text: 'P-78 atingiu capacidade máxima (180 kbpd) e plataformas P-80 e P-82 (225 kbpd cada) estão a caminho para o 1S27.' }
+        ],
+        pillars: [
+          { name: 'Saúde Financeira', score: 8.8, detail: 'Alavancagem caiu para 1,00x Dív. Líq./EBITDA; dívida bruta em US$ 70 bi (abaixo do teto de US$ 75 bi).' },
+          { name: 'Lucratividade', score: 9.0, detail: 'Receita 12M R$ 589,9 bi; Lucro 12M R$ 140,4 bi; Margem EBITDA robusta e ROE de 27,8%.' },
+          { name: 'Alocação & CAPEX', score: 7.4, detail: 'DY elevado (12,4%), mas aumento do CAPEX para US$ 21–22 bi acendeu alerta no fluxo de caixa livre.' },
+          { name: 'Vantagens (Moat)', score: 9.0, detail: 'Reservas de pré-sal de altíssima produtividade e baixo custo de extração (lifting cost).' },
+          { name: 'Governança', score: 5.8, detail: 'Controle estatal federal impõe risco contínuo de interferência em preços e alocação de capital.' },
+          { name: 'Valuation', score: 8.8, detail: 'P/L de 3,58x, P/VP de 1,00x e EV/EBITDA de 2,29x oferecem amplo desconto frente a pares globais.' }
+        ],
+        greenFlags: [
+          'Crescimento orgânico de produção com P-78 plena e entrada de P-80 e P-82 no 1S27.',
+          'Alavancagem controlada em 1,00x Dív. Líq./EBITDA com forte geração operacional.',
+          'Múltiplos muito comprimidos (3,58x P/L e DY > 12%) oferecem bom colchão de proteção.'
+        ],
+        redFlags: [
+          'Revisão de CAPEX 2026 para US$ 21–22 bi reduziu o FCF e frustrou dividendos do 3T26.',
+          'Risco político e estatal permanente sobre investimentos e política de preços de combustíveis.',
+          'Volatilidade elevada atrelada ao preço internacional do petróleo Brent.'
+        ],
+        methodology: 'Múltiplo-Alvo de P/L conservador (4,8x sobre LPA normalizado de R$ 9,60 em 2027, contemplando possível acomodação do Brent), somado a DY estimado de 12,0%.',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Brent fraco + CAPEX alto comprimindo FCF (LPA R$ 8,00 a 4,0x)', price: 32.00, upside: -18.0, dy: 9.0, total: -9.0 },
+          { name: 'Base', prem: 'Produção em alta + política de dividendos mantida (LPA R$ 9,60 a 4,8x)', price: 46.00, upside: 17.8, dy: 12.0, total: 29.8 },
+          { name: 'Otimista', prem: 'Brent firme + disciplina de CAPEX + extras (LPA R$ 10,50 a 5,3x)', price: 55.65, upside: 42.5, dy: 14.5, total: 57.0 }
+        ],
+        bullTriggers: [
+          'Entrada em operação das plataformas P-80 e P-82 no 1S27 elevando produção.',
+          'Disciplina na execução do CAPEX liberando dividendos extraordinários.',
+          'Manutenção do dólar acima de R$ 5,50 favorecendo receita em reais.'
+        ],
+        bearTriggers: [
+          'Queda forte do petróleo Brent abaixo de US$ 65/barril.',
+          'Novas revisões altistas de CAPEX em ativos de menor retorno.',
+          'Interferência estatal na precificação de diesel/gasolina ou no payout.'
+        ],
+        profile: 'Perfil Moderado a Arrojado. Horizonte de 12 a 24 meses. Posição tática geradora de altos dividendos com exposição cambial e a commodities.',
+        sim: { lpa: 9.60, lpaMin: 6.50, lpaMax: 12.00, pl: 4.8, plMin: 3.0, plMax: 6.5, payout: 50, margin: 15 },
+        compareMetrics: { pl: '3,58x', pvp: '1,00x', roe: '27,8%', dy: '12,4%' }
+      },
+
+      CXSE3: {
+        ticker: 'CXSE3',
+        name: 'Caixa Seguridade Participações S.A.',
+        sector: 'Previdência e Seguros',
+        governanceTag: 'Novo Mercado • 100% ON',
+        database: 'Base: fechamento 15/12/2026 (B3) • 3T26 e Informe Out/2026 (14/12)',
+        price: 18.14,
+        var30d: -15.04,
+        var12m: 19.25,
+        min52: 14.64,
+        max52: 21.98,
+        marketCap: 'R$ 54,42 bi',
+        overallScore: 8.6,
+        verdictPersonal: 'Compra',
+        verdictEdu: 'Perfil Atrativo',
+        verdictTone: 'emerald',
+        buyZone: 'R$ 16,80 – R$ 18,30',
+        buyMin: 16.80,
+        buyMax: 18.30,
+        buyStatus: 'Ativo dentro da zona de entrada',
+        targetPrice: 21.30,
+        baseUpside: 17.4,
+        baseDY: 8.2,
+        baseTotalReturn: 25.6,
+        stopPrice: 'R$ 14,50',
+        stopNote: 'Perda da mín. 52s ou alta persistente da sinistralidade',
+        summary: 'A Caixa Seguridade entrega a melhor trajetória operacional do setor de seguros no IBOVESPA, impulsionada pelo crédito habitacional da Caixa e pela expansão recorde da previdência (reservas de R$ 224,3 bi em outubro). Embora negocie a P/L maior que BBSE3 (11,9x) e tenha sentido sinistralidade pontualmente mais alta no 3T26, a queda de 15% nos últimos 30 dias abriu ponto de entrada atrativo com dividendos trimestrais de ~8,2%.',
+        multiples: [
+          { label: 'P/L 12M', value: '11,93x' },
+          { label: 'P/L 27E', value: '11,1x' },
+          { label: 'P/VP', value: '3,88x' },
+          { label: 'ROE', value: '32,6%' },
+          { label: 'DY 12M', value: '7,6%' },
+          { label: 'Payout 3T26', value: '91,3%' },
+          { label: 'Caixa Líq.', value: 'R$ 1,02 bi' },
+          { label: 'Reservas Prev.', value: 'R$ 224,3 bi' }
+        ],
+        news: [
+          { date: '14/12/2026', text: 'Informe de Out/26: Previdência atingiu recorde mensal (R$ 2,6 bi; +27% a/a); habitacional +14,8% a/a e residencial +52,6% a/a.' },
+          { date: '02/12/2026', text: 'UBS BB reduziu alvo para R$ 20,00 (venda) por custo de capital maior; BTG, XP, Citi e Santander mantêm Compra (R$ 23 a R$ 25).' },
+          { date: '10/11/2026', text: 'Lucro gerencial recorde de R$ 1,18 bi no 3T26 (+3,7% a/a), com payout de 91,3% e dividendos trimestrais de R$ 0,35/ação.' }
+        ],
+        pillars: [
+          { name: 'Saúde Financeira', score: 9.2, detail: 'Caixa líquido R$ 1,02 bi (dívida bruta R$ 9,3 mi); sinistralidade pressionada no 3T26.' },
+          { name: 'Lucratividade', score: 8.8, detail: 'Lucro recorde de R$ 1,18 bi no 3T26 (12M: R$ 4,56 bi); ROE sólido de 32,6%.' },
+          { name: 'Alocação & CAPEX', score: 9.0, detail: 'Asset-light; payout > 90% e dividendos trimestrais crescentes (R$ 1,38 em 2026).' },
+          { name: 'Vantagens (Moat)', score: 8.8, detail: 'Exclusividade de longo prazo no balcão da Caixa; liderança absoluta no habitacional.' },
+          { name: 'Governança', score: 7.8, detail: 'Novo Mercado e relatórios mensais; desconto pelo controle estatal (Caixa/União).' },
+          { name: 'Valuation', score: 8.0, detail: 'Queda recente de 15% trouxe P/L 27E para ~11,1x com crescimento orgânico e ~8,2% DY.' }
+        ],
+        greenFlags: [
+          'Lucro trimestral recorde com crescimento orgânico real em habitacional, residencial e previdência.',
+          'Dividendos pagos trimestralmente (alta previsibilidade de fluxo) com payout > 90%.',
+          'Contrato de distribuição mais longo e menor exposição ao risco climático agrícola.'
+        ],
+        redFlags: [
+          'Sinistralidade acima das expectativas no 3T26 (prestamista e judicialização no habitacional).',
+          'Queda de 4,7% a/a nas receitas de comissões no 3T26.',
+          'Múltiplo P/L mais alto que BBSE3 aumenta sensibilidade à abertura da curva de juros.'
+        ],
+        methodology: 'Múltiplo-Alvo de P/L sobre o lucro projetado de 2027 somado ao DY. Projeta-se LPA base de R$ 1,64 (+7,9% sobre 12M) a 13,0x P/L, com payout de 90% (~R$ 1,48/ação).',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Sinistralidade alta + juros comprimindo múltiplo (LPA R$ 1,50 a 10,5x)', price: 15.75, upside: -13.2, dy: 7.3, total: -5.9 },
+          { name: 'Base', prem: 'Avanço em habitacional/previdência + payout 90% (LPA R$ 1,64 a 13,0x)', price: 21.30, upside: 17.4, dy: 8.2, total: 25.6 },
+          { name: 'Otimista', prem: 'Normalização da sinistralidade + alívio nos juros (LPA R$ 1,75 a 14,0x)', price: 24.50, upside: 35.1, dy: 8.9, total: 44.0 }
+        ],
+        bullTriggers: [
+          'Normalização da sinistralidade no 4T26 e 1T27.',
+          'Manutenção do forte ritmo de previdência e crédito imobiliário da Caixa.',
+          'Fechamento da curva futura de juros (DI), destravando múltiplo e reaquecendo o prestamista.'
+        ],
+        bearTriggers: [
+          'Novas provisões extraordinárias por sinistros judicializados no habitacional.',
+          'Escalada adicional dos juros futuros elevando o custo de capital.',
+          'Ruídos políticos ou mudanças na política de distribuição de dividendos.'
+        ],
+        profile: 'Perfil Conservador a Moderado. Horizonte de 18 a 24 meses. Posição defensiva mista de crescimento moderado com renda recorrente trimestral.',
+        sim: { lpa: 1.64, lpaMin: 1.25, lpaMax: 2.00, pl: 13.0, plMin: 9.0, plMax: 17.0, payout: 90, margin: 15 },
+        compareMetrics: { pl: '11,93x', pvp: '3,88x', roe: '32,6%', dy: '7,6%' }
+      },
+
+      BBSE3: {
+        ticker: 'BBSE3',
+        name: 'BB Seguridade Participações S.A.',
+        sector: 'Previdência e Seguros',
+        governanceTag: 'Novo Mercado • 100% ON',
+        database: 'Base: fechamento 15/12/2026 (B3) • 3T26 e Informe Out/2026 (14/12)',
+        price: 34.56,
+        var30d: -7.42,
+        var12m: 9.49,
+        min52: 30.71,
+        max52: 43.68,
+        marketCap: 'R$ 67,09 bi',
+        overallScore: 8.5,
+        verdictPersonal: 'Neutro (Manter)',
+        verdictEdu: 'Perfil Equilibrado',
+        verdictTone: 'amber',
+        buyZone: 'R$ 30,50 – R$ 32,50',
+        buyMin: 30.50,
+        buyMax: 32.50,
+        buyStatus: 'Acima da zona ideal — aguardar recuo',
+        targetPrice: 37.00,
+        baseUpside: 7.1,
+        baseDY: 11.1,
+        baseTotalReturn: 18.2,
+        stopPrice: 'R$ 29,50',
+        stopNote: 'Perda da mín. 52s ou sinistralidade > 32%',
+        summary: 'A BB Seguridade segue como referência em geração de caixa e dividendos no IBOVESPA (dívida zero, ROE gerencial de 90,2% e DY histórico de 13,5%). Entretanto, a queda de 19% nos prêmios emitidos da Brasilseg no 3T26 — seguida por retração em outubro — levou ao corte do guidance de 2026 (-11% a -15%) e deve pressionar o lucro operacional em 2027. O carrego em proventos sustenta quem já tem o papel, mas limita o upside de curto prazo.',
+        multiples: [
+          { label: 'P/L 12M', value: '7,30x' },
+          { label: 'P/VP', value: '4,98x' },
+          { label: 'ROE Contábil', value: '68,2%' },
+          { label: 'ROE Gerencial', value: '90,2%' },
+          { label: 'DY 12M', value: '13,5%' },
+          { label: 'Sinistralidade', value: '22,5%' },
+          { label: 'Índ. Combinado', value: '65,1%' },
+          { label: 'Dívida Bruta', value: 'R$ 0' }
+        ],
+        news: [
+          { date: '14/12/2026', text: 'Informe de Out/26: prêmios de vida (-18,2% a/a) e prestamista (-26,6% a/a) seguiram fracos; Previdência avançou +15,4% a/a.' },
+          { date: '03/11/2026', text: 'Lucro recorrente de R$ 2,43 bi no 3T26 (-5,1% a/a), mas corte no guidance de prêmios de 2026 (-11% a -15%) pesou nas ações.' },
+          { date: 'Nov–Dez/2026', text: 'Consenso de 13 casas ficou cauteloso (7 vendas, 5 neutralidades, 1 compra; preço-alvo médio de R$ 37,33).' }
+        ],
+        pillars: [
+          { name: 'Saúde Financeira', score: 9.5, detail: 'Dívida zero na holding; sinistralidade Brasilseg de 22,5% e combinado de 65,1%.' },
+          { name: 'Lucratividade', score: 9.0, detail: 'Lucro 12M R$ 9,19 bi; ROE 68,2% (gerencial 90,2%), mas lucro caiu 5,1% a/a no 3T26.' },
+          { name: 'Alocação & CAPEX', score: 9.2, detail: 'Modelo asset-light; payout de 92%–97% e R$ 4,59/ação em proventos em 2026 (DY 13,5%).' },
+          { name: 'Vantagens (Moat)', score: 7.5, detail: 'Exclusividade no balcão do BB e força no agro, mas dependente de contrato que vence em 2033.' },
+          { name: 'Governança', score: 8.0, detail: 'Novo Mercado e transparência mensal; desconto pelo controle estatal indireto (BB 68,25%).' },
+          { name: 'Valuation', score: 7.8, detail: 'P/L de 7,30x é barato no absoluto, mas já precifica contração de lucro esperada para 2027.' }
+        ],
+        greenFlags: [
+          'Sinistralidade muito controlada (22,5%) e índice combinado altamente eficiente (65,1%).',
+          'Geração de caixa robusta convertida quase integralmente em dividendos semestrais.',
+          'Reservas da Brasilprev avançaram 12,6% no 3T26 com boa captação líquida.'
+        ],
+        redFlags: [
+          'Prêmios emitidos da Brasilseg caíram 19,0% no 3T26 (rural -24,3%; prestamista -26,9%).',
+          'Surpresa positiva do 3T26 foi mais financeira do que operacional.',
+          'Risco estrutural da renovação do contrato de exclusividade com o BB (2033) e risco climático (El Niño).'
+        ],
+        methodology: 'Múltiplo-Alvo de P/L sobre o lucro projetado de 2027 somado ao retorno em dividendos. Projeta-se LPA base de R$ 4,40 (recuo moderado frente aos R$ 4,73 de 12M) e payout de ~88% (~R$ 3,85/ação).',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Prêmios em queda + El Niño eleva sinistros (LPA R$ 4,00 a 7,5x)', price: 30.00, upside: -13.2, dy: 9.8, total: -3.4 },
+          { name: 'Base', prem: 'Queda leve no lucro + Selic alta/Brasilprev (LPA R$ 4,40 a 8,4x)', price: 37.00, upside: 7.1, dy: 11.1, total: 18.2 },
+          { name: 'Otimista', prem: 'Retomada do crédito rural/prestamista no BB (LPA R$ 4,75 a 9,0x)', price: 42.75, upside: 23.7, dy: 12.4, total: 36.1 }
+        ],
+        bullTriggers: [
+          'Estabilização ou volta do crescimento de prêmios emitidos nos informes do 1S27.',
+          'Anúncio do dividendo do 2S26 (em fevereiro) com payout acima de 90%.',
+          'Selic em dois dígitos sustentando resultado financeiro elevado na Brasilprev.'
+        ],
+        bearTriggers: [
+          'Eventos climáticos severos (El Niño) elevando sinistralidade agrícola.',
+          'Continuidade de quedas acima de 15% nos prêmios de vida e prestamista.',
+          'Ruídos políticos no controlador (Banco do Brasil) ou revisões extras de guidance.'
+        ],
+        profile: 'Perfil Conservador a Moderado. Horizonte de 12 a 24 meses. Papel focado em geração de renda passiva (dividendos), com potencial limitado de ganho de capital enquanto os prêmios não reagirem.',
+        sim: { lpa: 4.40, lpaMin: 3.50, lpaMax: 5.20, pl: 8.4, plMin: 6.0, plMax: 11.0, payout: 88, margin: 15 },
+        compareMetrics: { pl: '7,30x', pvp: '4,98x', roe: '68,2%', dy: '13,5%' }
+      },
+
+      VALE3: {
+        ticker: 'VALE3',
+        name: 'Vale S.A.',
+        sector: 'Mineração / Minerais Metálicos',
+        governanceTag: 'Novo Mercado • Corporation',
+        database: 'Base: fechamento 15/12/2026 (B3) • Resultados 3T26 (30/09/2026)',
+        price: 55.20,
+        var30d: -13.07,
+        var12m: -17.61,
+        min52: 55.19,
+        max52: 87.97,
+        marketCap: 'R$ 245,04 bi',
+        overallScore: 7.6,
+        verdictPersonal: 'Neutro (Manter)',
+        verdictEdu: 'Perfil Equilibrado',
+        verdictTone: 'amber',
+        buyZone: 'R$ 50,00 – R$ 54,50',
+        buyMin: 50.00,
+        buyMax: 54.50,
+        buyStatus: 'Próximo da zona de entrada — monitorar minério',
+        targetPrice: 65.00,
+        baseUpside: 17.8,
+        baseDY: 6.5,
+        baseTotalReturn: 24.3,
+        stopPrice: 'R$ 48,00',
+        stopNote: 'Minério abaixo de US$ 80/t de forma prolongada',
+        summary: 'A Vale negocia colada na mínima de 52 semanas (R$ 55,20, queda de 21,4% em 2026) pressionada pela fraqueza do setor imobiliário chinês e pelo recuo recente do minério de ferro. Operacionalmente, a companhia mantém margem EBIT sólida (30,4%) e lucrou R$ 6,44 bi no 3T26 (apesar do lucro 12M distorcido por provisões não recorrentes). O desconto em EV/EBITDA (3,7x) é relevante, mas falta gatilho de curto prazo na China.',
+        multiples: [
+          { label: 'EV/EBITDA', value: '3,72x' },
+          { label: 'P/VP', value: '1,26x' },
+          { label: 'Mg. EBIT', value: '30,4%' },
+          { label: 'Dív. Líq./EBITDA', value: '1,55x' },
+          { label: 'Dív. Líquida', value: 'R$ 67,85 bi' },
+          { label: 'DY 12M', value: '3,5%' },
+          { label: 'EBIT 12M', value: 'R$ 65,58 bi' },
+          { label: 'Lucro 3T26', value: 'R$ 6,44 bi' }
+        ],
+        news: [
+          { date: '14/12/2026', text: 'Ações caíram quase 4% no início da semana acompanhando tombo do minério de ferro e cautela com a China.' },
+          { date: 'Dez/2026', text: 'BTG Pactual mantém recomendação de Compra com preço-alvo de R$ 75,00, destacando desconto mas citando risco macro chinês.' },
+          { date: '3T26', text: 'Lucro líquido recuperou para R$ 6,44 bi no trimestre sobre receita de R$ 54,46 bi, após base 12M afetada por provisões.' }
+        ],
+        pillars: [
+          { name: 'Saúde Financeira', score: 8.0, detail: 'Dívida líquida de R$ 67,85 bi (1,55x EBITDA) e liquidez corrente de 1,10x — administrável.' },
+          { name: 'Lucratividade', score: 7.4, detail: 'EBIT 12M forte (R$ 65,58 bi; Mg. 30,4%), mas lucro contábil 12M comprimido por provisões.' },
+          { name: 'Alocação & CAPEX', score: 7.2, detail: 'DY 12M caiu para 3,5% com provisões/minério fraco; potencial de retomada gradual em 2027.' },
+          { name: 'Vantagens (Moat)', score: 8.6, detail: 'Minério de alto teor (Carajás), logística integrada e posição entre os menores custos globais.' },
+          { name: 'Governança', score: 7.2, detail: 'Corporation no Novo Mercado, mas histórico de passivos ambientais e ruídos de sucessão.' },
+          { name: 'Valuation', score: 7.5, detail: 'P/VP de 1,26x e EV/EBITDA de 3,72x na mínima de 52s; depende de piso para o minério.' }
+        ],
+        greenFlags: [
+          'Ativos de classe mundial com baixo custo de produção e receita 100% dolarizada.',
+          'Cotação na mínima de 52 semanas já embute cenário bastante cético para a China.',
+          'Geração operacional (EBIT de R$ 65,6 bi em 12M) permanece robusta.'
+        ],
+        redFlags: [
+          'Alta dependência da demanda siderúrgica e imobiliária da China.',
+          'DY recuou para 3,5% nos últimos 12 meses frente à média histórica próxima de 10%.',
+          'Lucro contábil 12M fortemente impactado por provisões extraordinárias.'
+        ],
+        methodology: 'Múltiplo-Alvo de P/L normalizado (7,2x sobre LPA normalizado de R$ 9,00 em 2027, excluindo efeitos não recorrentes de 2026) somado a DY estimado de 6,5%.',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Minério pressionado + China fraca (LPA R$ 7,20 a 6,5x)', price: 46.80, upside: -15.2, dy: 4.5, total: -10.7 },
+          { name: 'Base', prem: 'Estabilização do minério + dólar alto (LPA R$ 9,00 a 7,2x)', price: 65.00, upside: 17.8, dy: 6.5, total: 24.3 },
+          { name: 'Otimista', prem: 'Estímulos na China + retomada de dividendos (LPA R$ 10,50 a 7,5x)', price: 78.75, upside: 42.7, dy: 9.0, total: 51.7 }
+        ],
+        bullTriggers: [
+          'Pacotes efetivos de estímulo econômico na China sustentando o minério acima de US$ 100/t.',
+          'Normalização da geração de caixa livre permitindo volta de dividendos acima de 8% ao ano.',
+          'Dólar sustentado acima de R$ 5,60 ampliando margens em reais.'
+        ],
+        bearTriggers: [
+          'Aprofundamento da crise imobiliária chinesa derrubando o minério de ferro.',
+          'Novas provisões ou custos inesperados ligados a acordos socioambientais.',
+          'Aumento da oferta global de minério (ex.: Simandou) comprimindo preços.'
+        ],
+        profile: 'Perfil Arrojado. Horizonte de 18 a 36 meses. Posição cíclica de commodities e proteção cambial; exige tolerância a volatilidade.',
+        sim: { lpa: 9.00, lpaMin: 6.00, lpaMax: 12.00, pl: 7.2, plMin: 5.0, plMax: 9.5, payout: 40, margin: 16 },
+        compareMetrics: { pl: 'N/M*', pvp: '1,26x', roe: '1,1%*', dy: '3,5%' }
+      },
+
+      BBAS3: {
+        ticker: 'BBAS3',
+        name: 'Banco do Brasil S.A.',
+        sector: 'Bancos / Intermediários Financeiros',
+        governanceTag: 'Novo Mercado • Controle Estatal',
+        database: 'Base: fechamento 15/12/2026 (B3) • Resultados 3T26 (30/09/2026)',
+        price: 14.93,
+        var30d: -1.13,
+        var12m: -29.79,
+        min52: 14.12,
+        max52: 27.21,
+        marketCap: 'R$ 85,56 bi',
+        overallScore: 6.4,
+        verdictPersonal: 'Neutro (Manter)',
+        verdictEdu: 'Cautela / Equilibrado',
+        verdictTone: 'amber',
+        buyZone: 'R$ 12,50 – R$ 14,00',
+        buyMin: 12.50,
+        buyMax: 14.00,
+        buyStatus: 'Aguardar reversão do lucro e da inadimplência rural',
+        targetPrice: 16.50,
+        baseUpside: 10.5,
+        baseDY: 4.5,
+        baseTotalReturn: 15.0,
+        stopPrice: 'R$ 12,00',
+        stopNote: 'ROE abaixo de 6% ou nova deterioração do agro',
+        summary: 'O Banco do Brasil passou por forte compressão de rentabilidade em 2026 (queda de 30,5% nas ações no ano), com o lucro líquido do 3T26 recuando para R$ 1,21 bilhão e o ROE comprimido para 7,0% diante de provisões e estresse no crédito rural. Negociar a apenas 0,47x P/VP oferece grande desconto patrimonial, mas exige paciência até que a qualidade da carteira agro dê sinais claros de virada.',
+        multiples: [
+          { label: 'P/L 12M', value: '6,76x' },
+          { label: 'P/VP', value: '0,47x' },
+          { label: 'VPA', value: 'R$ 31,63' },
+          { label: 'ROE 12M', value: '7,0%' },
+          { label: 'DY 12M', value: '3,8%' },
+          { label: 'Lucro 12M', value: 'R$ 12,67 bi' },
+          { label: 'Lucro 3T26', value: 'R$ 1,21 bi' },
+          { label: 'Val. Mercado', value: 'R$ 85,56 bi' }
+        ],
+        news: [
+          { date: 'Dez/2026', text: 'Projeto de lei em discussão pode dar novo fôlego ao capital do Banco do Brasil e do Bradesco.' },
+          { date: '3T26', text: 'Lucro líquido recuou fortemente para R$ 1,21 bi no trimestre (12M: R$ 12,67 bi), levando o ROE para 7,0%.' },
+          { date: 'Dez/2026', text: 'Ação acumula queda de 30,5% em 2026 e negocia a 0,47x valor patrimonial (R$ 14,93 vs. VPA de R$ 31,63).' }
+        ],
+        pillars: [
+          { name: 'Saúde Financeira', score: 6.5, detail: 'Patrimônio líquido robusto (R$ 181,3 bi), mas pressionado pelo ciclo adverso de crédito rural.' },
+          { name: 'Lucratividade', score: 5.0, detail: 'Forte compressão: ROE caiu para 7,0% e lucro do 3T26 recuou para R$ 1,21 bi.' },
+          { name: 'Alocação & CAPEX', score: 6.2, detail: 'DY recuou para 3,8% com menor geração de lucro; capacidade de proventos depende da recuperação.' },
+          { name: 'Vantagens (Moat)', score: 7.8, detail: 'Liderança histórica no agronegócio, consignado público e capilaridade nacional.' },
+          { name: 'Governança', score: 5.8, detail: 'Novo Mercado, mas controle estatal federal eleva risco de direcionamento de crédito.' },
+          { name: 'Valuation', score: 7.2, detail: 'P/VP de 0,47x é extremo, mas exige cautela para não cair em armadilha de valor (value trap).' }
+        ],
+        greenFlags: [
+          'Desconto patrimonial extremo: negocia a 0,47x P/VP (menos da metade do valor contábil).',
+          'Base de clientes e franquia no agronegócio e setor público seguem insubstituíveis no país.',
+          'Possível alívio regulatório/de capital via projeto de lei pode acelerar a recuperação.'
+        ],
+        redFlags: [
+          'Queda abrupta do lucro no 3T26 (R$ 1,21 bi) e ROE de apenas 7,0% — muito abaixo do custo de capital.',
+          'Risco climático (El Niño na safra 2026/27) pode prolongar renegociações no agro.',
+          'Dividend yield comprimido (3,8%) retira o tradicional colchão defensivo do papel.'
+        ],
+        methodology: 'Múltiplo-Alvo de P/L conservador (6,6x sobre LPA de recuperação moderada de R$ 2,50 em 2027), condicionando novas compras à estabilização das provisões.',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Inadimplência rural persiste em 2027 (LPA R$ 1,90 a 6,0x)', price: 11.40, upside: -23.6, dy: 3.0, total: -20.6 },
+          { name: 'Base', prem: 'Estabilização gradual das provisões (LPA R$ 2,50 a 6,6x)', price: 16.50, upside: 10.5, dy: 4.5, total: 15.0 },
+          { name: 'Otimista', prem: 'Normalização do agro + re-rating para 0,7x P/VP (LPA R$ 3,20 a 6,8x)', price: 21.75, upside: 45.7, dy: 7.0, total: 52.7 }
+        ],
+        bullTriggers: [
+          'Queda sequencial das provisões de crédito rural no 4T26 e 1S27.',
+          'Aprovação de medidas que reforcem a estrutura de capital do banco.',
+          'Retorno do ROE para patamar acima de 12% destravando múltiplo P/VP.'
+        ],
+        bearTriggers: [
+          'Agravamento de quebras de safra (El Niño) gerando novas recuperações judiciais no agro.',
+          'Manutenção de lucro trimestral abaixo de R$ 2 bilhões em 2027.',
+          'Interferência política em renegociações de dívidas rurais.'
+        ],
+        profile: 'Perfil Arrojado (tese de turnaround). Horizonte de 24 meses. Indicada apenas para parcelas pequenas de recuperação de valor até confirmação de virada operacional.',
+        sim: { lpa: 2.50, lpaMin: 1.50, lpaMax: 4.00, pl: 6.6, plMin: 4.5, plMax: 9.0, payout: 35, margin: 18 },
+        compareMetrics: { pl: '6,76x', pvp: '0,47x', roe: '7,0%', dy: '3,8%' }
+      }
+    };
+
+    const SYSTEM_PROMPT_TEMPLATE = `# IDENTIDADE E MISSÃO
+Você é um Analista de Investimentos Sênior especializado em empresas listadas no IBOVESPA (B3).
+Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recentes e fundamentos corporativos (6 pilares) e retorne um JSON estruturado contendo:
+- resumo_executivo, veredito, nota_geral (0-10)
+- pilares: [saude_financeira, lucratividade, alocacao_capex, moat, governanca, valuation]
+- bandeiras_verdes[], bandeiras_vermelhas[]
+- estrategia: { zona_compra, preco_alvo_12m, stop_invalidacao, metodologia }
+- cenarios_12m: [pessimista, base, otimista] com preco, upside_pct, dy_pct, retorno_total_pct
+- gatilhos_alta[], gatilhos_baixa[], perfil_risco
+
+# REGRAS
+1. Usar apenas dados reais e atualizados (CVM ITR/DFP, B3, BCB Focus).
+2. Informar data-base da cotação e do último balanço.
+3. Incluir aviso legal (Resolução CVM nº 20/2021).`;
+
+    const SERIES_COLORS = [
+      { bg: 'rgba(16, 185, 129, 0.16)', border: '#10b981' },
+      { bg: 'rgba(14, 165, 233, 0.16)', border: '#0ea5e9' },
+      { bg: 'rgba(245, 158, 11, 0.16)', border: '#f59e0b' },
+      { bg: 'rgba(139, 92, 246, 0.16)', border: '#8b5cf6' },
+      { bg: 'rgba(244, 63, 94, 0.16)', border: '#f43f5e' },
+      { bg: 'rgba(20, 184, 166, 0.16)', border: '#14b8a6' },
+      { bg: 'rgba(234, 88, 12, 0.16)', border: '#ea580c' }
+    ];
+
+    // ==================== APP STATE ====================
+    const state = {
+      activeTab: 'analise',
+      selectedTicker: 'WEGE3',
+      searchQuery: '',
+      compareTickers: ['WEGE3', 'ITUB4', 'PETR4'],
+      simTicker: 'WEGE3',
+      cvmMode: false,
+      darkMode: false
+    };
+
+    let radarChart = null;
+    let scenariosChart = null;
+    let compareChart = null;
+    let simChart = null;
+    let toastTimeout = null;
+
+    // ==================== HELPERS ====================
+    const fmtBRL = (v) => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+    const fmtPct = (v, signed = true) => {
+      const n = Number(v);
+      const prefix = signed && n > 0 ? '+' : '';
+      return prefix + n.toFixed(1).replace('.', ',') + '%';
+    };
+
+    function getChartColors() {
+      const isDark = state.darkMode;
+      return {
+        text: isDark ? '#cbd5e1' : '#475569',
+        grid: isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(15, 23, 42, 0.08)',
+        angleLine: isDark ? 'rgba(148, 163, 184, 0.2)' : 'rgba(15, 23, 42, 0.1)'
+      };
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      if (!toast || !msg) return;
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(label + ' copiado!'))
+          .catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label + ' copiado!');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getVerdictText(stock) {
+      return state.cvmMode ? stock.verdictEdu : stock.verdictPersonal;
+    }
+
+    function updateHeaderStockCount() {
+      const el = document.getElementById('header-stock-count');
+      if (el) el.textContent = Object.keys(STOCKS).length;
+    }
+
+    function populateSimSelect() {
+      const sel = document.getElementById('sim-ticker-select');
+      if (!sel) return;
+      sel.innerHTML = Object.values(STOCKS).map((s) =>
+        `<option value="${s.ticker}">${s.ticker} — ${s.name}</option>`
+      ).join('');
+      sel.value = STOCKS[state.simTicker] ? state.simTicker : Object.keys(STOCKS)[0];
+    }
+
+    // ==================== IMPORT / EXPORT JSON ====================
+    function mergeImportedJson(data) {
+      const incoming = data && data.stocks ? data.stocks : data;
+      if (!incoming || typeof incoming !== 'object') {
+        showToast('Formato JSON inválido. Use a saída do ibov_pipeline.py.');
+        return 0;
+      }
+      let added = 0;
+      Object.entries(incoming).forEach(([key, val]) => {
+        if (val && typeof val === 'object' && val.ticker && typeof val.price === 'number' && Array.isArray(val.pillars)) {
+          STOCKS[val.ticker.toUpperCase()] = val;
+          added++;
+        }
+      });
+      if (added > 0) {
+        updateHeaderStockCount();
+        populateSimSelect();
+        renderAnalysisView();
+        renderComparatorView();
+        renderPromptView();
+      }
+      return added;
+    }
+
+    function exportCurrentJson() {
+      const bundle = {
+        updated_at: new Date().toISOString(),
+        stocks: STOCKS
+      };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ibov_data.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Arquivo ibov_data.json baixado!');
+    }
+
+    // ==================== RENDER: TICKER PILLS ====================
+    function renderTickerPills() {
+      const container = document.getElementById('ticker-pills');
+      const q = state.searchQuery.trim().toLowerCase();
+      const entries = Object.values(STOCKS).filter((s) =>
+        !q || s.ticker.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q)
+      );
+
+      if (entries.length === 0) {
+        container.innerHTML = '<span class="text-xs text-slate-400 py-1">Nenhum ativo encontrado. Use "Importar JSON" para adicionar outros tickers do IBOVESPA.</span>';
+        return;
+      }
+
+      container.innerHTML = entries.map((s) => {
+        const active = s.ticker === state.selectedTicker;
+        const baseCls = active
+          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400';
+        return `
+          <button type="button" data-select-ticker="${s.ticker}" class="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition ${baseCls}">
+            <span>${s.ticker}</span>
+            <span class="font-medium opacity-85">${fmtBRL(s.price)}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300'}">${s.overallScore.toFixed(1).replace('.', ',')}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-select-ticker]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedTicker = btn.getAttribute('data-select-ticker');
+          renderAnalysisView();
+          renderPromptView();
+        });
+      });
+    }
+
+    // ==================== RENDER: ANALYSIS VIEW ====================
+    function renderAnalysisView() {
+      renderTickerPills();
+      const s = STOCKS[state.selectedTicker];
+      if (!s) return;
+
+      document.getElementById('stock-ticker').textContent = s.ticker;
+      document.getElementById('stock-name').textContent = `${s.name} • ${s.sector}`;
+      document.getElementById('stock-governance-tag').textContent = s.governanceTag;
+      document.getElementById('stock-database').textContent = s.database;
+      document.getElementById('stock-price').textContent = fmtBRL(s.price);
+
+      const var30El = document.getElementById('stock-var30');
+      var30El.textContent = `${fmtPct(s.var30d)} (30d)`;
+      var30El.className = `text-xs font-semibold ${s.var30d >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+
+      document.getElementById('stock-var12m').textContent = `12 meses: ${fmtPct(s.var12m)} • Val. Mercado: ${s.marketCap}`;
+      document.getElementById('stock-score').textContent = s.overallScore.toFixed(1).replace('.', ',');
+
+      const badge = document.getElementById('stock-verdict-badge');
+      badge.textContent = getVerdictText(s);
+      if (s.verdictTone === 'emerald') {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+      } else if (s.verdictTone === 'rose') {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300';
+      } else {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300';
+      }
+
+      // 52W Range
+      document.getElementById('stock-min52').textContent = fmtBRL(s.min52);
+      document.getElementById('stock-max52').textContent = fmtBRL(s.max52);
+      const pct52 = s.max52 > s.min52 ? Math.max(4, Math.min(100, ((s.price - s.min52) / (s.max52 - s.min52)) * 100)) : 50;
+      document.getElementById('range52-fill').style.width = pct52.toFixed(1) + '%';
+
+      // 4 KPIs
+      document.getElementById('kpi-buy-label').textContent = state.cvmMode ? 'Faixa de Referência' : 'Zona de Compra';
+      document.getElementById('kpi-buy-zone').textContent = s.buyZone;
+      const buyStatusEl = document.getElementById('kpi-buy-status');
+      buyStatusEl.textContent = s.buyStatus;
+      const inZone = s.price >= s.buyMin && s.price <= s.buyMax;
+      buyStatusEl.className = `text-xs font-medium mt-1 ${inZone ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`;
+
+      document.getElementById('kpi-target-label').textContent = state.cvmMode ? 'Valor Justo Base (12m)' : 'Preço-Alvo (12m)';
+      document.getElementById('kpi-target-price').textContent = fmtBRL(s.targetPrice);
+      document.getElementById('kpi-target-upside').textContent = `Valorização Base: ${fmtPct(s.baseUpside)}`;
+      document.getElementById('kpi-total-return').textContent = fmtPct(s.baseTotalReturn);
+      document.getElementById('kpi-dy-est').textContent = `Inclui DY estimado de ${fmtPct(s.baseDY, false)} (12m)`;
+      document.getElementById('kpi-stop-price').textContent = s.stopPrice;
+      document.getElementById('kpi-stop-note').textContent = s.stopNote;
+
+      // Summary & Multiples
+      document.getElementById('stock-summary').textContent = s.summary;
+      document.getElementById('stock-multiples-chips').innerHTML = s.multiples.map((m) => `
+        <div class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">
+          <span class="text-slate-500 dark:text-slate-400">${m.label}:</span>
+          <strong class="text-slate-900 dark:text-white ml-1">${m.value}</strong>
+        </div>
+      `).join('');
+
+      // News
+      document.getElementById('stock-news').innerHTML = s.news.map((n) => `
+        <li class="border-l-2 border-emerald-500 pl-3 py-0.5">
+          <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">${n.date}</span>
+          <p class="mt-0.5 leading-snug">${n.text}</p>
+        </li>
+      `).join('');
+
+      // 6 Pillars Cards
+      document.getElementById('pillars-grid').innerHTML = s.pillars.map((p) => {
+        const barColor = p.score >= 8.5 ? 'bg-emerald-500' : p.score >= 7.0 ? 'bg-blue-500' : 'bg-amber-500';
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">${p.name}</span>
+              <span class="text-xs font-extrabold text-slate-900 dark:text-white">${p.score.toFixed(1).replace('.', ',')}/10</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full" style="width: ${p.score * 10}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">${p.detail}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Flags
+      document.getElementById('stock-green-flags').innerHTML = s.greenFlags.map((f) => `<li class="flex gap-2"><span class="text-emerald-600 font-bold">•</span><span>${f}</span></li>`).join('');
+      document.getElementById('stock-red-flags').innerHTML = s.redFlags.map((f) => `<li class="flex gap-2"><span class="text-rose-600 font-bold">•</span><span>${f}</span></li>`).join('');
+
+      // Methodology & Scenarios Table
+      document.getElementById('stock-methodology').textContent = s.methodology;
+      document.getElementById('scenarios-tbody').innerHTML = s.scenarios.map((sc) => {
+        const isBase = sc.name === 'Base';
+        const rowCls = isBase ? 'bg-emerald-50/60 dark:bg-emerald-950/30 font-semibold' : '';
+        const totCls = sc.total >= 0 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold';
+        return `
+          <tr class="${rowCls}">
+            <td class="py-2.5 pr-3 text-slate-900 dark:text-white">${sc.name}</td>
+            <td class="py-2.5 px-2 text-xs text-slate-600 dark:text-slate-300">${sc.prem}</td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap text-slate-900 dark:text-white">${fmtBRL(sc.price)}</td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap ${sc.upside >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${fmtPct(sc.upside)}</td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">${fmtPct(sc.dy, false)}</td>
+            <td class="py-2.5 pl-2 text-right whitespace-nowrap ${totCls}">${fmtPct(sc.total)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Triggers & Profile
+      document.getElementById('stock-bull-triggers').innerHTML = s.bullTriggers.map((t) => `<li class="flex gap-2"><span class="text-emerald-500 font-bold">+</span><span>${t}</span></li>`).join('');
+      document.getElementById('stock-bear-triggers').innerHTML = s.bearTriggers.map((t) => `<li class="flex gap-2"><span class="text-rose-500 font-bold">−</span><span>${t}</span></li>`).join('');
+      document.getElementById('stock-profile').textContent = s.profile;
+
+      renderAnalysisCharts(s);
+    }
+
+    function renderAnalysisCharts(s) {
+      const colors = getChartColors();
+
+      const radarCanvas = document.getElementById('pillars-radar-chart');
+      if (radarChart) radarChart.destroy();
+      radarChart = new Chart(radarCanvas, {
+        type: 'radar',
+        data: {
+          labels: s.pillars.map((p) => p.name),
+          datasets: [{
+            label: s.ticker,
+            data: s.pillars.map((p) => p.score),
+            backgroundColor: 'rgba(16, 185, 129, 0.22)',
+            borderColor: '#10b981',
+            borderWidth: 2,
+            pointBackgroundColor: '#059669',
+            pointRadius: 3.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: {
+              min: 0,
+              max: 10,
+              ticks: { stepSize: 2, color: colors.text, backdropColor: 'transparent', font: { size: 10 } },
+              grid: { color: colors.grid },
+              angleLines: { color: colors.angleLine },
+              pointLabels: { color: colors.text, font: { size: 11, weight: '600' } }
+            }
+          }
+        }
+      });
+
+      const barCanvas = document.getElementById('scenarios-bar-chart');
+      if (scenariosChart) scenariosChart.destroy();
+      scenariosChart = new Chart(barCanvas, {
+        type: 'bar',
+        data: {
+          labels: ['Atual', 'Pessimista', 'Base (Alvo)', 'Otimista'],
+          datasets: [{
+            label: 'Preço (R$)',
+            data: [s.price, s.scenarios[0].price, s.scenarios[1].price, s.scenarios[2].price],
+            backgroundColor: ['#64748b', '#f43f5e', '#10b981', '#0ea5e9'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => fmtBRL(ctx.parsed.y) } }
+          },
+          scales: {
+            x: { ticks: { color: colors.text, font: { size: 11, weight: '600' } }, grid: { display: false } },
+            y: {
+              beginAtZero: false,
+              ticks: { color: colors.text, callback: (v) => 'R$ ' + v },
+              grid: { color: colors.grid }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== RENDER: COMPARATOR VIEW ====================
+    function renderComparatorView() {
+      const allKeys = Object.keys(STOCKS);
+      state.compareTickers = state.compareTickers.filter((tk) => STOCKS[tk]);
+      if (state.compareTickers.length === 0 && allKeys.length > 0) {
+        state.compareTickers = allKeys.slice(0, 3);
+      }
+
+      const cbContainer = document.getElementById('compare-checkboxes');
+      cbContainer.innerHTML = allKeys.map((tk) => {
+        const checked = state.compareTickers.includes(tk);
+        return `
+          <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border cursor-pointer text-xs font-semibold transition ${checked ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-800 dark:text-emerald-300' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
+            <input type="checkbox" data-compare-tk="${tk}" ${checked ? 'checked' : ''} class="accent-emerald-600 rounded" />
+            <span>${tk}</span>
+          </label>
+        `;
+      }).join('');
+
+      cbContainer.querySelectorAll('[data-compare-tk]').forEach((input) => {
+        input.addEventListener('change', () => {
+          const tk = input.getAttribute('data-compare-tk');
+          if (input.checked) {
+            if (!state.compareTickers.includes(tk)) state.compareTickers.push(tk);
+          } else if (state.compareTickers.length > 1) {
+            state.compareTickers = state.compareTickers.filter((x) => x !== tk);
+          } else {
+            input.checked = true;
+            showToast('Mantenha pelo menos 1 ativo selecionado.');
+            return;
+          }
+          renderComparatorView();
+        });
+      });
+
+      const list = state.compareTickers.map((tk) => STOCKS[tk]);
+      const rows = [
+        { label: 'Setor', fn: (s) => s.sector },
+        { label: 'Cotação (15/12/26)', fn: (s) => `<strong>${fmtBRL(s.price)}</strong>` },
+        { label: 'Variação 30d', fn: (s) => `<span class="${s.var30d >= 0 ? 'text-emerald-600' : 'text-rose-500'} font-semibold">${fmtPct(s.var30d)}</span>` },
+        { label: 'Nota Geral (0–10)', fn: (s) => `<strong class="text-emerald-600 dark:text-emerald-400">${s.overallScore.toFixed(1).replace('.', ',')}</strong>` },
+        { label: 'P/L (12M)', fn: (s) => s.compareMetrics.pl },
+        { label: 'P/VP', fn: (s) => s.compareMetrics.pvp },
+        { label: 'ROE', fn: (s) => s.compareMetrics.roe },
+        { label: 'Dividend Yield (12M)', fn: (s) => s.compareMetrics.dy },
+        { label: state.cvmMode ? 'Faixa de Referência' : 'Zona de Compra', fn: (s) => s.buyZone },
+        { label: state.cvmMode ? 'Valor Justo Base (12m)' : 'Preço-Alvo (12m)', fn: (s) => `<strong>${fmtBRL(s.targetPrice)}</strong> (${fmtPct(s.baseUpside)})` },
+        { label: 'Retorno Total Base (12m)', fn: (s) => `<strong class="text-emerald-600 dark:text-emerald-400">${fmtPct(s.baseTotalReturn)}</strong>` },
+        { label: state.cvmMode ? 'Classificação' : 'Veredito', fn: (s) => `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${s.verdictTone === 'emerald' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300'}">${getVerdictText(s)}</span>` }
+      ];
+
+      const table = document.getElementById('compare-table');
+      table.innerHTML = `
+        <thead>
+          <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+            <th class="py-3 pr-4 font-semibold">Indicador</th>
+            ${list.map((s) => `<th class="py-3 px-3 font-extrabold text-slate-900 dark:text-white">${s.ticker}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          ${rows.map((r) => `
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">${r.label}</td>
+              ${list.map((s) => `<td class="py-2.5 px-3 text-slate-800 dark:text-slate-200 whitespace-nowrap">${r.fn(s)}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      const colors = getChartColors();
+      const canvas = document.getElementById('compare-radar-chart');
+      if (compareChart) compareChart.destroy();
+      compareChart = new Chart(canvas, {
+        type: 'radar',
+        data: {
+          labels: list[0].pillars.map((p) => p.name),
+          datasets: list.map((s, idx) => {
+            const c = SERIES_COLORS[idx % SERIES_COLORS.length];
+            return {
+              label: s.ticker,
+              data: s.pillars.map((p) => p.score),
+              backgroundColor: c.bg,
+              borderColor: c.border,
+              borderWidth: 2,
+              pointRadius: 3
+            };
+          })
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { color: colors.text, font: { weight: '600' } } }
+          },
+          scales: {
+            r: {
+              min: 0,
+              max: 10,
+              ticks: { stepSize: 2, color: colors.text, backdropColor: 'transparent', font: { size: 10 } },
+              grid: { color: colors.grid },
+              angleLines: { color: colors.angleLine },
+              pointLabels: { color: colors.text, font: { size: 11, weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== RENDER: SIMULATOR VIEW ====================
+    function loadSimulatorDefaults(ticker) {
+      if (!STOCKS[ticker]) return;
+      state.simTicker = ticker;
+      const s = STOCKS[ticker];
+      document.getElementById('sim-ticker-select').value = ticker;
+
+      const slLpa = document.getElementById('slider-lpa');
+      slLpa.min = s.sim.lpaMin;
+      slLpa.max = s.sim.lpaMax;
+      slLpa.value = s.sim.lpa;
+
+      const slPl = document.getElementById('slider-pl');
+      slPl.min = s.sim.plMin;
+      slPl.max = s.sim.plMax;
+      slPl.value = s.sim.pl;
+
+      document.getElementById('slider-payout').value = s.sim.payout;
+      document.getElementById('slider-margin').value = s.sim.margin;
+      document.getElementById('sim-current-price').textContent = fmtBRL(s.price);
+
+      updateSimulatorOutputs();
+    }
+
+    function updateSimulatorOutputs() {
+      const s = STOCKS[state.simTicker];
+      if (!s) return;
+      const lpa = parseFloat(document.getElementById('slider-lpa').value) || s.sim.lpa;
+      const pl = parseFloat(document.getElementById('slider-pl').value) || s.sim.pl;
+      const payout = parseFloat(document.getElementById('slider-payout').value) || s.sim.payout;
+      const margin = parseFloat(document.getElementById('slider-margin').value) || s.sim.margin;
+
+      document.getElementById('val-lpa').textContent = fmtBRL(lpa);
+      document.getElementById('val-pl').textContent = pl.toFixed(1).replace('.', ',') + 'x';
+      document.getElementById('val-payout').textContent = payout + '%';
+      document.getElementById('val-margin').textContent = margin + '%';
+
+      const target = lpa * pl;
+      const buyMax = target * (1 - margin / 100);
+      const upside = s.price > 0 ? ((target / s.price) - 1) * 100 : 0;
+      const dy = s.price > 0 ? ((lpa * (payout / 100)) / s.price) * 100 : 0;
+      const totalReturn = upside + dy;
+
+      document.getElementById('sim-out-target').textContent = fmtBRL(target);
+      document.getElementById('sim-out-buy').textContent = fmtBRL(buyMax);
+
+      const upsideEl = document.getElementById('sim-out-upside');
+      upsideEl.textContent = fmtPct(upside);
+      upsideEl.className = `text-lg font-extrabold mt-1 ${upside >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+
+      document.getElementById('sim-out-dy').textContent = fmtPct(dy, false);
+      document.getElementById('sim-out-total').textContent = fmtPct(totalReturn);
+
+      const sigEl = document.getElementById('sim-out-signal');
+      if (s.price <= buyMax && totalReturn >= 18) {
+        sigEl.textContent = state.cvmMode ? 'Atrativo (Com Margem)' : 'Compra';
+        sigEl.className = 'text-xs font-extrabold mt-2 inline-block px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+      } else if (totalReturn >= 8) {
+        sigEl.textContent = state.cvmMode ? 'Equilibrado' : 'Neutro (Manter)';
+        sigEl.className = 'text-xs font-extrabold mt-2 inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300';
+      } else {
+        sigEl.textContent = state.cvmMode ? 'Desconto Insuficiente' : 'Cautela / Venda';
+        sigEl.className = 'text-xs font-extrabold mt-2 inline-block px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300';
+      }
+
+      const colors = getChartColors();
+      const canvas = document.getElementById('sim-chart');
+      if (simChart) simChart.destroy();
+      simChart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['Cotação Atual', 'Preço Teto (Compra)', 'Preço-Alvo Simulado'],
+          datasets: [{
+            label: 'R$ por ação',
+            data: [s.price, Number(buyMax.toFixed(2)), Number(target.toFixed(2))],
+            backgroundColor: ['#64748b', '#0ea5e9', '#10b981'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => fmtBRL(ctx.parsed.x) } }
+          },
+          scales: {
+            x: { ticks: { color: colors.text, callback: (v) => 'R$ ' + v }, grid: { color: colors.grid } },
+            y: { ticks: { color: colors.text, font: { size: 11, weight: '600' } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // ==================== RENDER: PROMPT VIEW ====================
+    function renderPromptView() {
+      document.getElementById('agent-prompt-text').textContent = SYSTEM_PROMPT_TEMPLATE;
+      const s = STOCKS[state.selectedTicker];
+      if (!s) return;
+      document.getElementById('json-ticker-label').textContent = s.ticker;
+      document.getElementById('agent-json-text').textContent = JSON.stringify({ stocks: { [s.ticker]: s } }, null, 2);
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      ['analise', 'comparador', 'simulador', 'prompt'].forEach((id) => {
+        const el = document.getElementById('view-' + id);
+        if (el) el.classList.toggle('hidden', id !== tabId);
+      });
+
+      document.querySelectorAll('#main-nav [data-tab]').forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tabId;
+        btn.className = active
+          ? 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm'
+          : 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      if (tabId === 'analise') renderAnalysisView();
+      if (tabId === 'comparador') renderComparatorView();
+      if (tabId === 'simulador') updateSimulatorOutputs();
+      if (tabId === 'prompt') renderPromptView();
+    }
+
+    // ==================== INIT & EVENT LISTENERS ====================
+    function initApp() {
+      try {
+        if (localStorage.getItem('ibov_radar_theme') === 'dark') {
+          state.darkMode = true;
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+
+      // Navigation tabs
+      document.querySelectorAll('#main-nav [data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      // Ticker search
+      document.getElementById('ticker-search').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderTickerPills();
+      });
+
+      // Import JSON file button
+      const fileInput = document.getElementById('json-file-input');
+      document.getElementById('btn-import-json').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            const count = mergeImportedJson(parsed);
+            if (count > 0) showToast(`${count} ativo(s) importado(s) com sucesso!`);
+          } catch (err) {
+            showToast('Erro ao ler o arquivo JSON.');
+          }
+          fileInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Export JSON button
+      document.getElementById('btn-export-json').addEventListener('click', exportCurrentJson);
+
+      // Jump to simulator
+      document.getElementById('btn-open-sim').addEventListener('click', () => {
+        loadSimulatorDefaults(state.selectedTicker);
+        switchTab('simulador');
+      });
+
+      // Simulator controls
+      document.getElementById('sim-ticker-select').addEventListener('change', (e) => {
+        loadSimulatorDefaults(e.target.value);
+      });
+      document.getElementById('btn-sim-reset').addEventListener('click', () => {
+        loadSimulatorDefaults(state.simTicker);
+        showToast('Premissas restauradas para o Cenário Base.');
+      });
+      ['slider-lpa', 'slider-pl', 'slider-payout', 'slider-margin'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateSimulatorOutputs);
+      });
+
+      // CVM Mode toggle
+      document.getElementById('btn-cvm-mode').addEventListener('click', () => {
+        state.cvmMode = !state.cvmMode;
+        document.getElementById('cvm-mode-label').textContent = state.cvmMode ? 'Modo Educacional' : 'Modo Pessoal';
+        document.getElementById('cvm-banner').classList.toggle('hidden', !state.cvmMode);
+        if (state.activeTab === 'analise') renderAnalysisView();
+        if (state.activeTab === 'comparador') renderComparatorView();
+        if (state.activeTab === 'simulador') updateSimulatorOutputs();
+        if (state.activeTab === 'prompt') renderPromptView();
+      });
+
+      // Theme toggle
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        document.documentElement.classList.toggle('dark', state.darkMode);
+        try { localStorage.setItem('ibov_radar_theme', state.darkMode ? 'dark' : 'light'); } catch (e) {}
+        if (state.activeTab === 'analise') renderAnalysisCharts(STOCKS[state.selectedTicker]);
+        if (state.activeTab === 'comparador') renderComparatorView();
+        if (state.activeTab === 'simulador') updateSimulatorOutputs();
+      });
+
+      // Copy buttons
+      document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+        copyText(SYSTEM_PROMPT_TEMPLATE, 'Prompt');
+      });
+      document.getElementById('btn-copy-json').addEventListener('click', () => {
+        copyText(document.getElementById('agent-json-text').textContent, 'JSON');
+      });
+
+      // Initial render
+      updateHeaderStockCount();
+      populateSimSelect();
+      loadSimulatorDefaults('WEGE3');
+      renderAnalysisView();
+      renderPromptView();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      autoLoadHostedData();
+    }
+    // ==================== AUTO-LOAD HOSTED JSON (GITHUB PAGES / VERCEL) ====================
+    async function autoLoadHostedData() {
+      if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return;
+      try {
+        const resp = await fetch('./data/ibov_data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        const count = mergeImportedJson(data);
+        if (count > 0) {
+          showToast(`Base atualizada carregada (${count} ativos)!`);
+        }
+      } catch (e) {
+        // Fallback silencioso para os 7 ativos embutidos
+      }
+    }
+
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
