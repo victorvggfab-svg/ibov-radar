@@ -33,6 +33,7 @@ def docs(s,cnpj):
     params={'o[0][dataEntrega]':'desc','idCategoriaDocumento':0,'idTipoDocumento':0,'idEspecieDocumento':0,'cnpj':cnpj,'cnpjFundo':cnpj,'s':0,'l':100,'situacao':'A','dataInicial':(today-dt.timedelta(days=100)).strftime('%d/%m/%Y'),'dataFinal':today.strftime('%d/%m/%Y')}
     r=s.get(base+'pesquisarGerenciadorDocumentosDados',params=params,timeout=15)
     r.raise_for_status()
+    if not r.text.strip().startswith('{'):print('RESULT response',r.url[:50],r.text.strip()[:130].replace('\n',' '))
     return r.json()['data']
 def listed():
     a={}
@@ -64,11 +65,24 @@ def cvm():
     balance={key(x):x for x in table(z,'ativo_passivo')}
     try:a=listed()
     except Exception:a={}
+    def verify(k):
+        if k not in a:return k,None
+        try:
+            d=detail(a[k])
+            if d['tradingCode'].strip()==k:return k,code(d['cnpj'])
+        except Exception:pass
+        return k,None
+    with ThreadPoolExecutor(5) as pool:verified=dict(pool.map(verify,symbols))
+    print('RESULT verified',sum(bool(v) for v in verified.values()),[k for k,v in verified.items() if not v])
     for k in symbols:
-        x=byisin.get(k) or byid.get(aliases.get(k))
-        if not x and k in a:
-            try:x=byid.get(code(detail(a[k])['cnpj']))
-            except Exception:pass
+        cnpj=verified.get(k) or db.get(k,{}).get('verified') or aliases.get(k)
+        if not cnpj:
+            db.pop(k,None)
+            continue
+        x=byid.get(cnpj)
+        if k in db and code(db[k]['cnpj'])!=cnpj:
+            print('RESULT corrigido',k,cnpj)
+            del db[k]
         if not x:continue
         i=key(x)
         if i not in comp or i not in balance:continue
@@ -77,7 +91,7 @@ def cvm():
         if not v or v<=0:continue
         f=db.setdefault(k,{})
         if f.get('date','')>i[1]:continue
-        f.update(cnpj=i[0],date=i[1],version=i[2],isin=x['Codigo_ISIN'],name=x['Nome_Fundo_Classe'],segment=x['Segmento_Atuacao'],admin=x['Nome_Administrador'],management=x['Tipo_Gestao'],issued=x['Data_Entrega'],vp=v,pl=num(m['Patrimonio_Liquido']),holders=num(m['Total_Numero_Cotistas']),assets=num(m['Valor_Ativo']),listed=k in a)
+        f.update(verified=cnpj,cnpj=i[0],date=i[1],version=i[2],isin=x['Codigo_ISIN'],name=x['Nome_Fundo_Classe'],segment=x['Segmento_Atuacao'],admin=x['Nome_Administrador'],management=x['Tipo_Gestao'],issued=x['Data_Entrega'],vp=v,pl=num(m['Patrimonio_Liquido']),holders=num(m['Total_Numero_Cotistas']),assets=num(m['Valor_Ativo']),listed=k in a)
         for field in ['Total_Passivo','Direitos_Bens_Imoveis','CRI','CRI_CRA','FII','Total_Necessidades_Liquidez','Obrigacoes_Aquisicao_Imoveis','Obrigacoes_Securitizacao_Recebiveis']:
             f[field]=num(b.get(field))
     print('RESULT mensal',len(db),set(symbols)-db.keys())
@@ -103,7 +117,8 @@ def quarterly():
         vacant=sum(num(x['Area'])*num(x['Percentual_Vacancia']) for x in valid)
         positions=[x for x in holdings[i] if (num(x['Valor']) or 0)>0]
         total=sum(num(x['Valor']) for x in positions)
-        f.update(quarter=i[1],buildings=len(items),sample=len(valid),vacancy=100*vacant/size if size else None,positions=len(positions),largest=100*max(num(x['Valor']) for x in positions)/total if total else None)
+        if size and vacant/size>.4:print('RESULT anomalia',f['isin'],valid[0]['Percentual_Vacancia'],valid[0]['Percentual_Locado'])
+        f.update(quarter=i[1],buildings=len(items),sample=len(valid),vacancy=100*vacant/size if size and vacant/size<=.4 else None,positions=len(positions),largest=100*max(num(x['Valor']) for x in positions)/total if total else None)
 def news(k):
     url='https://news.google.com/rss/search?q='+k+'%20when:30d&hl=pt-BR&gl=BR&ceid=BR:pt-419'
     try:
@@ -115,11 +130,11 @@ def save():
     path.write_text(json.dumps(db,ensure_ascii=False,sort_keys=True,allow_nan=False))
 cvm()
 quarterly()
-for url in ['https://fiis.com.br/hglg11/','https://www.fundsexplorer.com.br/funds/hglg11','https://www.fii.pro/fii/hglg11','https://investidor10.com.br/fiis/hglg11/']:
-    try:
-        h=fetch(url).decode('utf8','ignore')
-        print('RESULT',url,len(h),[(s,h.count(s),h[h.find(s)-40:h.find(s)+145]) for s in ['fnet.','downloadDocumento','Gerencial']])
-    except Exception as e:print('RESULT',e)
-with ThreadPoolExecutor(5) as pool:list(pool.map(news,db))
-print('RESULT news',sum(bool(f.get('news')) for f in db.values()))
 save()
+for route,args in [('GetListedPreviousDocuments',dict(identifierFund='HGLG',type=1,pageNumber=1,pageSize=100)),('GetListedPreviousDocuments',dict(identifierFund='HGLG',type=2,pageNumber=1,pageSize=100))]:
+    try:print('RESULT',str(b3(route,**args))[:550])
+    except Exception as e:print('RESULT',e)
+for host in ['https://fnet.b3.com.br/fnet/publico/','https://fnet.bmfbovespa.com.br/fnet/publico/']:
+    base=host
+    try:print('RESULT',str(docs(session(),'11728688000147'))[:650])
+    except Exception as e:print('RESULT',e)
