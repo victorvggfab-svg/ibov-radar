@@ -43,7 +43,7 @@ from pydantic import BaseModel, Field
 # Principais papéis líquidos do IBOVESPA (você pode expandir para toda a carteira teórica da B3)
 IBOV_TOP15 = [
     "VALE3", "PETR4", "ITUB4", "BBDC4", "BBAS3",
-    "WEGE3", "B3SA3", "ABEV3", "ELET3", "RENT3",
+    "WEGE3", "B3SA3", "ABEV3", "AXIA3", "RENT3",
     "SUZB3", "PRIO3", "BBSE3", "CXSE3", "RADL3",
 ]
 
@@ -305,7 +305,7 @@ def analyze_with_gemini(
     macro_data: dict,
     stock_data: dict,
     news_list: list[dict],
-    model_name: str = "gemini-2.5-flash",
+    model_name: str = "gemini-3.5-flash-lite",
 ) -> dict:
     """Envia os dados reais coletados para o Gemini e garante saída JSON no esquema do frontend."""
     user_payload = {
@@ -359,6 +359,7 @@ def run_pipeline(tickers: list[str], output_path: Path, model_name: str, delay: 
     db["macro"] = macro_data
     db["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
+    updated = 0
     for idx, raw_ticker in enumerate(tickers, start=1):
         tk = raw_ticker.upper().replace(".SA", "").strip()
         print(f"[{idx}/{len(tickers)}] Processando {tk}...")
@@ -375,6 +376,7 @@ def run_pipeline(tickers: list[str], output_path: Path, model_name: str, delay: 
             db["stocks"][tk] = analysis
             # Salva após cada ativo para não perder progresso em execuções longas
             output_path.write_text(json.dumps(db, ensure_ascii=False, indent=2), encoding="utf-8")
+            updated += 1
             print(
                 f"   OK: {tk} | Cotação R$ {analysis['price']:.2f} | "
                 f"Nota {analysis['overallScore']:.1f} | Alvo R$ {analysis['targetPrice']:.2f} "
@@ -386,6 +388,9 @@ def run_pipeline(tickers: list[str], output_path: Path, model_name: str, delay: 
         if idx < len(tickers) and delay > 0:
             time.sleep(delay)
 
+    if not updated:
+        raise SystemExit("Nenhum ativo atualizado.")
+    print(f"Ativos atualizados: {updated}/{len(tickers)}")
     print(f"\nConcluído! Base salva em: {output_path.resolve()}")
 
 
@@ -410,8 +415,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--model",
-        default="gemini-2.5-flash",
-        help="Modelo Gemini utilizado na geração estruturada (padrão: gemini-2.5-flash).",
+        default="gemini-3.5-flash-lite",
+        help="Modelo Gemini utilizado na geração estruturada (padrão: gemini-3.5-flash-lite).",
     )
     parser.add_argument(
         "--delay",
