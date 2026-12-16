@@ -637,7 +637,7 @@
         </div>
       </div>
 
-      <!-- 4 FII Operational KPI Cards -->
+      <div id="filing" hidden class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3"></div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
           <div class="flex items-center justify-between">
@@ -692,7 +692,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
           <div class="flex items-center gap-2">
             <i data-lucide="newspaper" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Fatos Relevantes &amp; Proventos</h2>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Histórico e comunicados</h2>
           </div>
           <ul id="fii-news" class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
             <!-- Populated via JS -->
@@ -4230,7 +4230,7 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
       const coverage=market ? catalog.filter(k=>quotes[k]).length+' ações e '+IFIX_CATALOG.filter(x=>quotes[x.ticker]).length+' FIIs com preço' : 'Sem preços sincronizados';
       byId('last-update-time').textContent=formatBrtFromIso(market?.checked)||'Sem registro de coleta';
       byId('last-update-source').textContent=!market?'Base embutida':offline()?'Cópia local':'Automática • Yahoo Finance';
-      byId('last-update-coverage').textContent=coverage+' · '+Object.keys(STOCKS).length+' análises de ações e '+Object.keys(FIIS).length+' pareceres detalhados de FIIs';
+      byId('last-update-coverage').textContent=coverage+' · '+Object.keys(STOCKS).length+' análises de ações e '+Object.keys(FIIS).length+' pareceres de FIIs · '+Object.keys(filings).length+' fichas CVM';
       byId('sync-state').textContent=[
         baseTime?(offline()?'Base salva no dispositivo • fechamento '+(lastDay?brDay(lastDay):'indisponível'):'Coleta horária • preços sujeitos a atraso'):'Sem base sincronizada. Exibindo exemplos.',
         market?.missing?.length?'Sem atualização em '+market.missing.length+' ativos':'',
@@ -4531,6 +4531,88 @@ cache=null; if(sourceLabel.startsWith('Importação'))importedAt=formatBrtFromIs
 const inactive=new Set(['KISU11','SNFF11']);
 let cache, reports={};
 const method='Nota de mercado de 0 a 10. Cada indicador compara o fundo com os demais que têm dados, do pior ao melhor, com posição média nos empates. Média simples de pelo menos cinco indicadores. Menor volatilidade e queda menos profunda favorecem a nota. O volume é a mediana financeira de 60 pregões. A nota não mede qualidade de gestão ou risco de crédito.';
+let filings={};
+function enhance(f,d,q){
+ if(!d||!d.verified)return;
+ const pct=(v,b)=>Number.isFinite(v)&&b>0?fmtPct(100*v/b,false):'—';
+ const brl=v=>Number.isFinite(v)?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2}):'—';
+ const when=d.date.slice(0,7).split('-').reverse().join('/');
+ const ratio=q.price/d.vp;
+ const flag=ratio<0.2||ratio>3;
+ f.name=d.name;f.vpc=d.vp;f.pvp=flag?null:ratio;f.pl=brl(d.pl);
+ f.database+=' • Informe CVM '+when;
+ const qtr=d.quarter?brDay(d.quarter):'—';
+ const parts=[['Patrimônio líquido',f.pl],['Cotistas',d.holders?.toLocaleString('pt-BR')||'—'],['Passivo total / PL',pct(d.Total_Passivo,d.pl)],['Obrigações de aquisição / PL',pct(d.Obrigacoes_Aquisicao_Imoveis,d.pl)],['Securitização / PL',pct(d.Obrigacoes_Securitizacao_Recebiveis,d.pl)],['Reserva de liquidez / ativo',pct(d.Total_Necessidades_Liquidez,d.assets)],['Direitos imobiliários / ativo',pct(d.Direitos_Bens_Imoveis,d.assets)],['CRI ou CRI/CRA / ativo',pct(d.CRI_CRA??d.CRI,d.assets)],['Cotas de FIIs / ativo',pct(d.FII,d.assets)],['Vacância por área',d.vacancy!=null?fmtPct(d.vacancy,false)+' · '+d.sample+'/'+d.buildings+' imóveis':d.sample?'Em conferência':'Sem base aplicável'],['Posições financeiras positivas',d.positions??'—'],['Maior posição / carteira financeira',d.largest!=null?fmtPct(d.largest,false):'—']];
+ const category=IFIX_CATALOG.find(x=>x.ticker===q.ticker).category;
+ const rates=IFIX_CATALOG.filter(x=>x.category===category&&x.ticker!==q.ticker).map(x=>market?.close?.[x.ticker]?.dy12m).filter(v=>v>0&&Number.isFinite(v)).sort((a,b)=>a-b);
+ const income=market?.close?.[q.ticker]?.income;
+ const rate=(rates[Math.floor(rates.length/2)]+rates[Math.floor((rates.length-1)/2)])/2;
+ let note='Sem histórico suficiente para avaliar a renda.';
+ if(income?.length===12&&income.every(Number.isFinite)){
+ const sum=a=>a.reduce((x,y)=>x+y,0);
+ const prev=sum(income.slice(0,6)),last=sum(income.slice(6));
+ const annual=Math.min(prev+last,2*last);
+ note=`Distribuições por cota nos seis meses mais recentes de ${brl(last)}, ante ${brl(prev)} no semestre anterior. ${last<prev?'A renda recuou. Verifique a causa antes de projetá-la.':'A renda não recuou. Confirme se houve receitas não recorrentes.'}`;
+ if(!flag&&rates.length>=4&&annual>0&&rate>0){
+ const target=100*annual/rate;
+ f.reference={annual,rate,count:rates.length,target};
+ if(!FIIS[q.ticker]){
+ f.targetPrice=target;f.baseUpside=100*(target/q.price-1);f.baseDY=100*annual/q.price;f.baseTotalReturn=f.baseUpside+f.baseDY;
+ f.buyZone='—'; f.buyStatus='Sem margem definida';
+ f.scenarios=[.9,1,1.1].map((mult,i)=>{
+ const price=mult*target,dy=f.baseDY*mult;
+ return {name:['Queda','Base','Alta'][i],prem:brl(annual*mult)+' por cota ao ano',price,dy,total:100*(price/q.price-1)+dy};
+ });
+ f.methodology='Cenários com renda anual de −10%, base e +10%, mantendo o rendimento exigido. O retorno soma a variação da cota e a renda simulada. Não há garantia de pagamento.';
+ }
+ }
+ }
+ if(flag)note+=' Referência de renda suspensa até conferir a unidade de negociação.';
+ const analysis=flag?'P/VP em conferência. A diferença exige verificar eventos societários ou a unidade do informe.':`A cota está ${fmtPct(Math.abs(ratio-1)*100,false)} ${ratio<1?'abaixo':'acima'} do valor patrimonial de ${when}. A diferença pode refletir risco ou defasagem do laudo.`;
+ const exposure=(d.CRI_CRA??d.CRI)>d.assets*.4?'A exposição a recebíveis exige acompanhar devedores, garantias e atrasos.':d.FII>d.assets*.4?'A carteira de fundos exige verificar sobreposição de ativos e taxas.':'Confira contratos, concentração de receita e custos de imóveis ociosos.';
+ f.filing={parts,when,qtr,analysis,note,exposure};
+ if(!FIIS[q.ticker]){
+ f.manager='não confirmada';
+ f.summary=analysis+' '+note+' '+exposure+' '+f.summary;
+ f.verdictPersonal=f.verdictEdu='Análise documental';
+ f.bullTriggers=['Aumento da renda recorrente acima de '+brl(q.lastDiv)+' por cota.', 'Redução de obrigações sem queda de receitas.'];
+ f.bearTriggers=[exposure,'Aumento do passivo frente ao patrimônio ou redução das distribuições.'];
+ }
+}
+function display(f){
+ const el=byId('filing');el.replaceChildren();el.hidden=!f.filing;if(!f.filing)return;
+ const d=filings[f.ticker],{parts,when,qtr,analysis,note,exposure}=f.filing;
+ function add(txt,cls='text-sm',parent=el,tag='p'){
+ const p=document.createElement(tag);p.className=cls;p.textContent=txt;parent.append(p);return p;
+ }
+ function link(txt,url){
+ if(!/^https:\/\/(dados\.cvm\.gov\.br|news\.google\.com|fnet\.bmfbovespa\.com\.br|fnet\.b3\.com\.br)\//.test(url))return;
+ const a=add(txt,'block text-xs text-indigo-600 dark:text-indigo-300 underline',el,'a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+ }
+ add('Fundamentos • '+f.ticker,'font-bold text-lg');
+ add(`CVM ${when} · Entrega ${brDay(d.issued)} · CNPJ ${d.cnpj} · Gestão ${d.management} · Administrador ${d.admin}`,'text-xs text-slate-500');
+ add(analysis+' '+note+' '+exposure);
+ const grid=add('','grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2',el,'div');
+ for(const [l,v] of parts){
+ const cell=add('','rounded-xl bg-slate-100 dark:bg-slate-800 p-3',grid,'div');
+ add(l,'text-xs text-slate-500',cell);add(String(v),'text-sm font-bold break-words',cell);
+ }
+ add('Carteira e vacância em '+qtr+'. A vacância usa a área dos imóveis de renda acabados com dados válidos. Passivo inclui obrigações não financeiras. Vacância financeira, garantias e qualidade da gestão exigem confirmação no relatório gerencial.','text-xs text-slate-500');
+ if(f.reference){
+ const r=f.reference;
+ add('Valor de referência por renda • '+fmtBRL(r.target)+'  ('+fmtPct(100*(r.target/f.price-1))+' sobre a cota)','font-bold text-indigo-600 dark:text-indigo-300');
+ add(`Renda anual de ${fmtBRL(r.annual)} dividida pelo DY mediano de ${fmtPct(r.rate,false)} de ${r.count} outros fundos da categoria no fechamento. Usamos o menor valor entre 12 meses de proventos e o último semestre anualizado. Simulação independente do parecer, sensível à composição do grupo e a pagamentos extraordinários.`,'text-xs');
+ }
+ link('Informe mensal da CVM · arquivo anual','https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_'+d.date.slice(0,4)+'.zip');
+ if(d.quarter)link('Informe trimestral da CVM · arquivo anual','https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_'+d.quarter.slice(0,4)+'.zip');
+ for(const item of d.docs||[])link(item.date+' · '+item.title,item.url);
+ add(d.docsCheck?'Consulta ao Fundos.NET em '+brDay(d.docsCheck):'Consulta automática ao Fundos.NET pendente. Confira fatos relevantes e relatórios gerenciais na fonte.','text-xs text-slate-500');
+ link('Consultar documentos no Fundos.NET','https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM?cnpjFundo='+encodeURIComponent(d.cnpj));
+ add(FIIS[f.ticker]?.reviewDate?'Parecer gerado por IA em '+brDay(FIIS[f.ticker].reviewDate):FIIS[f.ticker]?'Parecer do arquivo original. Revisão semanal pendente.':'Ficha calculada com dados públicos. Parecer de IA pendente.','text-xs font-semibold');
+ if(d.news?.length)add('Notícias • consulta de '+brDay(d.newsCheck),'font-semibold text-sm');
+ for(const n of d.news||[])link(n.date+' · '+n.title,n.url);
+}
+
 function getFiiForView(ticker){
  const quotes=rows();
  if(cache!==quotes){
@@ -4568,6 +4650,7 @@ function getFiiForView(ticker){
  scenarios:[-10,0,10].map((v,i)=>({name:['Queda','Base','Alta'][i],prem:fmtPct(v)+' na cota',price:q.price*(1+v/100),dy:q.dy12m??null,total:q.dy12m==null?null:q.dy12m+v})),
  bullTriggers:['Aumento da renda recorrente e do volume negociado.'],bearTriggers:['Interrupção de proventos ou aumento da volatilidade.'],profile:item.category+' • Confirme os fundamentos no relatório gerencial.'};
  reports[q.ticker]={...(orig?priced(orig):f),isCatalogOnly:false,overallScore,pillars,multiples:pillars.map(p=>({label:p.name,value:p.detail})),summary:orig?`${summary} Parecer complementar (nota original ${orig.overallScore}/10) • ${orig.summary}`:summary};
+ enhance(reports[q.ticker],filings[q.ticker],q);
  }
  }
  return reports[ticker]||FIIS[ticker]||buildCatalogFiiProfile(IFIX_CATALOG.find(x=>x.ticker===ticker));
@@ -5628,7 +5711,7 @@ byId('criteria').textContent=method;
       const f = getFiiForView(state.selectedFii);
       if (!f) return;
 
-      const original=FIIS[f.ticker];
+      display(f);const original=FIIS[f.ticker];
       byId('original-report').hidden=!original;
       byId('original-body').replaceChildren();
       if(original)for(const line of [original.database+' • Nota original '+original.overallScore+'/10',original.summary,...original.pillars.map(p=>p.name+' • '+p.score+'/10 — '+p.detail),...original.multiples.map(m=>m.label+' • '+m.value)]){
@@ -5638,7 +5721,7 @@ byId('criteria').textContent=method;
       if (fiiCatBanner) fiiCatBanner.classList.toggle('hidden', !f.isCatalogOnly);
 
       document.getElementById('fii-ticker').textContent = f.ticker;
-      document.getElementById('fii-name').textContent = `${f.name} • Gestão: ${f.manager}`;
+      document.getElementById('fii-name').textContent = f.filing?f.name:`${f.name} • Gestão: ${f.manager}`;
       document.getElementById('fii-type-tag').textContent = f.typeTag;
       document.getElementById('fii-database').textContent = f.database;
       document.getElementById('fii-price').textContent = f.price !== null ? fmtBRL(f.price) : '—';
@@ -5674,7 +5757,7 @@ byId('criteria').textContent=method;
       document.getElementById('fii-kpi-buy-zone').textContent = f.buyZone;
       document.getElementById('fii-kpi-buy-status').textContent = f.buyStatus;
 
-      document.getElementById('fii-kpi-target-label').textContent = state.cvmMode ? 'Valor Justo Base (12m)' : 'Preço-Alvo (12m)';
+      document.getElementById('fii-kpi-target-label').textContent = f.reference&&!FIIS[f.ticker]?'Referência por renda':state.cvmMode ? 'Valor Justo Base (12m)' : 'Preço-Alvo (12m)';
       document.getElementById('fii-kpi-target-price').textContent = f.targetPrice !== null ? fmtBRL(f.targetPrice) : '—';
       document.getElementById('fii-kpi-target-upside').textContent = f.baseUpside !== null ? `Valorização Base: ${fmtPct(f.baseUpside)}` : 'Sem projeção';
 
@@ -6126,7 +6209,7 @@ autoLoadHostedData();
         const data = await resp.json();
         if(!Object.keys(data.stocks||{}).length)throw Error();
         localData=resp.headers.has('X-IBOV-Local');
-        market=data.market || null;
+        market=data.market || null;filings=data.filings||{};cache=null;
         if(!baseTime||data.updated_at!==baseTime)mergeImportedJson(data,'Automática');
         baseTime=data.updated_at||'Sem data';
         lastSync=Date.now();
