@@ -27,6 +27,23 @@ try:
         assert page.locator('#compare-table').is_visible()
         page.click('[data-tab=simulador]')
         assert page.locator('#sim-ticker-select optgroup').count()==9
+        page.click('[data-tab=fiis]')
+        assert page.locator('#ifix-catalog-tbody tr').count()==99
+        assert page.locator('[data-select-fii]').count()==3
+        assert page.inner_text('#fii-sim-cotas')=='175 cotas'
+        assert '204,75' in page.inner_text('#fii-sim-monthly')
+        page.click('[data-fii-cat=Papel]')
+        assert page.inner_text('#fii-ticker')=='KNCR11'
+        page.fill('#ifix-catalog-search','XPML11')
+        assert page.locator('#ifix-catalog-tbody tr').count()==1
+        page.click('[data-open-fii=XPML11]')
+        assert page.inner_text('#fii-ticker')=='XPML11'
+        page.fill('#fii-search','HGLG')
+        assert page.inner_text('#fii-ticker')=='HGLG11'
+        page.click('#btn-open-fii-prompt')
+        assert 'HGLG11' in page.inner_text('#agent-json-text')
+        page.click('[data-tab=analise]')
+        assert page.locator('#stock-ticker').is_visible()
         print(f'OK offline: {n} ativos, categorias, comparador e simulador')
         browser.close()
 finally:
