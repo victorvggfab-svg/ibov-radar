@@ -25,15 +25,15 @@ base='https://fnet.bmfbovespa.com.br/fnet/publico/'
 def session():
     s=requests.Session()
     a=s.get(base+'abrirGerenciadorDocumentosCVM',timeout=15)
-    m=re.search(r'name="_csrf" content="([^"]+)"|csrf_token ?= ?["\x27]([^"\x27]+)',a.text)
+    m=re.search(r'name="_csrf"\s+content="([^"]+)"|csrf_token ?= ?["\x27]([^"\x27]+)',a.text)
     if m:s.headers['CSRFToken']=m[1] or m[2]
     s.headers['X-Requested-With']='XMLHttpRequest'
     return s
 def docs(s,cnpj):
-    params={'o[0][dataEntrega]':'desc','idCategoriaDocumento':0,'idTipoDocumento':0,'idEspecieDocumento':0,'cnpj':cnpj,'cnpjFundo':cnpj,'s':0,'l':100,'situacao':'A','dataInicial':(today-dt.timedelta(days=100)).strftime('%d/%m/%Y'),'dataFinal':today.strftime('%d/%m/%Y')}
+    params={"d":1,"_":int(time.time()*1000),'o[0][dataEntrega]':'desc','idCategoriaDocumento':0,'idTipoDocumento':0,'idEspecieDocumento':0,'cnpj':cnpj,'cnpjFundo':cnpj,'s':0,'l':100,'situacao':'A','dataInicial':(today-dt.timedelta(days=100)).strftime('%d/%m/%Y'),'dataFinal':today.strftime('%d/%m/%Y')}
     r=s.get(base+'pesquisarGerenciadorDocumentosDados',params=params,timeout=15)
     r.raise_for_status()
-    if not r.text.strip().startswith('{'):print('RESULT response',r.url[:50],r.text.strip()[:130].replace('\n',' '))
+    if not r.text.strip().startswith("{"):raise ValueError("Consulta documental indisponível")
     return r.json()['data']
 def listed():
     a={}
@@ -132,8 +132,43 @@ def save():
 cvm()
 quarterly()
 save()
-for url in ['https://www.clubefii.com.br/fiis/HGLG11','https://fiis.pro/funds/HGLG11','https://www.fundamentus.com.br/fii_relatorios.php?papel=HGLG11','https://statusinvest.com.br/fundos-imobiliarios/hglg11','https://www.fundamentei.com/br/hglg11','https://www.meusdividendos.com/fundo-imobiliario/HGLG11','https://www.fundsexplorer.com.br/funds/HGLG11']:
-    try:
-        h=fetch(url).decode('utf8','ignore')
-        print('RESULT',url,len(h),[(s,h.count(s),h[h.find(s)-25:h.find(s)+90].replace('\n',' ')) for s in ['fnet.','downloadDocumento','Gerencial'] if s in h])
-    except Exception as e:print('RESULT',str(e)[:95])
+def publications():
+    s=session()
+    failures=0
+    for k,f in db.items():
+        try:
+            data=docs(s,f['cnpj'])
+            if not data:continue
+            if k==sorted(db)[0]:print('RESULT campos',list(data[0]))
+            records=[]
+            for item in data:
+                label=' '.join(str(item.get(key) or '') for key in ['categoriaDocumento','tipoDocumento','especieDocumento']).strip()
+                if not re.search('gerencial|fato relevante|comunicado ao mercado',label,re.I):continue
+                doc_id=int(item['id'])
+                url=base+'downloadDocumento?id='+str(doc_id)
+                records.append(dict(date=str(item.get('dataEntrega',''))[:10],title=label,url=url))
+                if 'gerencial' in label.lower() and f.get('pdf')!=url and not any('gerencial' in x['title'].lower() for x in records[:-1]):
+                    try:
+                        from pypdf import PdfReader
+                        pdf=PdfReader(io.BytesIO(fetch(url)))
+                        lines=[]
+                        for page in pdf.pages[:25]:
+                            for line in page.extract_text().splitlines():
+                                if re.search(r'vacância|inadimplência|alavancagem|garantias|resultado recorrente|LTV|WAULT',line,re.I) and len(line)<220:
+                                    lines.append(line)
+                        if lines:f.update(pdf=url,excerpt=lines[:15])
+                    except Exception:pass
+            f.update(docs=records[:12],docsCheck=str(today))
+            time.sleep(.35)
+        except Exception as e:
+            failures+=1
+            if failures>=3:break
+    print('RESULT documentos',sum(bool(f.get('docs')) for f in db.values()))
+try:publications()
+except Exception as e:print('RESULT documentos indisponíveis',type(e).__name__)
+with ThreadPoolExecutor(3) as pool:list(pool.map(news,db))
+for k in [k for k in db if db[k].get('newsCheck')!=str(today)]:
+    time.sleep(.4)
+    news(k)
+print('RESULT consultas de notícias',sum(f.get('newsCheck')==str(today) for f in db.values()))
+save()
