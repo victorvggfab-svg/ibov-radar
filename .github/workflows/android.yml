@@ -1,0 +1,53 @@
+name: Compilar Android
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/android.yml]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Preparar interface e testar dados
+        run: |
+          mkdir -p site/data out
+          cp data/ibov_data.json site/data/
+          pip install pillow playwright
+          python pwa/build.py
+          python pwa/test.py
+          python android/prepare.py
+          test -d "$ANDROID_HOME/platforms/android-36" || "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36'
+      - name: Compilar e conferir os pacotes
+        run: |
+          set -euo pipefail
+          gradle -p android --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g assembleRelease bundleRelease
+          cp android/build/outputs/apk/release/*-release-unsigned.apk out/IBOV-Radar.apk
+          cp android/build/outputs/bundle/release/*.aab out/IBOV-Radar.aab
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          cp "$tools/lib/apksigner.jar" out/
+          "$tools/aapt" dump badging out/IBOV-Radar.apk > "$RUNNER_TEMP/badging"
+          head -7 "$RUNNER_TEMP/badging"
+
+          curl -fsSL --retry 3 https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar -o "$RUNNER_TEMP/bundletool.jar"
+          java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle=out/IBOV-Radar.aab
+          cd out
+          sha256sum IBOV-Radar.* | tee SHA256SUMS.txt
+          ls -lh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IBOV-Radar-unsigned
+          path: out/
+          retention-days: 90
