@@ -19,7 +19,7 @@ db=json.loads(path.read_text()) if path.exists() else {'live':{},'close':{}}
 def clean(v):
     return round(float(v),4) if math.isfinite(v) else None
 
-def record(frame, at):
+def record(frame, at, fund):
     end=frame.index[-1].date()
     year=frame[frame.index.date> end-timedelta(days=365)]
     value=float(frame.Close.iloc[-1])
@@ -35,6 +35,18 @@ def record(frame, at):
         if len(div):
             out.update(lastDiv=clean(div.iloc[-1]),divDate=div.index[-1].date().isoformat(),
                        dy12m=clean(100*div.sum()/value))
+    if fund:
+        # Risco de preço, sem reinvestimento de proventos. Exclui o dia parcial do volume.
+        full=year.iloc[:-1] if at else year
+        if len(full)>=60:
+            out['volatility']=clean(full.Close.pct_change().std()*math.sqrt(252)*100)
+            out['drawdown']=clean(100*(full.Close/full.Close.cummax()-1).min())
+            out['turnover']=clean((full.Close*full.Volume).tail(60).median())
+        if 'Dividends' in frame and frame.index[0].date()<=end-timedelta(days=365):
+            # Doze meses civis encerrados, com meses sem registros explicitados.
+            month=end.year*12+end.month
+            paid=frame.Dividends.groupby(frame.index.year*12+frame.index.month).sum()
+            out['income']=[clean(paid.get(i,0)) for i in range(month-12,month)]
     return out
 
 def collect(tk):
@@ -49,8 +61,8 @@ def collect(tk):
             day=frame.index[-1].date()
             if (now.date()-day).days>10: raise ValueError('série desatualizada '+str(day))
             closed=frame if now.hour>=18 and (now.hour>18 or now.minute>=20) else frame[frame.index.date<now.date()]
-            final=record(closed,None) if len(closed) else None
-            live=record(frame,now.strftime('%H:%M') if day==now.date() and day not in closed.index.date else None)
+            final=record(closed,None,tk in funds) if len(closed) else None
+            live=record(frame,now.strftime('%H:%M') if day==now.date() and day not in closed.index.date else None,tk in funds)
             return tk,live,final
         except Exception as exc:
             if attempt: print('::warning::'+tk+' '+str(exc)[:110])
