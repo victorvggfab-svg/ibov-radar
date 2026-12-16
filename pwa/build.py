@@ -33,3 +33,12 @@ if market.exists():
     bundle['market']=json.loads(market.read_text())
     assert bundle['market']['live'] and bundle['market']['close']
     path.write_text(json.dumps(bundle,ensure_ascii=False,allow_nan=False))
+
+filings=Path('data/fundos.json')
+if filings.exists():
+    path=site/'data/ibov_data.json'
+    bundle=json.loads(path.read_text())
+    docs=json.loads(filings.read_text())
+    assert all(d.get('verified') and d['vp']>0 for d in docs.values())
+    bundle['filings']=docs
+    path.write_text(json.dumps(bundle,ensure_ascii=False,allow_nan=False))
