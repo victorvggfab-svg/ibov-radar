@@ -24,6 +24,7 @@ Exemplos de uso:
 from __future__ import annotations
 
 import argparse
+from threading import Lock
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
@@ -458,17 +459,29 @@ def run_pipeline(tickers: list[str], output_path: Path, model_name: str, delay: 
     db["macro"] = macro_data
     db["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
+    gate = Lock()
+    next_call = 0.0
+
     def process(tk):
+        nonlocal next_call
         market_data = fetch_stock_market_data(tk)
         news = fetch_recent_news(tk, market_data["name"])
-        for attempt in range(4):
+        for attempt in range(7):
+            with gate:
+                time.sleep(max(0, next_call - time.monotonic()))
+                next_call = time.monotonic() + max(5, delay)
             try:
                 analysis = analyze_with_gemini(client, macro_data, market_data, news, model_name)
                 break
             except Exception as exc:
-                if getattr(exc, "code", None) not in (500, 502, 503, 504) or attempt == 3:
+                code = getattr(exc, "code", None)
+                if code == 429 and "per minute" in str(exc).lower() and attempt < 6:
+                    with gate:
+                        next_call = max(next_call, time.monotonic()+62)
+                    continue
+                if code not in (500, 502, 503, 504) or attempt == 6:
                     raise
-                time.sleep(5 * 2**attempt)
+                time.sleep(min(40, 5 * 2**attempt))
         analysis.update(ticker=tk, price=market_data["price"], database=market_data["last_date"])
         analysis["category"] = next((name for name, group in CATEGORIES.items() if tk in group), "Outros")
         return analysis
