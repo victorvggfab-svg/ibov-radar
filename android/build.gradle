@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' version '8.13.2' }
+android {
+    namespace 'io.github.victorvggfab.ibovradar'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.victorvggfab.ibovradar'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        upload {
+            storeFile file(System.getenv('UPLOAD_KEY'))
+            storePassword System.getenv('UPLOAD_PASSWORD')
+            keyAlias 'upload'
+            keyPassword System.getenv('UPLOAD_PASSWORD')
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.upload } }
+}
