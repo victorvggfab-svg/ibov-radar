@@ -73,7 +73,7 @@
         </div>
         <div>
           <h1 class="text-base font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">IBOV Radar</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"><span id="header-stock-count">7</span> ativos do IBOVESPA • B3</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"><span id="header-stock-count">7</span> análises • 76 ativos • 9 categorias</p>
         </div>
       </div>
 
@@ -124,17 +124,20 @@
 
     <!-- ==================== VIEW 1: ANÁLISE DE ATIVO ==================== -->
     <section id="view-analise" class="space-y-6 fade-in">
-      <!-- Stock Selector + Search Bar -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2" id="ticker-pills">
-          <!-- Populated via JS -->
-        </div>
-        <div class="relative w-full lg:w-72 shrink-0">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex flex-col lg:flex-row gap-3 lg:items-center">
+          <label for="category" class="text-sm font-bold">Categoria</label>
+          <select aria-label="Categoria" class="min-w-0 max-w-full w-full lg:w-auto rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800" id="category"></select>
+          <span class="flex-1 text-xs text-slate-500 dark:text-slate-300" id="coverage" aria-live="polite"></span>
+                  <div class="relative w-full lg:w-72 shrink-0">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="ticker-search" type="text" placeholder="Filtrar ticker, empresa ou setor..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <input id="ticker-search" type="text" placeholder="Buscar ativo, empresa ou setor" class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
+        </div>
+        <div class="flex flex-wrap gap-2 max-h-48 overflow-y-auto" id="ticker-pills"></div>
+        <p class="text-xs text-amber-700 dark:text-amber-300" id="missing" hidden></p>
       </div>
-
+      <div id="analysis-results" class="space-y-6">
       <!-- Hero Card: Stock Identity, Price, 52W Range, Overall Score & Verdict -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -349,6 +352,7 @@
           <p id="stock-profile" class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 2: COMPARADOR ==================== -->
@@ -359,7 +363,7 @@
             <h2 class="text-lg font-bold text-slate-900 dark:text-white">Comparador Lado a Lado</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400">Selecione os ativos carregados para comparar fundamentos, múltiplos e retorno esperado.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2" id="compare-checkboxes">
+          <select aria-label="Categoria para comparar" class="min-w-0 max-w-full w-full lg:w-auto rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800" id="compare-category"></select><div class="flex flex-wrap items-center gap-2 max-h-48 overflow-y-auto w-full" id="compare-checkboxes">
             <!-- Populated via JS -->
           </div>
         </div>
@@ -1203,17 +1207,41 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
       return state.cvmMode ? stock.verdictEdu : stock.verdictPersonal;
     }
 
+    const groups = {"Bancos, Serviços Financeiros e Seguros": ["ITUB4", "BBDC4", "BBDC3", "BPAC11", "BBAS3", "SANB11", "B3SA3", "ITSA4", "BBSE3", "CXSE3", "PSSA3"], "Energia Elétrica e Saneamento": ["AXIA3", "ENEV3", "EQTL3", "CPLE3", "CMIG4", "ENGI11", "EGIE3", "ISAE4", "TAEE11", "CPFE3", "AURE3", "SBSP3", "CSMG3"], "Petróleo, Gás, Biocombustíveis e Distribuição": ["PETR4", "PETR3", "PRIO3", "BRAV3", "VBBR3", "UGPA3", "CSAN3"], "Mineração, Siderurgia e Papel & Celulose": ["VALE3", "CMIN3", "BRAP4", "GGBR4", "GOAU4", "CSNA3", "USIM5", "SUZB3", "KLBN11"], "Indústria, Bens de Capital, Logística e Mobilidade": ["WEGE3", "EMBJ3", "POMO4", "RENT3", "RAIL3", "MOTV3", "VAMO3"], "Varejo, Consumo, Alimentos e Bebidas": ["ABEV3", "MBRF3", "BEEF3", "RADL3", "ASAI3", "LREN3", "NATU3", "VIVA3", "AZZA3", "MGLU3", "CEAB3"], "Construção Civil e Shoppings": ["CYRE3", "CURY3", "TEND3", "DIRR3", "MRVE3", "ALOS3", "MULT3", "IGTI11"], "Saúde, Bem-Estar e Educação": ["RDOR3", "FLRY3", "HYPE3", "HAPV3", "SMFT3", "COGN3", "YDUQ3"], "Telecomunicações e Tecnologia": ["VIVT3", "TIMS3", "TOTS3"]};
+    const catalog = Object.values(groups).flat();
+    const categoryFor = tk => Object.keys(groups).find(k=>groups[k].includes(tk)) || 'Outros';
+    const byId = id => document.getElementById(id);
+    const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    function configureCategories(){
+      for(const id of ['category','compare-category']){
+        const el=byId(id), prev=el.value;
+        el.replaceChildren(new Option('Todas as categorias',''));
+        for(const [name,keys] of Object.entries(groups)){
+          const count=keys.filter(k=>STOCKS[k]).length;
+          const option=new Option(name+' ('+count+'/'+keys.length+')',name);
+          option.disabled=id==='compare-category' && !count;
+          el.add(option);
+        }
+        el.value=prev;
+      }
+    }
     function updateHeaderStockCount() {
-      const el = document.getElementById('header-stock-count');
+      configureCategories(); const el = document.getElementById('header-stock-count');
       if (el) el.textContent = Object.keys(STOCKS).length;
     }
 
     function populateSimSelect() {
       const sel = document.getElementById('sim-ticker-select');
       if (!sel) return;
-      sel.innerHTML = Object.values(STOCKS).map((s) =>
-        `<option value="${s.ticker}">${s.ticker} — ${s.name}</option>`
-      ).join('');
+      sel.replaceChildren();
+      for(const name of [...Object.keys(groups),'Outros']){
+        const group=document.createElement('optgroup');
+        group.label=name;
+        for(const tk of Object.keys(STOCKS).sort()){
+          if(categoryFor(tk)===name) group.append(new Option(tk+' — '+STOCKS[tk].name,tk));
+        }
+        if(group.childElementCount) sel.append(group);
+      }
       sel.value = STOCKS[state.simTicker] ? state.simTicker : Object.keys(STOCKS)[0];
     }
 
@@ -1234,6 +1262,7 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
       if (added > 0) {
         updateHeaderStockCount();
         populateSimSelect();
+        loadSimulatorDefaults(state.simTicker);
         renderAnalysisView();
         renderComparatorView();
         renderPromptView();
@@ -1261,16 +1290,20 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
     // ==================== RENDER: TICKER PILLS ====================
     function renderTickerPills() {
       const container = document.getElementById('ticker-pills');
-      const q = state.searchQuery.trim().toLowerCase();
-      const entries = Object.values(STOCKS).filter((s) =>
-        !q || s.ticker.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q)
-      );
-
-      if (entries.length === 0) {
-        container.innerHTML = '<span class="text-xs text-slate-400 py-1">Nenhum ativo encontrado. Use "Importar JSON" para adicionar outros tickers do IBOVESPA.</span>';
+      const q=normalize(state.searchQuery.trim());
+      const scope=groups[byId('category').value] || [...new Set([...catalog,...Object.keys(STOCKS)])];
+      const keys=scope.filter(tk=>normalize([tk,STOCKS[tk]?.name,STOCKS[tk]?.sector,categoryFor(tk)].join(' ')).includes(q));
+      const pending=keys.filter(k=>!STOCKS[k]);
+      const entries=keys.filter(k=>STOCKS[k]).map(k=>STOCKS[k]);
+      byId('coverage').textContent=entries.length+' de '+keys.length+' com análise';
+      byId('missing').hidden=!pending.length;
+      byId('missing').textContent='Sem análise disponível: '+pending.join(', ');
+      byId('analysis-results').hidden=!entries.length;
+      if(!entries.length){
+        container.textContent=keys.length ? '' : 'Nenhum ativo encontrado nesta categoria.';
         return;
       }
-
+      if(!keys.includes(state.selectedTicker)) state.selectedTicker=entries[0].ticker;
       container.innerHTML = entries.map((s) => {
         const active = s.ticker === state.selectedTicker;
         const baseCls = active
@@ -1297,11 +1330,12 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
     // ==================== RENDER: ANALYSIS VIEW ====================
     function renderAnalysisView() {
       renderTickerPills();
+      if(byId('analysis-results').hidden) return;
       const s = STOCKS[state.selectedTicker];
       if (!s) return;
 
       document.getElementById('stock-ticker').textContent = s.ticker;
-      document.getElementById('stock-name').textContent = `${s.name} • ${s.sector}`;
+      document.getElementById('stock-name').textContent = `${s.name} • ${categoryFor(s.ticker)}`;
       document.getElementById('stock-governance-tag').textContent = s.governanceTag;
       document.getElementById('stock-database').textContent = s.database;
       document.getElementById('stock-price').textContent = fmtBRL(s.price);
@@ -1479,8 +1513,9 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
 
     // ==================== RENDER: COMPARATOR VIEW ====================
     function renderComparatorView() {
-      const allKeys = Object.keys(STOCKS);
-      state.compareTickers = state.compareTickers.filter((tk) => STOCKS[tk]);
+      const scope=groups[byId('compare-category').value] || Object.keys(STOCKS);
+      const allKeys=scope.filter(k=>STOCKS[k]);
+      state.compareTickers = state.compareTickers.filter((tk) => allKeys.includes(tk));
       if (state.compareTickers.length === 0 && allKeys.length > 0) {
         state.compareTickers = allKeys.slice(0, 3);
       }
@@ -1514,8 +1549,9 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
 
       const list = state.compareTickers.map((tk) => STOCKS[tk]);
       const rows = [
-        { label: 'Setor', fn: (s) => s.sector },
-        { label: 'Cotação (15/12/26)', fn: (s) => `<strong>${fmtBRL(s.price)}</strong>` },
+        { label: 'Categoria', fn: (s) => categoryFor(s.ticker) },
+        { label: 'Data da cotação', fn: (s) => s.database },
+        { label: 'Cotação', fn: (s) => `<strong>${fmtBRL(s.price)}</strong>` },
         { label: 'Variação 30d', fn: (s) => `<span class="${s.var30d >= 0 ? 'text-emerald-600' : 'text-rose-500'} font-semibold">${fmtPct(s.var30d)}</span>` },
         { label: 'Nota Geral (0–10)', fn: (s) => `<strong class="text-emerald-600 dark:text-emerald-400">${s.overallScore.toFixed(1).replace('.', ',')}</strong>` },
         { label: 'P/L (12M)', fn: (s) => s.compareMetrics.pl },
@@ -1724,10 +1760,21 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
 
+      byId('category').onchange=()=>{
+        byId('ticker-search').value=state.searchQuery='';
+        byId('ticker-pills').scrollTop=0;
+        renderAnalysisView();
+        renderPromptView();
+      };
+      byId('compare-category').onchange=()=>{
+        state.compareTickers=[];
+        renderComparatorView();
+      };
       // Ticker search
       document.getElementById('ticker-search').addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
-        renderTickerPills();
+        renderAnalysisView();
+        renderPromptView();
       });
 
       // Import JSON file button
