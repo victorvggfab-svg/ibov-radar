@@ -2,18 +2,29 @@ name: Atualizar Dados IBOV Radar
 
 on:
   schedule:
-    # Executa automaticamente toda sexta-feira às 21:00 UTC (18:00 horário de Brasília, após fechamento da B3)
-    - cron: '0 21 * * 5'
+    # Executa diariamente, a cada hora, das 10h37 às 18h37 (Horário de Brasília, UTC-3)
+    # Equivalente em UTC: 13:37, 14:37, 15:37, 16:37, 17:37, 18:37, 19:37, 20:37 e 21:37
+    - cron: '37 13-21 * * *'
+    - cron: '0 23 * * 5'
   workflow_dispatch:
     inputs:
       preset:
-        description: 'Preset de ativos (top15 = 15 principais | ibov = todos os 76 ativos do IBOVESPA)'
+        description: 'Preset (core = 15 ações + 15 FIIs | top15 | ibov = 76 ações | ifix15 | ifix = 99 FIIs | all = 175 ativos)'
         required: false
-        default: 'top15'
+        default: 'core'
         type: choice
         options:
+          - core
           - top15
           - ibov
+          - ifix15
+          - ifix
+          - all
+      asset_type:
+        description: Tipo para tickers avulsos
+        type: choice
+        options: [auto, stock, fii]
+        default: auto
       tickers:
         description: 'Opcional: tickers específicos separados por espaço (sobrescreve o preset)'
         required: false
@@ -22,7 +33,7 @@ on:
 permissions:
   contents: write
 
-concurrency: ibov-data
+concurrency: ibov-analysis
 
 jobs:
   atualizar:
@@ -44,14 +55,15 @@ jobs:
       - name: Coletar dados da B3/BCB e gerar análises com Gemini
         env:
           PYTHONUNBUFFERED: "1"
-          PRESET: ${{ inputs.preset || 'ibov' }}
+          PRESET: ${{ inputs.preset || (github.event.schedule == '0 23 * * 5' && 'ibov') || 'core' }}
+          ASSET_TYPE: ${{ inputs.asset_type || 'auto' }}
           TICKERS: ${{ github.event.inputs.tickers }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
         run: |
           if [ -n "$TICKERS" ]; then
             read -ra symbols <<< "$TICKERS"
-            python ibov_pipeline.py --tickers "${symbols[@]}" --output data/ibov_data.json
+            python ibov_pipeline.py --asset-type "$ASSET_TYPE" --tickers "${symbols[@]}" --output data/ibov_data.json
           else
             python ibov_pipeline.py --preset "$PRESET" --output data/ibov_data.json
           fi
