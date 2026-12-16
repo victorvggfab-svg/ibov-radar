@@ -1,12 +1,12 @@
 name: Publicar IBOV Radar
 on:
   workflow_run:
-    workflows: ["Atualizar Dados IBOV Radar"]
+    workflows: ["Atualizar Dados IBOV Radar", "Mercado IBOV e FIIs"]
     branches: [main]
     types: [completed]
   push:
     branches: [main]
-    paths: [index.html, data/ibov_data.json, "pwa/**"]
+    paths: [index.html, data/ibov_data.json, data/market.json, "pwa/**"]
   workflow_dispatch:
 
 permissions:
