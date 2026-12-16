@@ -1,0 +1,58 @@
+name: Testar Android
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Execução que gerou o APK
+        required: true
+  push:
+    branches: [main]
+    paths: [.github/workflows/testar-android.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build || '49934300175' }}
+          name: IBOV-Radar-unsigned
+      - name: Testar a primeira abertura offline
+        run: |
+          set -eu
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/debug.p12" -storepass android -alias debug -keyalg RSA -dname "CN=Android Debug" -validity 2
+          "$tools/apksigner" sign --ks "$RUNNER_TEMP/debug.p12" --ks-pass pass:android IBOV-Radar.apk
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image="system-images;android-35;google_apis;x86_64"
+          "$sdk/sdkmanager" "$image" "emulator"
+          echo no | "$sdk/avdmanager" create avd -n radar -k "$image" -d pixel_6
+          sudo chown "$USER" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd radar -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
+          trap 'tail -20 /tmp/emu.log; adb emu kill || true' EXIT
+          timeout 240 adb wait-for-device
+          for i in {1..90}; do if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; then break; fi; sleep 2; done
+          adb shell input keyevent 82
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb install IBOV-Radar.apk
+          adb shell am start -W -n io.github.victorvggfab.ibovradar/.Radar
+          sleep 20
+          adb exec-out screencap -p > tela.png
+          adb logcat -d | grep -E 'AndroidRuntime|chromium.*CONSOLE' | tail -15 || true
+          adb shell dumpsys activity activities | grep -i 'ResumedActivity.*ibovradar'
+          adb shell uiautomator dump /sdcard/view.xml
+          adb pull /sdcard/view.xml
+          grep -Eo 'Cópia local|Base salva|WEGE3|FIIs|IBOV Radar' view.xml | sort -u
+          grep -Eq 'Cópia local|Base salva|WEGE3|FIIs' view.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Tela-Android
+          path: |
+            tela.png
+            view.xml
