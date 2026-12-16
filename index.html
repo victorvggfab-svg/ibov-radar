@@ -16,7 +16,7 @@
       installEvent=event;
     });
   </script>
-  <title>IBOV Radar — Análise Fundamentalista IBOVESPA</title>
+  <title>IBOV Radar — Ações e fundos imobiliários</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -86,7 +86,7 @@
         </div>
         <div>
           <h1 class="text-base font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">IBOV Radar</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"><span id="header-stock-count">7</span> análises • 76 ativos • 9 categorias</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"><span id="header-stock-count">7</span> ações • <span id="header-fii-count">3</span> FIIs analisados</p>
         </div>
       </div>
 
@@ -94,6 +94,9 @@
       <nav id="main-nav" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl overflow-x-auto max-w-full" aria-label="Navegação principal">
         <button type="button" data-tab="analise" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
           Análise de Ativo
+        </button>
+        <button type="button" data-tab="fiis" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          FIIs (IFIX)
         </button>
         <button type="button" data-tab="comparador" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
           Comparador
@@ -381,6 +384,335 @@
     </section>
 
     <!-- ==================== VIEW 2: COMPARADOR ==================== -->
+    <!-- ==================== VIEW 1B: FIIs (IFIX) ==================== -->
+    <section id="view-fiis" class="hidden space-y-6 fade-in">
+      <div class="flex flex-wrap gap-3 justify-between items-center bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl px-4 py-3">
+        <div><h2 class="font-bold text-indigo-800 dark:text-indigo-200">Fundos imobiliários</h2>
+        <p class="text-xs mt-1">Base de dezembro de 2026 • Atualização manual. Consulte a data de cada análise.</p></div>
+        <button type="button" id="jump-catalog" class="rounded-lg px-3 py-2 text-xs font-bold bg-indigo-700 text-white">Ver catálogo de 99 FIIs ↓</button>
+      </div>
+      <!-- FII Selector + Category Filter -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" id="fii-pills">
+          <!-- Populated via JS -->
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="relative w-44 sm:w-52">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+            <input id="fii-search" type="text" placeholder="Buscar nas análises" class="w-full pl-8 pr-2.5 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div id="fii-category-filters" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+            <button type="button" data-fii-cat="Todos" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">Todos</button>
+            <button type="button" data-fii-cat="Tijolo" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300">Tijolo</button>
+            <button type="button" data-fii-cat="Papel" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300">Papel</button>
+          </div>
+          <button type="button" id="btn-open-fii-prompt" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Prompt de FIIs</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="fii-details" class="space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="fii-ticker" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">HGLG11</span>
+              <span id="fii-verdict-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Compra</span>
+              <span id="fii-type-tag" class="px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">Tijolo • Logística</span>
+            </div>
+            <p id="fii-name" class="text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300">Pátria Log FII • Gestão: Pátria Investimentos</p>
+            <p id="fii-database" class="text-xs text-slate-400">Base: fechamento 15/12/2026 (B3) • Último Relatório Gerencial</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-5">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Cotação Atual</p>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="fii-price" class="text-3xl font-extrabold text-slate-900 dark:text-white">R$ 142,70</span>
+                <span id="fii-var30" class="text-xs font-semibold text-rose-600 dark:text-rose-400">-1,5% (30d)</span>
+              </div>
+              <p id="fii-var12m" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">12 meses: -1,2% • PL: R$ 7,66 bi</p>
+            </div>
+
+            <div class="h-12 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+
+            <div class="flex items-center gap-3 bg-indigo-50/70 dark:bg-indigo-950/40 px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800/70">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-indigo-700 dark:text-indigo-300">P/VP Atual</p>
+                <p id="fii-pvp" class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300 leading-tight">0,86x</p>
+                <p id="fii-vpc" class="text-[11px] text-slate-500 dark:text-slate-400">VP/Cota: R$ 165,02</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/80 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Nota FII</p>
+                <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 leading-tight"><span id="fii-score">8,8</span><span class="text-sm font-medium text-slate-400">/10</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 52-Week Price Range Bar -->
+        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
+            <span>Mínima 52 sem: <strong id="fii-min52" class="text-slate-700 dark:text-slate-200">R$ 139,56</strong></span>
+            <span class="font-medium text-slate-600 dark:text-slate-300">Posição na faixa de 52 semanas</span>
+            <span>Máxima 52 sem: <strong id="fii-max52" class="text-slate-700 dark:text-slate-200">R$ 157,14</strong></span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full relative overflow-hidden">
+            <div id="fii-range52-fill" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 20%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 FII Operational KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span id="fii-kpi-buy-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Zona de Compra</span>
+            <i data-lucide="target" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          </div>
+          <p id="fii-kpi-buy-zone" class="text-xl font-extrabold text-slate-900 dark:text-white mt-2">R$ 138,00 – R$ 148,50</p>
+          <p id="fii-kpi-buy-status" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">P/VP alvo até 0,90x</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span id="fii-kpi-target-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Preço-Alvo (12m)</span>
+            <i data-lucide="crosshair" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+          </div>
+          <p id="fii-kpi-target-price" class="text-xl font-extrabold text-slate-900 dark:text-white mt-2">R$ 158,00</p>
+          <p id="fii-kpi-target-upside" class="text-xs text-blue-600 dark:text-blue-400 font-medium mt-1">Valorização Base: +10,7%</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Renda Isenta &amp; Total</span>
+            <i data-lucide="coins" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          </div>
+          <p id="fii-kpi-dy" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">DY 9,4% a.a.</p>
+          <p id="fii-kpi-last-div" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Último: R$ 1,17/cota • Total 12m: +20,1%</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span id="fii-kpi-op-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Operacional &amp; Liquidez</span>
+            <i data-lucide="building-2" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+          </div>
+          <p id="fii-kpi-op-main" class="text-xl font-extrabold text-slate-900 dark:text-white mt-2">Vacância 2,5%</p>
+          <p id="fii-kpi-op-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Liq. diária: R$ 15,88 mi • Cap Rate 10,4%</p>
+        </div>
+      </div>
+
+      <!-- Executive Summary + Recent FII News -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Resumo Executivo &amp; Tese Imobiliária</h2>
+          </div>
+          <p id="fii-summary" class="text-sm leading-relaxed text-slate-700 dark:text-slate-300"></p>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2" id="fii-multiples-chips">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="newspaper" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Fatos Relevantes &amp; Proventos</h2>
+          </div>
+          <ul id="fii-news" class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
+            <!-- Populated via JS -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6 FII Pillars: Radar Chart + Detailed Cards -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="radar" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Diagnóstico Específico de FIIs (6 Pilares IFIX)</h2>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Critérios dedicados para fundos imobiliários (0 a 10)</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 relative h-72">
+            <canvas id="fii-radar-chart"></canvas>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3" id="fii-pillars-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Green Flags & Red Flags -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-emerald-50/70 dark:bg-emerald-950/25 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 p-5 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold uppercase tracking-wide">Bandeiras Verdes (Diferenciais do Fundo)</h3>
+          </div>
+          <ul id="fii-green-flags" class="space-y-2 text-sm text-emerald-950 dark:text-emerald-100"></ul>
+        </div>
+
+        <div class="bg-rose-50/70 dark:bg-rose-950/25 rounded-2xl border border-rose-200 dark:border-rose-900/60 p-5 space-y-3">
+          <div class="flex items-center gap-2 text-rose-800 dark:text-rose-300">
+            <i data-lucide="alert-octagon" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold uppercase tracking-wide">Bandeiras Vermelhas (Riscos Imobiliários)</h3>
+          </div>
+          <ul id="fii-red-flags" class="space-y-2 text-sm text-rose-950 dark:text-rose-100"></ul>
+        </div>
+      </div>
+
+      <!-- 3 Scenarios + Interactive Monthly Passive Income Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Cenários de Retorno Total (12 Meses)</h2>
+          </div>
+          <p id="fii-methodology" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                  <th class="py-2.5 pr-2 font-semibold">Cenário</th>
+                  <th class="py-2.5 px-2 font-semibold">Premissas</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">Cota</th>
+                  <th class="py-2.5 px-2 font-semibold text-right">DY</th>
+                  <th class="py-2.5 pl-2 font-semibold text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody id="fii-scenarios-tbody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="wallet" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">Simulador de Renda Mensal</h2>
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">Isento IR (PF)*</span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-600 dark:text-slate-300">Aporte Simulado</span>
+              <span id="fii-sim-aporte-val" class="text-emerald-700 dark:text-emerald-400 font-extrabold">R$ 25.000,00</span>
+            </div>
+            <input id="fii-sim-aporte" type="range" min="1000" max="200000" step="1000" value="25000" class="w-full cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span>R$ 1 mil</span>
+              <span>R$ 100 mil</span>
+              <span>R$ 200 mil</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <p class="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400">Cotas Estimadas</p>
+              <p id="fii-sim-cotas" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">175</p>
+              <p id="fii-sim-invested" class="text-[11px] text-slate-500 dark:text-slate-400">Efetivo: R$ 24.972,50</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+              <p class="text-[10px] uppercase font-semibold text-emerald-700 dark:text-emerald-300">Renda Mensal Est.</p>
+              <p id="fii-sim-monthly" class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">R$ 204,75</p>
+              <p id="fii-sim-yoc" class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80">~0,82% ao mês</p>
+            </div>
+            <div class="col-span-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+              <div>
+                <p class="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400">Renda Anual Projetada (12m)</p>
+                <p id="fii-sim-annual" class="text-base font-extrabold text-slate-900 dark:text-white">R$ 2.457,00</p>
+              </div>
+              <span id="fii-sim-base-div" class="text-[11px] text-slate-500 dark:text-slate-400 text-right">Base: R$ 1,17/cota/mês</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400 leading-snug">*Projeção linear baseada no último provento mensal; rendimentos de FIIs variam conforme caixa, inflação, vacância e Selic. Isenção de IR para PF sujeita à Lei 11.033/2004.</p>
+        </div>
+      </div>
+
+      <!-- Catalysts + Risk Profile -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold">Gatilhos de Alta</h3>
+          </div>
+          <ul id="fii-bull-triggers" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"></ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 text-rose-600 dark:text-rose-400">
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold">Gatilhos de Baixa / Riscos</h3>
+          </div>
+          <ul id="fii-bear-triggers" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"></ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <h3 class="text-sm font-bold">Perfil &amp; Papel na Carteira</h3>
+          </div>
+          <p id="fii-profile" class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+        </div>
+      </div>
+
+      </div>
+      <!-- Catálogo Completo do IFIX (99 FIIs por Categoria — Base Dez/2026) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white">Catálogo IFIX • 99 fundos por categoria</h2>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Referência do arquivo de dezembro de 2026. Abra uma análise disponível ou copie o prompt para estudar outro fundo.</p>
+          </div>
+          <div class="relative w-full lg:w-64 shrink-0">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="ifix-catalog-search" type="text" placeholder="Buscar nos 99 fundos..." class="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div id="ifix-catalog-filters" class="flex flex-wrap items-center gap-1.5">
+          <!-- Populated via JS -->
+        </div>
+
+        <div class="overflow-x-auto max-h-96 overflow-y-auto border border-slate-100 dark:border-slate-800 rounded-xl">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="sticky top-0 bg-slate-50 dark:bg-slate-800/95 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 z-10">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold">Ticker</th>
+                <th class="py-2.5 px-3 font-semibold">Fundo Imobiliário</th>
+                <th class="py-2.5 px-3 font-semibold">Categoria</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Val. Mercado</th>
+                <th class="py-2.5 px-3 font-semibold text-right">% IFIX</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="ifix-catalog-tbody" class="divide-y divide-slate-100 dark:divide-slate-800">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <span id="ifix-catalog-count">Exibindo 99 de 99 FIIs do IFIX</span>
+          <span>Pesos informados no arquivo, sujeitos a arredondamento.</span>
+        </div>
+      </div>
+    </section>
     <section id="view-comparador" class="hidden space-y-6 fade-in">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -506,19 +838,34 @@
 
     <!-- ==================== VIEW 4: MOTOR IA (PROMPT & JSON) ==================== -->
     <section id="view-prompt" class="hidden space-y-6 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Selecione o Especialista de IA</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Alterne entre o prompt de ações do IBOVESPA e o prompt dedicado para Fundos Imobiliários (IFIX).</p>
+        </div>
+        <div id="prompt-mode-switcher" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+          <button type="button" data-prompt-mode="stocks" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
+            Prompt Ações (IBOV)
+          </button>
+          <button type="button" data-prompt-mode="fiis" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Prompt FIIs (IFIX)
+          </button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col gap-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold text-slate-900 dark:text-white">System Prompt do Agente (Backend)</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Instrução enviada à API do Gemini no script <code>ibov_pipeline.py</code>.</p>
+              <h2 id="prompt-card-title" class="text-base font-bold text-slate-900 dark:text-white">System Prompt do Agente — Ações (IBOV)</h2>
+              <p id="prompt-card-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Instrução enviada à API do Gemini no script <code>ibov_pipeline.py</code>.</p>
             </div>
             <button type="button" id="btn-copy-prompt" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
               <span>Copiar Prompt</span>
             </button>
           </div>
-          <pre id="agent-prompt-text" class="text-xs bg-slate-950 text-slate-200 p-4 rounded-xl overflow-auto max-h-[420px] leading-relaxed whitespace-pre-wrap"></pre>
+          <pre id="agent-prompt-text" class="text-xs bg-slate-950 text-slate-200 p-4 rounded-xl overflow-auto max-h-[460px] leading-relaxed whitespace-pre-wrap"></pre>
         </div>
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col gap-3">
@@ -1144,6 +1491,433 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
 2. Informar data-base da cotação e do último balanço.
 3. Incluir aviso legal (Resolução CVM nº 20/2021).`;
 
+    // ==================== GROUNDED FII DATASET (DEC 14-16, 2026 — IFIX) ====================
+    const FIIS = {
+      HGLG11: {
+        ticker: 'HGLG11',
+        name: 'Pátria Log FII',
+        manager: 'Pátria Investimentos',
+        category: 'Tijolo',
+        segment: 'Logística',
+        typeTag: 'Tijolo • Logística',
+        database: 'Base: fechamento 15/12/2026 (B3) • Relatório Gerencial & Fundamentus/Status Invest',
+        price: 142.70,
+        vpc: 165.02,
+        pvp: 0.86,
+        var30d: -1.48,
+        var12m: -1.20,
+        min52: 139.56,
+        max52: 157.14,
+        pl: 'R$ 7,66 bi',
+        marketCap: 'R$ 6,62 bi',
+        liquidity: 'R$ 15,88 mi/dia',
+        dy12m: 9.4,
+        lastDiv: 1.17,
+        ffoYield: '8,02%',
+        opMain: 'Vacância 2,5%',
+        opSub: 'Liq. diária: R$ 15,88 mi • Cap Rate 10,4%',
+        overallScore: 8.8,
+        verdictPersonal: 'Compra',
+        verdictEdu: 'Perfil Atrativo',
+        verdictTone: 'emerald',
+        buyZone: 'R$ 138,00 – R$ 148,50',
+        buyMin: 138.00,
+        buyMax: 148.50,
+        buyStatus: 'Desconto de 14% sobre VP (P/VP alvo ≤ 0,90x)',
+        targetPrice: 158.00,
+        baseUpside: 10.7,
+        baseDY: 9.4,
+        baseTotalReturn: 20.1,
+        summary: 'Um dos maiores e mais líquidos fundos logísticos da B3 (41 imóveis em 8 estados e ~2,28 mi m² de ABL), o HGLG11 negocia com desconto relevante de 14% sobre o valor patrimonial (P/VP 0,86x) devido aos juros longos elevados. A vacância física segue muito baixa (2,5%), o Cap Rate implícito supera 10,4% e a incorporação do LVBI11 (prevista para dez/2026) amplia escala, diversificação e liquidez.',
+        multiples: [
+          { label: 'P/VP', value: '0,86x' },
+          { label: 'VP/Cota', value: 'R$ 165,02' },
+          { label: 'DY 12M', value: '9,4%' },
+          { label: 'FFO Yield', value: '8,02%' },
+          { label: 'Cap Rate', value: '10,4%' },
+          { label: 'Vacância', value: '2,5%' },
+          { label: 'Liq. Diária', value: 'R$ 15,88 mi' },
+          { label: 'Portfólio', value: '41 imóveis' }
+        ],
+        news: [
+          { date: '14/12/2026', text: 'Pagou R$ 1,17/cota referentes a nov/2026 (~0,80% yield mensal isento de IR para PF).' },
+          { date: 'Dez/2026', text: 'Avançou na incorporação do LVBI11 após dispensa da CVM (conclusão prevista dez/2026) e avalia consolidação com RBRL11 no 1S27.' },
+          { date: 'Nov–Dez/2026', text: 'Estruturou emissão de CRIs de R$ 502,9 mi (CDI + 1,8% a.a.) para obrigações; obra Itupeva G400 atingiu 99,8%.' }
+        ],
+        pillars: [
+          { name: 'Qualidade da Carteira', score: 9.4, detail: '41 galpões de alto padrão em 8 estados (~2,28 mi m² ABL) e 190 locatários.' },
+          { name: 'Vacância / Crédito', score: 9.2, detail: 'Vacância média de 2,5%, muito abaixo da média histórica do setor logístico.' },
+          { name: 'Renda & Previsibilidade', score: 8.4, detail: 'DY 12M de 9,4% (R$ 1,17/mês recente) e FFO Yield de 8,02% sustentado por contratos sólidos.' },
+          { name: 'Alavancagem & Liquidez', score: 8.3, detail: 'Alta liquidez (R$ 15,88 mi/dia); nova emissão de CRI (R$ 502,9 mi a CDI + 1,8%) exige monitoramento.' },
+          { name: 'Gestão & Governança', score: 8.9, detail: 'Gestão Pátria ativa em consolidação (LVBI11/RBRL11) e reciclagem de ativos.' },
+          { name: 'Valuation (P/VP)', score: 8.8, detail: 'P/VP de 0,86x próximo à mínima de 52s (R$ 139,56) com Cap Rate implícito de 10,4%.' }
+        ],
+        greenFlags: [
+          'Desconto de 14% sobre o valor patrimonial (P/VP 0,86x) em portfólio logístico AAA.',
+          'Vacância reduzida (2,5%) e entregas de obras (Itupeva G400 em 99,8%) reforçam receita futura.',
+          'Escala e liquidez líderes após incorporação do LVBI11.'
+        ],
+        redFlags: [
+          'Custo da nova estruturação de CRIs (CDI + 1,8% a.a.) elevado com Selic a 13,75%.',
+          'DY de 9,4% compete diretamente com NTN-B longa e FIIs de papel em juros altos.',
+          'Risco de execução e acomodação temporária durante consolidações (LVBI11 / RBRL11).'
+        ],
+        methodology: 'Valuation por reaproximação parcial do P/VP (alvo base de 0,96x sobre VP de R$ 165,02) combinado ao carregamento de proventos recorrentes (~9,4% a.a. isentos de IR).',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Juros longos abrem mais (P/VP 0,80x)', price: 132.00, dy: 9.0, total: 1.5 },
+          { name: 'Base', prem: 'Integração LVBI11 + alívio gradual de juros (P/VP 0,96x)', price: 158.00, dy: 9.4, total: 20.1 },
+          { name: 'Otimista', prem: 'Fechamento de curva DI + re-rating logístico (P/VP 1,03x)', price: 170.00, dy: 9.8, total: 28.9 }
+        ],
+        bullTriggers: [
+          'Conclusão da incorporação do LVBI11 e início de receita plena do galpão Itupeva G400.',
+          'Fechamento da curva de juros reais (NTN-B) destravando re-rating para P/VP próximo a 1,0x.',
+          'Reajuste real de aluguéis em renovações na região metropolitana de SP.'
+        ],
+        bearTriggers: [
+          'Abertura adicional dos juros longos pressionando FIIs de tijolo.',
+          'Aumento do custo de serviço da dívida caso a Selic permaneça em 13,75% por mais tempo.',
+          'Eventual vacância friccional ou despesas extras na integração de portfólios.'
+        ],
+        profile: 'Perfil Moderado. Posição estrutural (core) de tijolo logístico para renda crescente indexada à inflação e proteção patrimonial de longo prazo.'
+      },
+
+      XPML11: {
+        ticker: 'XPML11',
+        name: 'XP Malls FII',
+        manager: 'XP Vista Asset',
+        category: 'Tijolo',
+        segment: 'Shoppings',
+        typeTag: 'Tijolo • Shoppings',
+        database: 'Base: fechamento 15/12/2026 (B3) • Fundamentus & Status Invest',
+        price: 85.58,
+        vpc: 104.56,
+        pvp: 0.82,
+        var30d: -6.12,
+        var12m: -11.10,
+        min52: 81.99,
+        max52: 106.16,
+        pl: 'R$ 7,10 bi',
+        marketCap: 'R$ 5,81 bi',
+        liquidity: 'R$ 25,85 mi/dia',
+        dy12m: 12.6,
+        lastDiv: 0.80,
+        ffoYield: '9,93%',
+        opMain: 'Cap Rate 10,6%',
+        opSub: 'Liq. diária: R$ 25,85 mi • 19 shoppings',
+        overallScore: 8.3,
+        verdictPersonal: 'Compra',
+        verdictEdu: 'Perfil Atrativo',
+        verdictTone: 'emerald',
+        buyZone: 'R$ 81,50 – R$ 88,00',
+        buyMin: 81.50,
+        buyMax: 88.00,
+        buyStatus: 'Desconto de 18% sobre VP (próximo à mín. 52s)',
+        targetPrice: 98.00,
+        baseUpside: 14.5,
+        baseDY: 11.2,
+        baseTotalReturn: 25.7,
+        summary: 'Maior fundo de shoppings da B3 em base de cotistas (795 mil) e liquidez (R$ 25,85 mi/dia), com participação em 19 shoppings dominantes (~900 mil m²). A redução recente do provento mensal de R$ 0,92 para R$ 0,80/cota em nov–dez/2026 derrubou a cota para P/VP de 0,82x — criando margem de segurança relevante para um portfólio de alto padrão com Cap Rate de 10,6%.',
+        multiples: [
+          { label: 'P/VP', value: '0,82x' },
+          { label: 'VP/Cota', value: 'R$ 104,56' },
+          { label: 'DY 12M', value: '12,6%' },
+          { label: 'FFO Yield', value: '9,93%' },
+          { label: 'Cap Rate', value: '10,6%' },
+          { label: 'Caixa', value: 'R$ 255,5 mi' },
+          { label: 'Cotistas', value: '795,5 mil' },
+          { label: 'Portfólio', value: '19 shoppings' }
+        ],
+        news: [
+          { date: '16/12/2026', text: 'Data-com do provento de R$ 0,80/cota (pagamento em 23/12/2026; yield mensal de ~0,93%).' },
+          { date: 'Nov–Dez/2026', text: 'Provento mensal ajustado de R$ 0,92 (jan–out/2026) para R$ 0,80/cota, gerando correção de 6,1% em 30 dias.' },
+          { date: '2026', text: 'Concluiu emissões/subscrições em fev e out/2026 mantendo caixa de R$ 255,5 mi (3,59% do PL).' }
+        ],
+        pillars: [
+          { name: 'Qualidade da Carteira', score: 9.1, detail: '19 shoppings maduros e dominantes (~900 mil m²), focados em regiões de maior renda.' },
+          { name: 'Vacância / Crédito', score: 8.3, detail: 'Receita pulverizada entre centenas de lojistas com vendas resilientes em shoppings líderes.' },
+          { name: 'Renda & Previsibilidade', score: 7.7, detail: 'Ajuste do dividendo (R$ 0,92 → R$ 0,80) reduziu previsibilidade de curto prazo, mas yield segue >11% a.a.' },
+          { name: 'Alavancagem & Liquidez', score: 8.1, detail: 'Liquidez excepcional (R$ 25,85 mi/dia); caixa em 3,59% do PL exige gestão ativa de obrigações.' },
+          { name: 'Gestão & Governança', score: 8.0, detail: 'XP Vista Asset com forte originação; ritmo frequente de emissões pede disciplina sobre o VP.' },
+          { name: 'Valuation (P/VP)', score: 9.0, detail: 'P/VP de 0,82x (18% de desconto) com Cap Rate de 10,6% oferece assimetria favorável.' }
+        ],
+        greenFlags: [
+          'Desconto expressivo de 18% sobre o VP (P/VP 0,82x) em ativos de difícil replicação.',
+          'Mesmo no novo patamar de R$ 0,80/mês, entrega ~11,2% a.a. de renda anualizada isenta de IR.',
+          'Alta liquidez diária (R$ 25,85 mi) e quase 800 mil cotistas.'
+        ],
+        redFlags: [
+          'Corte recente do rendimento mensal (R$ 0,92 → R$ 0,80) sinaliza normalização de reservas/obrigações.',
+          'Varejo e consumo sofrem se o PIB de 2027 desacelerar para 0,70% com Selic alta.',
+          'Caixa relativamente enxuto (3,59% do PL) frente ao porte do fundo.'
+        ],
+        methodology: 'Reaproximação do P/VP para 0,94x (base) sobre VP de R$ 104,56 somada ao DY anualizado de ~11,2% no patamar conservador de R$ 0,80/cota/mês.',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Consumo fraco + juros altos mantêm desconto (P/VP 0,76x)', price: 79.50, dy: 10.5, total: 3.4 },
+          { name: 'Base', prem: 'Estabilização do provento em R$ 0,80 + re-rating (P/VP 0,94x)', price: 98.00, dy: 11.2, total: 25.7 },
+          { name: 'Otimista', prem: 'Sazonalidade forte + queda de juros (P/VP 1,02x)', price: 106.50, dy: 11.8, total: 36.2 }
+        ],
+        bullTriggers: [
+          'Vendas fortes de Natal/4T26 elevando aluguel percentual e estacionamento no 1T27.',
+          'Estabilização ou recomposição gradual do provento acima de R$ 0,82/cota.',
+          'Redução do custo de capital com alívio na curva de juros futuros.'
+        ],
+        bearTriggers: [
+          'Nova redução do dividendo mensal abaixo de R$ 0,78/cota.',
+          'Emissões abaixo do valor patrimonial gerando diluição ao cotista.',
+          'Desaceleração mais forte do varejo com inadimplência de lojistas.'
+        ],
+        profile: 'Perfil Moderado. Boa opção de tijolo/renda para capturar desconto patrimonial em shoppings premium com alto carrego mensal.'
+      },
+
+      KNCR11: {
+        ticker: 'KNCR11',
+        name: 'Kinea Rendimentos Imobiliários',
+        manager: 'Kinea Investimentos (Itaú)',
+        category: 'Papel',
+        segment: 'CRI High Grade (CDI+)',
+        typeTag: 'Papel • CRI CDI+',
+        database: 'Base: fechamento 14–15/12/2026 (B3) • Fundamentus & Status Invest',
+        price: 101.70,
+        vpc: 102.19,
+        pvp: 1.00,
+        var30d: -2.07,
+        var12m: 9.64,
+        min52: 92.45,
+        max52: 106.59,
+        pl: 'R$ 12,59 bi',
+        marketCap: 'R$ 12,53 bi',
+        liquidity: 'R$ 29,14 mi/dia',
+        dy12m: 13.2,
+        lastDiv: 1.00,
+        ffoYield: '9,97%',
+        opMain: 'CRI CDI+ High Grade',
+        opSub: 'Liq. diária: R$ 29,14 mi • Caixa R$ 1,14 bi',
+        overallScore: 9.0,
+        verdictPersonal: 'Compra',
+        verdictEdu: 'Perfil Muito Atrativo',
+        verdictTone: 'emerald',
+        buyZone: 'R$ 98,50 – R$ 102,50',
+        buyMin: 98.50,
+        buyMax: 102.50,
+        buyStatus: 'Negociando na paridade patrimonial (P/VP ~1,00x)',
+        targetPrice: 103.50,
+        baseUpside: 1.8,
+        baseDY: 12.6,
+        baseTotalReturn: 14.4,
+        summary: 'Maior fundo imobiliário da B3 em patrimônio líquido (R$ 12,59 bi) e liquidez (R$ 29,14 mi/dia), o KNCR11 é a principal âncora defensiva de crédito imobiliário High Grade indexado ao CDI. Com a Selic mantida em 13,75% e projeção Focus de 13,0% ao fim de 2027, o fundo entrega carrego elevado isento de IR negociando exatamente na paridade (P/VP ~1,00x).',
+        multiples: [
+          { label: 'P/VP', value: '1,00x' },
+          { label: 'VP/Cota', value: 'R$ 102,19' },
+          { label: 'DY 12M', value: '13,2%' },
+          { label: 'Últ. Div.', value: 'R$ 1,00' },
+          { label: 'Média 24M', value: 'R$ 1,16' },
+          { label: 'Caixa', value: 'R$ 1,14 bi' },
+          { label: 'Liq. Diária', value: 'R$ 29,14 mi' },
+          { label: 'Cotistas', value: '603,5 mil' }
+        ],
+        news: [
+          { date: '11/12/2026', text: 'Pagou R$ 1,00/cota (data-com 30/11/2026), após distribuir R$ 1,10 em nov e R$ 1,13 em out/2026.' },
+          { date: '09/12/2026', text: 'Manutenção da Selic em 13,75% pelo Copom preserva o alto carrego dos CRIs pós-fixados da carteira.' },
+          { date: 'Out/2026', text: 'Concluiu nova emissão/subscrição (preço base R$ 104,68), reforçando caixa para R$ 1,14 bi (~9–13% do PL).' }
+        ],
+        pillars: [
+          { name: 'Qualidade da Carteira', score: 9.5, detail: 'Carteira de R$ 12,6 bi concentrada em CRIs High Grade (74%+) com garantias robustas.' },
+          { name: 'Vacância / Crédito', score: 9.4, detail: 'Histórico exemplar de baixo risco de crédito e devedores corporativos de primeira linha.' },
+          { name: 'Renda & Previsibilidade', score: 9.2, detail: 'DY 12M de 13,2% isento de IR; indexação ao CDI beneficia-se diretamente da Selic a 13,75%.' },
+          { name: 'Alavancagem & Liquidez', score: 9.6, detail: 'Maior liquidez do IFIX (R$ 29,14 mi/dia) e caixa robusto de R$ 1,14 bi para alocação.' },
+          { name: 'Gestão & Governança', score: 9.3, detail: 'Gestão Kinea (Itaú) com governança institucional, transparência e emissões disciplinadas.' },
+          { name: 'Valuation (P/VP)', score: 7.8, detail: 'Em FIIs de papel High Grade, P/VP de 1,00x é justo; ganho vem do carrego, não de valorização.' }
+        ],
+        greenFlags: [
+          'Beneficiário direto da Selic em 13,75% e juros de dois dígitos projetados até 2029 (Focus).',
+          'Qualidade de crédito High Grade (gestão Kinea) e maior liquidez do mercado de FIIs.',
+          'Caixa de R$ 1,14 bi pronto para capturar novos CRIs com spreads atrativos.'
+        ],
+        redFlags: [
+          'Queda recente do provento mensal (R$ 1,13 → R$ 1,00) reflete menor número de dias úteis e alocação temporária de caixa pós-emissão.',
+          'Potencial de ganho de capital limitado por negociar próximo ao VP (1,00x).',
+          'Se a Selic cair mais rápido que o Focus, o dividendo nominal recua proporcionalmente.'
+        ],
+        methodology: 'Para FIIs de papel High Grade, o valor justo ancora-se no P/VP de 1,00x–1,02x; o retorno esperado advém quase integralmente do carrego de juros (CDI + spread) isento de IR.',
+        scenarios: [
+          { name: 'Pessimista', prem: 'Corte forte da Selic reduzindo carrego (P/VP 0,96x)', price: 98.00, dy: 10.8, total: 7.2 },
+          { name: 'Base', prem: 'Selic 13,0%–13,75% + alocação do caixa (P/VP 1,01x)', price: 103.50, dy: 12.6, total: 14.4 },
+          { name: 'Otimista', prem: 'Selic alta persistente + prêmio de liquidez (P/VP 1,04x)', price: 106.00, dy: 13.5, total: 17.7 }
+        ],
+        bullTriggers: [
+          'Alocação completa do caixa de R$ 1,14 bi em CRIs CDI+ elevando o provento mensal de volta acima de R$ 1,05–1,10.',
+          'Manutenção da Selic em patamar restritivo ao longo de 2027.',
+          'Busca por qualidade (flight to quality) mantendo P/VP estável próximo a 1,02x.'
+        ],
+        bearTriggers: [
+          'Ciclo acelerado de corte da Selic reduzindo o rendimento nominal mensal.',
+          'Evento pontual de crédito em algum emissor relevante da carteira.',
+          'Demora na alocação dos recursos de emissões diluindo temporariamente o DY.'
+        ],
+        profile: 'Perfil Conservador a Moderado. Excelente âncora defensiva de renda mensal isenta de IR para equilibrar FIIs de tijolo e ações na carteira.'
+      }
+    };
+
+    const FII_SYSTEM_PROMPT_TEMPLATE = `# IDENTIDADE E MISSÃO
+Você é um Analista Sênior de Fundos Imobiliários (FIIs) listados na B3 / IFIX.
+Sua função é analisar FIIs brasileiros com critérios estritamente imobiliários e de crédito (NÃO use P/L, EBITDA ou ROE de ações) e retornar um JSON estruturado pronto para o IBOV Radar.
+
+# PASSO 1: CONTEXTO MACRO IMOBILIÁRIO (TOP-DOWN)
+Avalie antes de analisar o fundo:
+- Taxa Selic atual e curva DI futura (impacto no custo de oportunidade e nos FIIs de papel CDI+).
+- Juro real da NTN-B longa (Tesouro IPCA+ 2035/2045): referência obrigatória para exigir spread mínimo de risco no DY de FIIs de tijolo (meta: NTN-B + 1,5% a 3,0%).
+- Inflação (IPCA / IGP-M): impacto no reajuste de aluguéis e na correção monetária dos CRIs IPCA+.
+
+# PASSO 2: CLASSIFICAÇÃO E CRITÉRIOS POR CLASSE DE FII
+Identifique obrigatoriamente a classe do fundo e aplique os critérios específicos:
+1. TIJOLO (Logística, Shoppings, Lajes, Renda Urbana, Agro/Fiagro):
+   - P/VP (desconto/ágio patrimonial) e Cap Rate implícito vs. mercado.
+   - Vacância física e financeira, WAULT (prazo médio dos contratos), % típicos vs. atípicos.
+   - Qualidade técnica/localização dos imóveis (AAA/A), diversificação de ativos e inquilinos.
+   - Alavancagem (obrigações por aquisição / CRIs emitidos) e caixa disponível.
+2. PAPEL (CRIs / Recebíveis):
+   - P/VP (ideal próximo ou abaixo de 1,00x; atenção a ágios elevados).
+   - Indexador predominante (CDI+ vs. IPCA+), taxa média ponderada e perfil de risco (High Grade vs. High Yield).
+   - LTV, garantias reais, histórico de inadimplência/waivers, marcação a mercado e caixa a alocar.
+   - Efeito da inflação/deflação sobre a correção monetária distribuída.
+3. FOF / HEDGE FUND:
+   - Duplo desconto (P/VP do FOF + P/VP médio dos FIIs investidos).
+   - Proporção de renda recorrente vs. ganho de capital (giro) e taxa de administração em cascata.
+
+# PASSO 3: 6 PILARES DE NOTA (0 A 10)
+Avalie objetivamente cada pilar com justificativa baseada em números reais:
+1. qualidade_carteira: localização/padrão físico dos imóveis ou qualidade de crédito/garantias dos CRIs.
+2. vacancia_credito: vacância física/financeira e WAULT (Tijolo) ou inadimplência/LTV/pulverização (Papel).
+3. renda_previsibilidade: FFO Yield, DY 12M recorrente (descontando não recorrentes/reservas) e spread sobre NTN-B.
+4. alavancagem_liquidez: nível de obrigações/alavancagem, caixa disponível e liquidez média diária na B3.
+5. gestao_governanca: histórico da gestora, taxa de adm/performance e disciplina em emissões (evitar diluição abaixo do VP).
+6. valuation_pvp: P/VP atual vs. histórico, Cap Rate implícito e margem de segurança.
+
+# PASSO 4: FORMATO DE SAÍDA (JSON ESTRUTURADO)
+Retorne JSON compatível com o painel FIIs (IFIX) contendo:
+- ticker, name, manager, category ("Tijolo"|"Papel"|"FOF"), segment, database
+- price, vpc, pvp, dy12m, lastDiv, ffoYield, liquidity, pl, overallScore (0-10)
+- verdictPersonal, verdictEdu, buyZone, targetPrice, baseUpside, baseDY, baseTotalReturn
+- summary, multiples[], news[], pillars[6], greenFlags[], redFlags[]
+- methodology, scenarios[3] (Pessimista, Base, Otimista), bullTriggers[], bearTriggers[], profile
+
+# REGRAS INEGOCIÁVEIS
+1. Usar apenas dados reais e atualizados (B3, Relatório Gerencial da gestora, Informe Mensal CVM, BCB Focus).
+2. Diferenciar sempre DY recorrente (resultado caixa/FFO) de distribuições extraordinárias ou ganho de capital.
+3. Mencionar isenção de IR sobre rendimentos para PF apenas sob as condições da Lei nº 11.033/2004.
+4. Incluir aviso legal (Resolução CVM nº 20/2021): análise meramente informativa e educacional.`;
+
+    // ==================== CARTEIRA OFICIAL DO IFIX (99 FIIs — DEZ/2026) ====================
+    const IFIX_CATALOG = [
+      // Títulos e Valores Mobiliários — Papel / CRIs e FOFs (40)
+      { ticker: 'KNCR11', name: 'Kinea Rendimentos Imobiliários', category: 'Papel / FOFs', marketCap: 'R$ 12,41 B', weight: '7,63%' },
+      { ticker: 'KNIP11', name: 'Kinea Índice de Preços', category: 'Papel / FOFs', marketCap: 'R$ 6,79 B', weight: '4,78%' },
+      { ticker: 'KNHY11', name: 'Kinea High Yield CRI', category: 'Papel / FOFs', marketCap: 'R$ 2,78 B', weight: '1,98%' },
+      { ticker: 'CPTS11', name: 'Capitânia Securities II', category: 'Papel / FOFs', marketCap: 'R$ 2,33 B', weight: '1,82%' },
+      { ticker: 'KNUQ11', name: 'Kinea Unique HY CDI', category: 'Papel / FOFs', marketCap: 'R$ 2,37 B', weight: '1,72%' },
+      { ticker: 'KNSC11', name: 'Kinea Securities', category: 'Papel / FOFs', marketCap: 'R$ 1,91 B', weight: '1,49%' },
+      { ticker: 'RECR11', name: 'REC Recebíveis Imobiliários', category: 'Papel / FOFs', marketCap: 'R$ 1,66 B', weight: '1,40%' },
+      { ticker: 'MCCI11', name: 'Mauá Capital Recebíveis Imobiliários', category: 'Papel / FOFs', marketCap: 'R$ 1,40 B', weight: '1,08%' },
+      { ticker: 'HGCR11', name: 'CSHG / Pátria Recebíveis Imobiliários', category: 'Papel / FOFs', marketCap: 'R$ 1,28 B', weight: '0,99%' },
+      { ticker: 'HFOF11', name: 'Hedge Top FOFII 3', category: 'Papel / FOFs', marketCap: 'R$ 1,14 B', weight: '0,96%' },
+      { ticker: 'VGIR11', name: 'Valora RE III', category: 'Papel / FOFs', marketCap: 'R$ 1,10 B', weight: '0,94%' },
+      { ticker: 'RBRR11', name: 'RBR Rendimento High Grade', category: 'Papel / FOFs', marketCap: 'R$ 981,44 M', weight: '0,79%' },
+      { ticker: 'VRTA11', name: 'Fator Verità', category: 'Papel / FOFs', marketCap: 'R$ 959,40 M', weight: '0,75%' },
+      { ticker: 'RBRY11', name: 'RBR Private Crédito Imobiliário', category: 'Papel / FOFs', marketCap: 'R$ 885,31 M', weight: '0,72%' },
+      { ticker: 'RBRX11', name: 'Pátria / RBR Plus Multiestratégia', category: 'Papel / FOFs', marketCap: 'R$ 869,34 M', weight: '0,71%' },
+      { ticker: 'VCJR11', name: 'Vectis Juros Real', category: 'Papel / FOFs', marketCap: 'R$ 855,90 M', weight: '0,67%' },
+      { ticker: 'PSEC11', name: 'VBI Reits FOF', category: 'Papel / FOFs', marketCap: 'R$ 773,69 M', weight: '0,65%' },
+      { ticker: 'BTCI11', name: 'BTG Pactual Fundo de CRI', category: 'Papel / FOFs', marketCap: 'R$ 745,41 M', weight: '0,62%' },
+      { ticker: 'MCRE11', name: 'Mauá Capital Real Estate', category: 'Papel / FOFs', marketCap: 'R$ 718,70 M', weight: '0,60%' },
+      { ticker: 'VGIP11', name: 'Valora CRI Índice de Preço', category: 'Papel / FOFs', marketCap: 'R$ 718,90 M', weight: '0,59%' },
+      { ticker: 'XPCI11', name: 'XP Crédito Imobiliário', category: 'Papel / FOFs', marketCap: 'R$ 626,86 M', weight: '0,46%' },
+      { ticker: 'RZAK11', name: 'Riza Akin', category: 'Papel / FOFs', marketCap: 'R$ 566,26 M', weight: '0,46%' },
+      { ticker: 'JSAF11', name: 'JS Ativos Financeiros', category: 'Papel / FOFs', marketCap: 'R$ 482,19 M', weight: '0,36%' },
+      { ticker: 'KFOF11', name: 'Kinea FOF', category: 'Papel / FOFs', marketCap: 'R$ 504,07 M', weight: '0,36%' },
+      { ticker: 'HABT11', name: 'Habitat II', category: 'Papel / FOFs', marketCap: 'R$ 476,23 M', weight: '0,36%' },
+      { ticker: 'AFHI11', name: 'AF Invest CRI', category: 'Papel / FOFs', marketCap: 'R$ 478,64 M', weight: '0,33%' },
+      { ticker: 'ITRI11', name: 'Itaú Total Return', category: 'Papel / FOFs', marketCap: 'R$ 404,63 M', weight: '0,33%' },
+      { ticker: 'CLIN11', name: 'Clave Índices de Preços', category: 'Papel / FOFs', marketCap: 'R$ 347,22 M', weight: '0,25%' },
+      { ticker: 'KISU11', name: 'Kilima FIC Suno 30', category: 'Papel / FOFs', marketCap: 'R$ 350,72 M', weight: '0,24%' },
+      { ticker: 'ICRI11', name: 'Itaú Crédito Imobiliário IPCA', category: 'Papel / FOFs', marketCap: 'R$ 308,59 M', weight: '0,23%' },
+      { ticker: 'SNCI11', name: 'Suno Recebíveis Imobiliários', category: 'Papel / FOFs', marketCap: 'R$ 322,39 M', weight: '0,23%' },
+      { ticker: 'BCRI11', name: 'Banestes Recebíveis Imobiliários', category: 'Papel / FOFs', marketCap: 'R$ 307,32 M', weight: '0,23%' },
+      { ticker: 'MANA11', name: 'Manatí Capital Hedge Fund', category: 'Papel / FOFs', marketCap: 'R$ 297,66 M', weight: '0,23%' },
+      { ticker: 'PORD11', name: 'Polo Recebíveis Imobiliários II', category: 'Papel / FOFs', marketCap: 'R$ 272,17 M', weight: '0,21%' },
+      { ticker: 'HCTR11', name: 'Hectare CE', category: 'Papel / FOFs', marketCap: 'R$ 201,63 M', weight: '0,20%' },
+      { ticker: 'KCRE11', name: 'Kinea Creditas', category: 'Papel / FOFs', marketCap: 'R$ 280,44 M', weight: '0,20%' },
+      { ticker: 'SNFF11', name: 'Suno Fundo de Fundos', category: 'Papel / FOFs', marketCap: 'R$ 285,38 M', weight: '0,19%' },
+      { ticker: 'XPSF11', name: 'XP Selection Fundo de Fundos', category: 'Papel / FOFs', marketCap: 'R$ 241,63 M', weight: '0,19%' },
+      { ticker: 'DEVA11', name: 'Devant Recebíveis Imobiliários', category: 'Papel / FOFs', marketCap: 'R$ 182,44 M', weight: '0,16%' },
+      { ticker: 'HSAF11', name: 'HSI Ativos Financeiros', category: 'Papel / FOFs', marketCap: 'R$ 176,85 M', weight: '0,13%' },
+      // Híbridos, Renda Urbana & Multiestratégia (25)
+      { ticker: 'MXRF11', name: 'Maxi Renda', category: 'Híbrido', marketCap: 'R$ 4,78 B', weight: '3,48%' },
+      { ticker: 'TRXF11', name: 'TRX Real Estate', category: 'Híbrido', marketCap: 'R$ 3,08 B', weight: '3,12%' },
+      { ticker: 'KNRI11', name: 'Kinea Renda Imobiliária', category: 'Híbrido', marketCap: 'R$ 4,12 B', weight: '2,98%' },
+      { ticker: 'HGRU11', name: 'Pátria Renda Urbana', category: 'Híbrido', marketCap: 'R$ 2,84 B', weight: '1,91%' },
+      { ticker: 'GARE11', name: 'Guardian Real Estate', category: 'Híbrido', marketCap: 'R$ 2,22 B', weight: '1,61%' },
+      { ticker: 'IRIM11', name: 'Iridium FII', category: 'Híbrido', marketCap: 'R$ 1,87 B', weight: '1,45%' },
+      { ticker: 'BTHF11', name: 'BTG Pactual Real Estate Hedge Fund', category: 'Híbrido', marketCap: 'R$ 1,59 B', weight: '1,24%' },
+      { ticker: 'KNHF11', name: 'Kinea Hedge Fund', category: 'Híbrido', marketCap: 'R$ 1,63 B', weight: '1,22%' },
+      { ticker: 'ALZR11', name: 'Alianza Trust Renda Imobiliária', category: 'Híbrido', marketCap: 'R$ 1,55 B', weight: '1,10%' },
+      { ticker: 'RZTR11', name: 'Riza Terrax', category: 'Híbrido', marketCap: 'R$ 1,18 B', weight: '1,05%' },
+      { ticker: 'RBVA11', name: 'Rio Bravo Renda Varejo', category: 'Híbrido', marketCap: 'R$ 1,18 B', weight: '0,96%' },
+      { ticker: 'PCIP11', name: 'Pátria Crédito Imobiliário IPCA', category: 'Híbrido', marketCap: 'R$ 1,05 B', weight: '0,86%' },
+      { ticker: 'JSRE11', name: 'JS Real Estate Multigestão', category: 'Híbrido', marketCap: 'R$ 1,20 B', weight: '0,84%' },
+      { ticker: 'BRCR11', name: 'BTG Pactual Corporate Office', category: 'Híbrido', marketCap: 'R$ 1,04 B', weight: '0,76%' },
+      { ticker: 'TGAR11', name: 'TG Ativo Real', category: 'Híbrido', marketCap: 'R$ 688,42 M', weight: '0,73%' },
+      { ticker: 'VGHF11', name: 'Valora Hedge Fund', category: 'Híbrido', marketCap: 'R$ 625,94 M', weight: '0,57%' },
+      { ticker: 'GZIT11', name: 'Gazit Malls', category: 'Híbrido', marketCap: 'R$ 738,77 M', weight: '0,52%' },
+      { ticker: 'RZAT11', name: 'Riza Arctium Real Estate', category: 'Híbrido', marketCap: 'R$ 306,45 M', weight: '0,25%' },
+      { ticker: 'MFII11', name: 'Mérito Desenvolvimento Imobiliário', category: 'Híbrido', marketCap: 'R$ 176,73 M', weight: '0,18%' },
+      { ticker: 'WHGR11', name: 'WHG Real Estate', category: 'Híbrido', marketCap: 'R$ 229,99 M', weight: '0,18%' },
+      { ticker: 'RPRI11', name: 'RBR Premium Recebíveis Imobiliários', category: 'Híbrido', marketCap: 'R$ 207,61 M', weight: '0,17%' },
+      { ticker: 'OUJP11', name: 'Ourinvest JPP', category: 'Híbrido', marketCap: 'R$ 172,38 M', weight: '0,15%' },
+      { ticker: 'VGRI11', name: 'Valora Renda Imobiliária', category: 'Híbrido', marketCap: 'R$ 160,40 M', weight: '0,12%' },
+      { ticker: 'SPXS11', name: 'SPX Real Estate Multiestratégia', category: 'Híbrido', marketCap: 'R$ 144,35 M', weight: '0,10%' },
+      { ticker: 'CACR11', name: 'Cartesia Recebíveis Imobiliários', category: 'Híbrido', marketCap: 'R$ 39,61 M', weight: '0,05%' },
+      // Tijolo — Logística (10)
+      { ticker: 'BTLG11', name: 'BTG Pactual Logística', category: 'Logística', marketCap: 'R$ 7,40 B', weight: '4,69%' },
+      { ticker: 'HGLG11', name: 'Pátria Log', category: 'Logística', marketCap: 'R$ 6,67 B', weight: '4,51%' },
+      { ticker: 'XPLG11', name: 'XP Log', category: 'Logística', marketCap: 'R$ 4,43 B', weight: '3,11%' },
+      { ticker: 'GGRC11', name: 'Zagros Renda Imobiliária', category: 'Logística', marketCap: 'R$ 2,76 B', weight: '2,08%' },
+      { ticker: 'BRCO11', name: 'Bresco Logística', category: 'Logística', marketCap: 'R$ 1,87 B', weight: '1,34%' },
+      { ticker: 'LVBI11', name: 'VBI Logístico', category: 'Logística', marketCap: 'R$ 1,65 B', weight: '1,06%' },
+      { ticker: 'VILG11', name: 'Vinci Logística', category: 'Logística', marketCap: 'R$ 1,34 B', weight: '0,95%' },
+      { ticker: 'HSLG11', name: 'HSI Logística', category: 'Logística', marketCap: 'R$ 919,88 M', weight: '0,66%' },
+      { ticker: 'RBRL11', name: 'RBR Log', category: 'Logística', marketCap: 'R$ 445,62 M', weight: '0,33%' },
+      { ticker: 'TRBL11', name: 'Tellus Rio Bravo Renda Logística', category: 'Logística', marketCap: 'R$ 335,18 M', weight: '0,25%' },
+      // Tijolo — Lajes Corporativas (9)
+      { ticker: 'PVBI11', name: 'VBI Prime Properties', category: 'Lajes Corp.', marketCap: 'R$ 1,57 B', weight: '1,26%' },
+      { ticker: 'HGRE11', name: 'Pátria Escritórios', category: 'Lajes Corp.', marketCap: 'R$ 1,45 B', weight: '0,92%' },
+      { ticker: 'GTWR11', name: 'Green Towers', category: 'Lajes Corp.', marketCap: 'R$ 895,08 M', weight: '0,62%' },
+      { ticker: 'KORE11', name: 'Kinea Oportunidades Real Estate', category: 'Lajes Corp.', marketCap: 'R$ 613,11 M', weight: '0,41%' },
+      { ticker: 'FATN11', name: 'Athena I', category: 'Lajes Corp.', marketCap: 'R$ 573,44 M', weight: '0,34%' },
+      { ticker: 'RCRB11', name: 'Rio Bravo Renda Corporativa', category: 'Lajes Corp.', marketCap: 'R$ 476,69 M', weight: '0,32%' },
+      { ticker: 'TEPP11', name: 'Tellus Properties', category: 'Lajes Corp.', marketCap: 'R$ 349,46 M', weight: '0,27%' },
+      { ticker: 'VINO11', name: 'Vinci Offices', category: 'Lajes Corp.', marketCap: 'R$ 319,71 M', weight: '0,24%' },
+      { ticker: 'TOPP11', name: 'RBR Top Offices', category: 'Lajes Corp.', marketCap: 'R$ 270,34 M', weight: '0,20%' },
+      // Tijolo — Shoppings (8)
+      { ticker: 'XPML11', name: 'XP Malls', category: 'Shoppings', marketCap: 'R$ 5,81 B', weight: '4,46%' },
+      { ticker: 'VISC11', name: 'Vinci Shopping Centers', category: 'Shoppings', marketCap: 'R$ 2,80 B', weight: '2,00%' },
+      { ticker: 'HGBS11', name: 'Hedge Brasil Shopping', category: 'Shoppings', marketCap: 'R$ 2,61 B', weight: '1,80%' },
+      { ticker: 'HSML11', name: 'HSI Malls', category: 'Shoppings', marketCap: 'R$ 1,62 B', weight: '1,16%' },
+      { ticker: 'PMLL11', name: 'Genial Malls', category: 'Shoppings', marketCap: 'R$ 1,90 B', weight: '0,95%' },
+      { ticker: 'CPSH11', name: 'Shoppings AAA', category: 'Shoppings', marketCap: 'R$ 1,11 B', weight: '0,79%' },
+      { ticker: 'BPML11', name: 'BTG Pactual Shoppings', category: 'Shoppings', marketCap: 'R$ 623,62 M', weight: '0,42%' },
+      { ticker: 'BBIG11', name: 'FII BBIG', category: 'Shoppings', marketCap: 'R$ 487,68 M', weight: '0,33%' },
+      // Outros, Agências e Hotéis (7)
+      { ticker: 'TVRI11', name: 'Tivio Renda Imobiliária (Agências)', category: 'Outros', marketCap: 'R$ 1,26 B', weight: '0,93%' },
+      { ticker: 'SNEL11', name: 'Suno Energias Limpas', category: 'Outros', marketCap: 'R$ 1,46 B', weight: '0,60%' },
+      { ticker: 'RBRP11', name: 'RBR Properties', category: 'Outros', marketCap: 'R$ 566,33 M', weight: '0,37%' },
+      { ticker: 'HTMX11', name: 'Hotel Maxinvest (Hotéis)', category: 'Outros', marketCap: 'R$ 369,76 M', weight: '0,26%' },
+      { ticker: 'CYCR11', name: 'Cyrela Crédito', category: 'Outros', marketCap: 'R$ 286,91 M', weight: '0,20%' },
+      { ticker: 'LIFE11', name: 'Life Capital', category: 'Outros', marketCap: 'R$ 233,80 M', weight: '0,18%' },
+      { ticker: 'URPR11', name: 'Urca Prime Renda', category: 'Outros', marketCap: 'R$ 169,44 M', weight: '0,16%' }
+    ];
+
+
+
     const SERIES_COLORS = [
       { bg: 'rgba(16, 185, 129, 0.16)', border: '#10b981' },
       { bg: 'rgba(14, 165, 233, 0.16)', border: '#0ea5e9' },
@@ -1155,7 +1929,15 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
     ];
 
     // ==================== APP STATE ====================
+    let fiiRadarChart = null;
     const state = {
+      selectedFii: 'HGLG11',
+      fiiCategory: 'Todos',
+      fiiSearch: '',
+      ifixCatalogCat: 'Todos',
+      ifixCatalogSearch: '',
+      fiiAporte: 25000,
+      promptMode: 'stocks',
       activeTab: 'analise',
       selectedTicker: 'WEGE3',
       searchQuery: '',
@@ -1251,6 +2033,7 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
       }
     }
     function updateHeaderStockCount() {
+      byId('header-fii-count').textContent=Object.keys(FIIS).length;
       configureCategories(); const el = document.getElementById('header-stock-count');
       if (el) el.textContent = Object.keys(STOCKS).length;
     }
@@ -1284,6 +2067,19 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
           added++;
         }
       });
+      if(data.fiis && typeof data.fiis==='object'){
+        const conforms=(v,t)=>Array.isArray(t)
+          ? Array.isArray(v)&&v.every(x=>conforms(x,t[0]))
+          : t && typeof t==='object'
+            ? v && Object.keys(t).every(k=>conforms(v[k],t[k]))
+            : typeof v===typeof t && (typeof v!=='string'||!v.includes('<')) && (typeof v!=='number'||Number.isFinite(v));
+        for(const fund of Object.values(data.fiis)){
+          if(!fund || !/^[A-Z0-9]{4,6}11$/.test(fund.ticker)||!conforms(fund,FIIS.HGLG11)||!(fund.price>0))continue;
+          FIIS[fund.ticker]=fund;
+          added++;
+        }
+        if(state.activeTab==='fiis')renderFiiView();
+      }
       if (added > 0) {
         updateHeaderStockCount();
         populateSimSelect();
@@ -1298,7 +2094,7 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
     function exportCurrentJson() {
       const bundle = {
         updated_at: new Date().toISOString(),
-        stocks: STOCKS
+        stocks: STOCKS, fiis: FIIS
       };
       const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1741,19 +2537,329 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
       });
     }
 
+    // ==================== RENDER: FIIs (IFIX) VIEW ====================
+    function renderFiiPills() {
+      const container = document.getElementById('fii-pills');
+      if (!container) return;
+      const fq = state.fiiSearch.trim().toLowerCase();
+      const entries = Object.values(FIIS).filter((f) =>
+        (state.fiiCategory === 'Todos' || f.category === state.fiiCategory) &&
+        (!fq || f.ticker.toLowerCase().includes(fq) || f.name.toLowerCase().includes(fq) || f.segment.toLowerCase().includes(fq))
+      );
+
+      document.querySelectorAll('#fii-category-filters [data-fii-cat]').forEach((btn) => {
+        const active = btn.getAttribute('data-fii-cat') === state.fiiCategory;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm'
+          : 'px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      });
+      byId('fii-details').hidden=!entries.length;
+      if (entries.length === 0) {
+        container.innerHTML = '<span class="text-xs text-slate-400 py-1">Nenhum FII encontrado nesta categoria.</span>';
+        return;
+      }
+
+      if (!entries.some((f) => f.ticker === state.selectedFii)) {
+        state.selectedFii = entries[0].ticker;
+      }
+
+      container.innerHTML = entries.map((f) => {
+        const active = f.ticker === state.selectedFii;
+        const baseCls = active
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+        return `
+          <button type="button" data-select-fii="${f.ticker}" class="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition ${baseCls}">
+            <span>${f.ticker}</span>
+            <span class="font-medium opacity-85">${fmtBRL(f.price)}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-300'}">P/VP ${f.pvp.toFixed(2).replace('.', ',')}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-select-fii]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedFii = btn.getAttribute('data-select-fii');
+          renderFiiView();
+          renderPromptView();
+        });
+      });
+
+    }
+
+    function updateFiiIncomeSim() {
+      const f = FIIS[state.selectedFii];
+      if (!f) return;
+      const aporte = Number(state.fiiAporte) || 25000;
+      const cotas = f.price > 0 ? Math.floor(aporte / f.price) : 0;
+      const invested = cotas * f.price;
+      const monthly = cotas * f.lastDiv;
+      const annual = monthly * 12;
+      const monthlyYield = invested > 0 ? (monthly / invested) * 100 : 0;
+
+      document.getElementById('fii-sim-aporte-val').textContent = fmtBRL(aporte).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      document.getElementById('fii-sim-cotas').textContent = cotas.toLocaleString('pt-BR') + ' cotas';
+      document.getElementById('fii-sim-invested').textContent = 'Efetivo: ' + fmtBRL(invested).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      document.getElementById('fii-sim-monthly').textContent = fmtBRL(monthly).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      document.getElementById('fii-sim-yoc').textContent = '~' + monthlyYield.toFixed(2).replace('.', ',') + '% ao mês';
+      document.getElementById('fii-sim-annual').textContent = fmtBRL(annual).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      document.getElementById('fii-sim-base-div').textContent = 'Base: ' + fmtBRL(f.lastDiv) + '/cota/mês';
+    }
+
+    function renderFiiRadarChart(f) {
+      const canvas = document.getElementById('fii-radar-chart');
+      if (!canvas) return;
+      const colors = getChartColors();
+      if (fiiRadarChart) fiiRadarChart.destroy();
+      fiiRadarChart = new Chart(canvas, {
+        type: 'radar',
+        data: {
+          labels: f.pillars.map((p) => p.name),
+          datasets: [{
+            label: f.ticker,
+            data: f.pillars.map((p) => p.score),
+            backgroundColor: 'rgba(99, 102, 241, 0.22)',
+            borderColor: '#6366f1',
+            borderWidth: 2,
+            pointBackgroundColor: '#4f46e5',
+            pointRadius: 3.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: {
+              min: 0,
+              max: 10,
+              ticks: { stepSize: 2, color: colors.text, backdropColor: 'transparent', font: { size: 10 } },
+              grid: { color: colors.grid },
+              angleLines: { color: colors.angleLine },
+              pointLabels: { color: colors.text, font: { size: 11, weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderFiiView() {
+      renderFiiPills();
+      renderIfixCatalog();
+      if(byId('fii-details').hidden)return;
+      const f = FIIS[state.selectedFii];
+      if (!f) return;
+
+      document.getElementById('fii-ticker').textContent = f.ticker;
+      document.getElementById('fii-name').textContent = `${f.name} • Gestão: ${f.manager}`;
+      document.getElementById('fii-type-tag').textContent = f.typeTag;
+      document.getElementById('fii-database').textContent = f.database;
+      document.getElementById('fii-price').textContent = fmtBRL(f.price);
+
+      const var30El = document.getElementById('fii-var30');
+      var30El.textContent = `${fmtPct(f.var30d)} (30d)`;
+      var30El.className = `text-xs font-semibold ${f.var30d >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+
+      document.getElementById('fii-var12m').textContent = `12 meses: ${fmtPct(f.var12m)} • PL: ${f.pl}`;
+      document.getElementById('fii-pvp').textContent = f.pvp.toFixed(2).replace('.', ',') + 'x';
+      document.getElementById('fii-vpc').textContent = `VP/Cota: ${fmtBRL(f.vpc)}`;
+      document.getElementById('fii-score').textContent = f.overallScore.toFixed(1).replace('.', ',');
+
+      const badge = document.getElementById('fii-verdict-badge');
+      badge.textContent = getVerdictText(f);
+      badge.className = f.verdictTone === 'emerald'
+        ? 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
+        : 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300';
+
+      document.getElementById('fii-min52').textContent = fmtBRL(f.min52);
+      document.getElementById('fii-max52').textContent = fmtBRL(f.max52);
+      const pct52 = f.max52 > f.min52 ? Math.max(4, Math.min(100, ((f.price - f.min52) / (f.max52 - f.min52)) * 100)) : 50;
+      document.getElementById('fii-range52-fill').style.width = pct52.toFixed(1) + '%';
+
+      document.getElementById('fii-kpi-buy-label').textContent = state.cvmMode ? 'Faixa de Referência' : 'Zona de Compra';
+      document.getElementById('fii-kpi-buy-zone').textContent = f.buyZone;
+      document.getElementById('fii-kpi-buy-status').textContent = f.buyStatus;
+
+      document.getElementById('fii-kpi-target-label').textContent = state.cvmMode ? 'Valor Justo Base (12m)' : 'Preço-Alvo (12m)';
+      document.getElementById('fii-kpi-target-price').textContent = fmtBRL(f.targetPrice);
+      document.getElementById('fii-kpi-target-upside').textContent = `Valorização Base: ${fmtPct(f.baseUpside)}`;
+
+      document.getElementById('fii-kpi-dy').textContent = `DY ${fmtPct(f.dy12m, false)} a.a.`;
+      document.getElementById('fii-kpi-last-div').textContent = `Último: ${fmtBRL(f.lastDiv)}/cota • Total 12m: ${fmtPct(f.baseTotalReturn)}`;
+
+      document.getElementById('fii-kpi-op-main').textContent = f.opMain;
+      document.getElementById('fii-kpi-op-sub').textContent = f.opSub;
+
+      document.getElementById('fii-summary').textContent = f.summary;
+      document.getElementById('fii-multiples-chips').innerHTML = f.multiples.map((m) => `
+        <div class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">
+          <span class="text-slate-500 dark:text-slate-400">${m.label}:</span>
+          <strong class="text-slate-900 dark:text-white ml-1">${m.value}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('fii-news').innerHTML = f.news.map((n) => `
+        <li class="border-l-2 border-indigo-500 pl-3 py-0.5">
+          <span class="text-[11px] font-bold text-indigo-700 dark:text-indigo-400">${n.date}</span>
+          <p class="mt-0.5 leading-snug">${n.text}</p>
+        </li>
+      `).join('');
+
+      document.getElementById('fii-pillars-grid').innerHTML = f.pillars.map((p) => {
+        const barColor = p.score >= 8.5 ? 'bg-indigo-500' : p.score >= 7.5 ? 'bg-emerald-500' : 'bg-amber-500';
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">${p.name}</span>
+              <span class="text-xs font-extrabold text-slate-900 dark:text-white">${p.score.toFixed(1).replace('.', ',')}/10</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full" style="width: ${p.score * 10}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">${p.detail}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('fii-green-flags').innerHTML = f.greenFlags.map((x) => `<li class="flex gap-2"><span class="text-emerald-600 font-bold">•</span><span>${x}</span></li>`).join('');
+      document.getElementById('fii-red-flags').innerHTML = f.redFlags.map((x) => `<li class="flex gap-2"><span class="text-rose-600 font-bold">•</span><span>${x}</span></li>`).join('');
+
+      document.getElementById('fii-methodology').textContent = f.methodology;
+      document.getElementById('fii-scenarios-tbody').innerHTML = f.scenarios.map((sc) => {
+        const isBase = sc.name === 'Base';
+        const rowCls = isBase ? 'bg-indigo-50/60 dark:bg-indigo-950/30 font-semibold' : '';
+        const totCls = sc.total >= 0 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold';
+        return `
+          <tr class="${rowCls}">
+            <td class="py-2.5 pr-2 text-slate-900 dark:text-white">${sc.name}</td>
+            <td class="py-2.5 px-2 text-xs text-slate-600 dark:text-slate-300">${sc.prem}</td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap text-slate-900 dark:text-white">${fmtBRL(sc.price)}</td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">${fmtPct(sc.dy, false)}</td>
+            <td class="py-2.5 pl-2 text-right whitespace-nowrap ${totCls}">${fmtPct(sc.total)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('fii-bull-triggers').innerHTML = f.bullTriggers.map((t) => `<li class="flex gap-2"><span class="text-emerald-500 font-bold">+</span><span>${t}</span></li>`).join('');
+      document.getElementById('fii-bear-triggers').innerHTML = f.bearTriggers.map((t) => `<li class="flex gap-2"><span class="text-rose-500 font-bold">−</span><span>${t}</span></li>`).join('');
+      document.getElementById('fii-profile').textContent = f.profile;
+
+      updateFiiIncomeSim();
+      renderFiiRadarChart(f);
+    }
+    function renderIfixCatalog() {
+      const filtersEl = document.getElementById('ifix-catalog-filters');
+      const tbody = document.getElementById('ifix-catalog-tbody');
+      const countEl = document.getElementById('ifix-catalog-count');
+      if (!filtersEl || !tbody) return;
+
+      const cats = ['Todos', 'Papel / FOFs', 'Híbrido', 'Logística', 'Lajes Corp.', 'Shoppings', 'Outros'];
+      filtersEl.innerHTML = cats.map((cat) => {
+        const cnt = cat === 'Todos' ? IFIX_CATALOG.length : IFIX_CATALOG.filter((x) => x.category === cat).length;
+        const active = state.ifixCatalogCat === cat;
+        const cls = active
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+        return `<button type="button" data-ifix-cat="${cat}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition ${cls}">${cat} (${cnt})</button>`;
+      }).join('');
+
+      filtersEl.querySelectorAll('[data-ifix-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.ifixCatalogCat = btn.getAttribute('data-ifix-cat');
+          renderIfixCatalog();
+        });
+      });
+
+      const q = state.ifixCatalogSearch.trim().toLowerCase();
+      const filtered = IFIX_CATALOG.filter((item) => {
+        const matchCat = state.ifixCatalogCat === 'Todos' || item.category === state.ifixCatalogCat;
+        const matchQ = !q || item.ticker.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Exibindo ${filtered.length} de ${IFIX_CATALOG.length} FIIs do IFIX • ${filtered.filter(x=>FIIS[x.ticker]).length} com análise disponível`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">Nenhum FII encontrado para esse filtro.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item) => {
+        const loaded = Boolean(FIIS[item.ticker]);
+        const isCurrent = loaded && state.selectedFii === item.ticker;
+        const actionBtn = loaded
+          ? `<button type="button" data-open-fii="${item.ticker}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${isCurrent ? 'bg-indigo-600 text-white' : 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-200'} transition">${isCurrent ? 'Aberto' : 'Abrir Análise'}</button>`
+          : `<button type="button" data-copy-fii-cmd="${item.ticker}" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Copiar prompt</button>`;
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+            <td class="py-2 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">${item.ticker}</td>
+            <td class="py-2 px-3 text-slate-700 dark:text-slate-300">${item.name}</td>
+            <td class="py-2 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">${item.category}</span></td>
+            <td class="py-2 px-3 text-right whitespace-nowrap text-slate-600 dark:text-slate-300">${item.marketCap}</td>
+            <td class="py-2 px-3 text-right whitespace-nowrap font-semibold text-indigo-700 dark:text-indigo-300">${item.weight}</td>
+            <td class="py-2 px-3 text-right whitespace-nowrap">${actionBtn}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-open-fii]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedFii = btn.getAttribute('data-open-fii');
+          state.fiiSearch=byId('fii-search').value='';
+          state.fiiCategory = 'Todos';
+          renderFiiView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      tbody.querySelectorAll('[data-copy-fii-cmd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tk = btn.getAttribute('data-copy-fii-cmd');
+          copyText(`${FII_SYSTEM_PROMPT_TEMPLATE}\n\nFundo para análise: ${tk}. Indique fontes e datas. Não invente dados ausentes.`, `Prompt de ${tk}`);
+        });
+      });
+    }
+
+
     // ==================== RENDER: PROMPT VIEW ====================
     function renderPromptView() {
-      document.getElementById('agent-prompt-text').textContent = SYSTEM_PROMPT_TEMPLATE;
-      const s = STOCKS[state.selectedTicker];
-      if (!s) return;
-      document.getElementById('json-ticker-label').textContent = s.ticker;
-      document.getElementById('agent-json-text').textContent = JSON.stringify({ stocks: { [s.ticker]: s } }, null, 2);
+      const isFii = state.promptMode === 'fiis';
+      document.querySelectorAll('#prompt-mode-switcher [data-prompt-mode]').forEach((btn) => {
+        const active = btn.getAttribute('data-prompt-mode') === state.promptMode;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      const titleEl = document.getElementById('prompt-card-title');
+      const subEl = document.getElementById('prompt-card-subtitle');
+      if (isFii) {
+        if (titleEl) titleEl.textContent = 'System Prompt Dedicado — FIIs (IFIX)';
+        if (subEl) subEl.innerHTML = 'Modelo para análise manual de fundos imobiliários. O JSON de exemplo corresponde ao fundo selecionado.';
+        document.getElementById('agent-prompt-text').textContent = FII_SYSTEM_PROMPT_TEMPLATE;
+        const f = FIIS[state.selectedFii];
+        if (f) {
+          document.getElementById('json-ticker-label').textContent = f.ticker + ' (FII)';
+          document.getElementById('agent-json-text').textContent = JSON.stringify({ fiis: { [f.ticker]: f } }, null, 2);
+        }
+      } else {
+        if (titleEl) titleEl.textContent = 'System Prompt do Agente — Ações (IBOV)';
+        if (subEl) subEl.innerHTML = 'Instrução enviada à API do Gemini no script <code>ibov_pipeline.py</code>.';
+        document.getElementById('agent-prompt-text').textContent = SYSTEM_PROMPT_TEMPLATE;
+        const s = STOCKS[state.selectedTicker];
+        if (s) {
+          document.getElementById('json-ticker-label').textContent = s.ticker;
+          document.getElementById('agent-json-text').textContent = JSON.stringify({ stocks: { [s.ticker]: s } }, null, 2);
+        }
+      }
     }
 
     // ==================== TAB SWITCHING ====================
     function switchTab(tabId) {
       state.activeTab = tabId;
-      ['analise', 'comparador', 'simulador', 'prompt'].forEach((id) => {
+      ['analise', 'fiis', 'comparador', 'simulador', 'prompt'].forEach((id) => {
         const el = document.getElementById('view-' + id);
         if (el) el.classList.toggle('hidden', id !== tabId);
       });
@@ -1766,6 +2872,7 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
       });
 
       if (tabId === 'analise') renderAnalysisView();
+      if (tabId === 'fiis') renderFiiView();
       if (tabId === 'comparador') renderComparatorView();
       if (tabId === 'simulador') updateSimulatorOutputs();
       if (tabId === 'prompt') renderPromptView();
@@ -1777,7 +2884,7 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
       const el=byId('sync-state');
       const saved=localData || !navigator.onLine;
       el.textContent=baseTime ? [
-        saved ? 'Base salva no dispositivo' : 'Última atualização da base',
+        saved ? 'Base de ações salva no dispositivo' : 'Base de ações',
         baseTime, offlineReady ? 'Disponível offline' : ''
       ].filter(Boolean).join(' · ') : 'Base indisponível. Exibindo apenas exemplos incorporados.';
     }
@@ -1874,12 +2981,51 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
         document.getElementById(id).addEventListener('input', updateSimulatorOutputs);
       });
 
+      // FII category filters & income simulator
+      document.querySelectorAll('#fii-category-filters [data-fii-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.fiiSearch=byId('fii-search').value='';
+          state.fiiCategory = btn.getAttribute('data-fii-cat');
+          renderFiiView();
+        });
+      });
+
+      document.getElementById('fii-sim-aporte').addEventListener('input', (e) => {
+        state.fiiAporte = parseFloat(e.target.value) || 25000;
+        updateFiiIncomeSim();
+      });
+
+      document.getElementById('fii-search').addEventListener('input', (e) => {
+        state.fiiSearch = e.target.value;
+        renderFiiView();
+      });
+
+      document.getElementById('ifix-catalog-search').addEventListener('input', (e) => {
+        state.ifixCatalogSearch = e.target.value;
+        renderIfixCatalog();
+      });
+
+      document.getElementById('btn-open-fii-prompt').addEventListener('click', () => {
+        state.promptMode = 'fiis';
+        switchTab('prompt');
+      });
+
+      // Prompt mode switcher (Ações vs FIIs)
+      document.querySelectorAll('#prompt-mode-switcher [data-prompt-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.promptMode = btn.getAttribute('data-prompt-mode');
+          renderPromptView();
+        });
+      });
+
+      byId('jump-catalog').onclick=()=>byId('ifix-catalog-search').closest('div').parentElement.scrollIntoView({block:'center'});
       // CVM Mode toggle
       document.getElementById('btn-cvm-mode').addEventListener('click', () => {
         state.cvmMode = !state.cvmMode;
         document.getElementById('cvm-mode-label').textContent = state.cvmMode ? 'Modo Educacional' : 'Modo Pessoal';
         document.getElementById('cvm-banner').classList.toggle('hidden', !state.cvmMode);
         if (state.activeTab === 'analise') renderAnalysisView();
+        if (state.activeTab === 'fiis') renderFiiView();
         if (state.activeTab === 'comparador') renderComparatorView();
         if (state.activeTab === 'simulador') updateSimulatorOutputs();
         if (state.activeTab === 'prompt') renderPromptView();
@@ -1891,13 +3037,14 @@ Analise cenário macroeconômico (Selic, IPCA, Focus, câmbio), notícias recent
         document.documentElement.classList.toggle('dark', state.darkMode);
         try { localStorage.setItem('ibov_radar_theme', state.darkMode ? 'dark' : 'light'); } catch (e) {}
         if (state.activeTab === 'analise') renderAnalysisCharts(STOCKS[state.selectedTicker]);
+        if (state.activeTab === 'fiis') renderFiiView();
         if (state.activeTab === 'comparador') renderComparatorView();
         if (state.activeTab === 'simulador') updateSimulatorOutputs();
       });
 
       // Copy buttons
       document.getElementById('btn-copy-prompt').addEventListener('click', () => {
-        copyText(SYSTEM_PROMPT_TEMPLATE, 'Prompt');
+        copyText(byId('agent-prompt-text').textContent, 'Prompt');
       });
       document.getElementById('btn-copy-json').addEventListener('click', () => {
         copyText(document.getElementById('agent-json-text').textContent, 'JSON');
