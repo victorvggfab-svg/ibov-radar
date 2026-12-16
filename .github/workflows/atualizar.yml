@@ -18,6 +18,7 @@ on:
         default: 'core'
         type: choice
         options:
+          - pendentes
           - lote
           - core
           - top15
@@ -60,7 +61,7 @@ jobs:
       - name: Coletar dados da B3/BCB e gerar análises com Gemini
         env:
           PYTHONUNBUFFERED: "1"
-          PRESET: ${{ inputs.preset || (github.event.schedule == '0 23 * * 5' && 'ibov') || (github.event.schedule == '37 13-21 * * *' && 'top15') || 'lote' }}
+          PRESET: ${{ inputs.preset || (github.event.schedule == '0 23 * * 5' && 'ibov') || (github.event.schedule == '37 13-21 * * *' && 'top15') || (github.event_name == 'push' && 'pendentes') || 'lote' }}
           ASSET_TYPE: ${{ inputs.asset_type || 'auto' }}
           TICKERS: ${{ github.event.inputs.tickers }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -69,6 +70,10 @@ jobs:
           if [ -n "$TICKERS" ]; then
             read -ra symbols <<< "$TICKERS"
             python ibov_pipeline.py --asset-type "$ASSET_TYPE" --tickers "${symbols[@]}" --output data/ibov_data.json
+          elif [ "$PRESET" = "pendentes" ]; then
+            git config user.name "IBOV Radar Bot"
+            git config user.email "bot@users.noreply.github.com"
+            python completar.py
           else
             python ibov_pipeline.py --preset "$PRESET" --output data/ibov_data.json
           fi
