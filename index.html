@@ -2940,6 +2940,13 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
       if(state.activeTab==='simulador')updateSimulatorOutputs();
       if(state.activeTab==='comparador')renderComparatorView();
     }
+    let retryTimer, failures=0;
+    function retrySync(){
+      clearTimeout(retryTimer);retryTimer=null;
+      if(localData && navigator.onLine){
+        retryTimer=setTimeout(autoLoadHostedData,Math.min(300000,2000*2**Math.min(8,failures++)));
+      }else failures=0;
+    }
     function scheduleSync(){
       const now=new Date(), next=new Date(now);
       next.setMinutes(47,0,0);
@@ -2964,7 +2971,12 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
       document.addEventListener('visibilitychange',()=>{
         if(!document.hidden && navigator.onLine && (localData||Date.now()-lastSync>300000))autoLoadHostedData();
       });
-      window.addEventListener('online',()=>{localData=true;autoLoadHostedData()});
+      window.addEventListener('online',()=>{
+        localData=true;
+        clearTimeout(retryTimer);
+        retryTimer=setTimeout(autoLoadHostedData,1000);
+      });
+      setInterval(()=>{if(navigator.onLine && localData && !retryTimer)autoLoadHostedData()},10000);
       if('serviceWorker' in navigator){
         navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
           .then(()=>{offlineReady=true;if(baseTime)showSync()})
@@ -3142,7 +3154,7 @@ Retorne JSON compatível com o painel FIIs (IFIX) contendo:
         repaintMarket();
       } catch (e) {
         localData=true; repaintMarket();
-      } finally {busy=false;}
+      } finally {busy=false;retrySync();}
     }
 
     document.addEventListener('DOMContentLoaded', initApp);
