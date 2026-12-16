@@ -14,12 +14,16 @@ on:
 permissions:
   contents: write
 
+concurrency: ibov-data
+
 jobs:
   atualizar:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar código do repositório
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configurar Python 3.11
         uses: actions/setup-python@v5
@@ -31,11 +35,14 @@ jobs:
 
       - name: Coletar dados da B3/BCB e gerar análises com Gemini
         env:
+          PYTHONUNBUFFERED: "1"
+          TICKERS: ${{ github.event.inputs.tickers }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
         run: |
-          if [ -n "${{ github.event.inputs.tickers }}" ]; then
-            python ibov_pipeline.py --tickers ${{ github.event.inputs.tickers }} --output data/ibov_data.json
+          if [ -n "$TICKERS" ]; then
+            read -ra symbols <<< "$TICKERS"
+            python ibov_pipeline.py --tickers "${symbols[@]}" --output data/ibov_data.json
           else
             python ibov_pipeline.py --preset top15 --output data/ibov_data.json
           fi
@@ -46,4 +53,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/ibov_data.json
           git diff --staged --quiet || git commit -m "chore: atualiza análises IBOVESPA ($(date +'%d/%m/%Y'))"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
