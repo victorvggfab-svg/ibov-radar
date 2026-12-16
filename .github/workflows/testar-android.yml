@@ -29,7 +29,8 @@ jobs:
           "$tools/apksigner" sign --ks "$RUNNER_TEMP/debug.p12" --ks-pass pass:android IBOV-Radar.apk
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           image="system-images;android-35;google_apis;x86_64"
-          "$sdk/sdkmanager" "$image" "emulator"
+          "$sdk/sdkmanager" "$image" "emulator" "platform-tools"
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
           echo no | "$sdk/avdmanager" create avd -n radar -k "$image" -d pixel_6
           sudo chown "$USER" /dev/kvm
           "$ANDROID_HOME/emulator/emulator" -avd radar -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /tmp/emu.log 2>&1 &
