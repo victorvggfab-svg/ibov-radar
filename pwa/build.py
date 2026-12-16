@@ -24,3 +24,12 @@ draw.ellipse((470,519,608,657),fill='#064e3b')
 draw.ellipse((493,542,585,634),fill='#6ee7b7')
 for size in (180,192,512):
     im.resize((size,size),Image.Resampling.LANCZOS).save(site/f'icon-{size}.png')
+
+# Publica os dois retratos no mesmo arquivo para sincronização atômica no PWA.
+market=Path('data/market.json')
+if market.exists():
+    path=site/'data/ibov_data.json'
+    bundle=json.loads(path.read_text())
+    bundle['market']=json.loads(market.read_text())
+    assert bundle['market']['live'] and bundle['market']['close']
+    path.write_text(json.dumps(bundle,ensure_ascii=False,allow_nan=False))
