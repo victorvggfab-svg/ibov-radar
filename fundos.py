@@ -17,27 +17,41 @@ html=Path('index.html').read_text().split('const IFIX_CATALOG = [')[1].split('];
 symbols=sorted(set(re.findall("ticker: '([A-Z0-9]+)'",html))-{'SNFF11','KISU11'})
 assert len(symbols)==97
 def table(z,name):
-    path=next(p for p in z.namelist() if p.endswith('_'+name+'_'+p[-8:]))
+    path=next(p for p in z.namelist() if p.split("fii_")[1][:-9]==name)
     yield from csv.DictReader(io.TextIOWrapper(z.open(path),encoding='latin1'),delimiter=';')
 def key(x):return x['CNPJ_Fundo_Classe'],x['Data_Referencia'],int(x['Versao'])
 def code(s):return re.sub(r'\D','',s)
-z=archive('inf_mensal',today.year)
-ids={}
-for x in table(z,'geral'):
-    k=x['Codigo_ISIN'].strip().upper()[2:6]+'11'
-    if k in symbols and (k not in ids or key(x)[1:]>key(ids[k])[1:]):ids[k]=x
-print('RESULT',len(ids),set(symbols)-ids.keys())
-for n in ['complemento','ativo_passivo']:
-    print('RESULT',next(x for x in table(z,n) if key(x)==key(ids['HGLG11'])))
-for t in ['FII',7]:
-    try:
-        a=b3('GetListFunds',language='pt-br',typeFund=t,pageNumber=1,pageSize=100)
-        print('RESULT',str(a)[:350])
-    except Exception as e:print('RESULT',e)
-for typ in [7,'FII']:
-    try:
-        a=b3('GetListedDocuments',identifierFund='HGLG',typeFund=typ,cnpj=code(key(ids['HGLG11'])[0]),dateInitial=str(today-dt.timedelta(days=75)),dateFinal=str(today),pageNumber=1,pageSize=100)
-        print('RESULT',str(a)[:800])
-    except Exception as e:print('RESULT',e)
+base='https://fnet.bmfbovespa.com.br/fnet/publico/'
+def session():
+    s=requests.Session()
+    a=s.get(base+'abrirGerenciadorDocumentosCVM',timeout=15)
+    m=re.search(r'name="_csrf" content="([^"]+)"|csrf_token ?= ?["\x27]([^"\x27]+)',a.text)
+    if m:s.headers['CSRFToken']=m[1] or m[2]
+    s.headers['X-Requested-With']='XMLHttpRequest'
+    return s
+def docs(s,cnpj):
+    params={'o[0][dataEntrega]':'desc','idCategoriaDocumento':0,'idTipoDocumento':0,'idEspecieDocumento':0,'cnpj':cnpj,'cnpjFundo':cnpj,'s':0,'l':100,'situacao':'A','dataInicial':(today-dt.timedelta(days=100)).strftime('%d/%m/%Y'),'dataFinal':today.strftime('%d/%m/%Y')}
+    r=s.get(base+'pesquisarGerenciadorDocumentosDados',params=params,timeout=15)
+    r.raise_for_status()
+    return r.json()['data']
+def listed():
+    a={}
+    for n in range(1,12):
+        r=b3('GetListFunds',language='pt-br',typeFund='FII',pageNumber=n,pageSize=100)
+        a.update({i['acronym']+'11':i for i in r['results']})
+        if n>=r['page']['totalPages']:break
+    return a
+def detail(i):
+    return b3('GetDetailFund',language='pt-br',idFNET=i['id'],idCEM=i['acronym'],typeFund='FII')
+try:
+    ds=docs(session(),'11728688000147')
+    print('RESULT',len(ds),str(ds[0])[:850])
+    for d in ds:
+        if 'gerencial' in str(d).lower(): print('RESULT',str(d)[:800]);break
+except Exception as e:print('RESULT',e)
+a=listed()
+print('RESULT',len(a),set(symbols)-a.keys())
+for k in ['PMLL11','TVRI11','PSEC11','PCIP11']:
+    if k in a:print('RESULT',k,str(detail(a[k]))[:700])
 q=archive('inf_trimestral',today.year)
-print('RESULT',next(x for x in table(q,'imovel') if key(x)[0]==key(ids['HGLG11'])[0]))
+print('RESULT',next(x for x in table(q,'imovel') if code(key(x)[0])=='11728688000147'))
