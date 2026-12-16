@@ -1,0 +1,49 @@
+name: Atualizar Dados IBOV Radar
+
+on:
+  schedule:
+    # Executa automaticamente toda sexta-feira às 21:00 UTC (18:00 horário de Brasília, após fechamento da B3)
+    - cron: '0 21 * * 5'
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: 'Tickers separados por espaço (deixe em branco para rodar os 15 principais do IBOVESPA)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Coletar dados da B3/BCB e gerar análises com Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
+        run: |
+          if [ -n "${{ github.event.inputs.tickers }}" ]; then
+            python ibov_pipeline.py --tickers ${{ github.event.inputs.tickers }} --output data/ibov_data.json
+          else
+            python ibov_pipeline.py --preset top15 --output data/ibov_data.json
+          fi
+
+      - name: Salvar data/ibov_data.json atualizado no repositório
+        run: |
+          git config user.name "IBOV Radar Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/ibov_data.json
+          git diff --staged --quiet || git commit -m "chore: atualiza análises IBOVESPA ($(date +'%d/%m/%Y'))"
+          git push
