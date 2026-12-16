@@ -38,6 +38,8 @@ def record(frame, at):
     return out
 
 def collect(tk):
+    # Fundos com liquidação comunicada permanecem no catálogo, sem cotação artificial.
+    if tk in {'KISU11','SNFF11'}: return tk,None,None
     for attempt in range(2):
         try:
             frame=yf.Ticker(tk+'.SA').history(period='2y',interval='1d',auto_adjust=False,timeout=10,raise_errors=True)
@@ -68,4 +70,6 @@ if __name__=='__main__':
     if not ok: raise SystemExit('Sem cotações válidas. Mantida a última publicação.')
     db['missing']=sorted(set(symbols)-set(ok))
     db['checked']=now.isoformat(timespec='minutes')
+    db['stale']=sorted(tk for tk,q in db['live'].items() if q['day']<max(v['day'] for v in db['live'].values()))
+    print('Última negociação anterior à sessão mais recente:',db['stale'])
     path.write_text(json.dumps(db,ensure_ascii=False,sort_keys=True,indent=1,allow_nan=False)+'\n')
