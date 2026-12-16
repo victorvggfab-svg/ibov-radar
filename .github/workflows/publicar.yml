@@ -6,7 +6,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: [index.html, data/ibov_data.json]
+    paths: [index.html, data/ibov_data.json, "pwa/**"]
   workflow_dispatch:
 
 permissions:
@@ -34,8 +34,11 @@ jobs:
         run: |
           python -m json.tool data/ibov_data.json > /dev/null
           mkdir -p site/data
-          cp index.html site/
           cp data/ibov_data.json site/data/
+          python -m pip install pillow playwright
+          python pwa/build.py
+      - name: Testar instalação e abertura offline no Chrome
+        run: python pwa/test.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
