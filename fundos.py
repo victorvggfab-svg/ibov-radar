@@ -69,10 +69,11 @@ def cvm():
         if k not in a:return k,None
         try:
             d=detail(a[k])
-            if d['tradingCode'].strip()==k:return k,code(d['cnpj'])
+            if d["acronym"].strip()==k[:4] and len(code(d["cnpj"]))==14:return k,code(d["cnpj"])
         except Exception:pass
         return k,None
-    with ThreadPoolExecutor(5) as pool:verified=dict(pool.map(verify,symbols))
+    verified={k:f["verified"] for k,f in db.items() if f.get("verified") and today.day!=1}
+    with ThreadPoolExecutor(3) as pool:verified.update(pool.map(verify,set(symbols)-verified.keys()))
     print('RESULT verified',sum(bool(v) for v in verified.values()),[k for k,v in verified.items() if not v])
     for k in symbols:
         cnpj=verified.get(k) or db.get(k,{}).get('verified') or aliases.get(k)
@@ -131,10 +132,8 @@ def save():
 cvm()
 quarterly()
 save()
-for route,args in [('GetListedPreviousDocuments',dict(identifierFund='HGLG',type=1,pageNumber=1,pageSize=100)),('GetListedPreviousDocuments',dict(identifierFund='HGLG',type=2,pageNumber=1,pageSize=100))]:
-    try:print('RESULT',str(b3(route,**args))[:550])
-    except Exception as e:print('RESULT',e)
-for host in ['https://fnet.b3.com.br/fnet/publico/','https://fnet.bmfbovespa.com.br/fnet/publico/']:
-    base=host
-    try:print('RESULT',str(docs(session(),'11728688000147'))[:650])
-    except Exception as e:print('RESULT',e)
+for url in ['https://www.clubefii.com.br/fiis/HGLG11','https://fiis.pro/funds/HGLG11','https://www.fundamentus.com.br/fii_relatorios.php?papel=HGLG11','https://statusinvest.com.br/fundos-imobiliarios/hglg11','https://www.fundamentei.com/br/hglg11','https://www.meusdividendos.com/fundo-imobiliario/HGLG11','https://www.fundsexplorer.com.br/funds/HGLG11']:
+    try:
+        h=fetch(url).decode('utf8','ignore')
+        print('RESULT',url,len(h),[(s,h.count(s),h[h.find(s)-25:h.find(s)+90].replace('\n',' ')) for s in ['fnet.','downloadDocumento','Gerencial'] if s in h])
+    except Exception as e:print('RESULT',str(e)[:95])
