@@ -40,6 +40,11 @@ try:
         ranked('[data-select-fii]',99)
         assert page.locator('#ifix-catalog-tbody tr').count()==99
         assert page.evaluate('Object.values(reports).length===97 && Object.values(reports).every(f=>Number.isFinite(f.overallScore))')
+        assert page.evaluate('Object.values(reports).every(f=>f.filing && f.vpc>0 && filings[f.ticker].verified===filings[f.ticker].cnpj.replace(/[^0-9]/g,""))')
+        print('OK fichas CVM',page.evaluate('Object.keys(filings).length'))
+        page.fill('#fii-search','TRXF11')
+        assert '28.548.288/0001-52' in page.inner_text('#filing')
+        assert page.locator('#filing').is_visible()
         page.fill('#fii-search','KISU11')
         assert 'liquidação' in page.inner_text('#criteria')
         page.fill('#fii-search','HGLG')
