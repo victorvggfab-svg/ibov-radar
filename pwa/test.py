@@ -44,6 +44,10 @@ try:
         print('OK fichas CVM',page.evaluate('Object.keys(filings).length'))
         count=page.evaluate('Object.keys(FIIS).length')
         print('OK pareceres distintos',count)
+        reviewed=page.evaluate("Object.values(reports).filter(x=>FIIS[x.ticker]?.reviewDate).length")
+        print('OK revisões IA com data',reviewed)
+        assert reviewed==97
+        assert page.evaluate('Object.values(reports).every(x=>FIIS[x.ticker].summary && FIIS[x.ticker].pillars.length===6 && FIIS[x.ticker].scenarios.length===3)')
         print('OK documentos',page.evaluate('Object.values(filings).filter(d=>d.docs?.length).length'))
         page.fill('#fii-search','HGLG11')
         assert page.locator('#filing a[href*="downloadDocumento"]').count()>0
