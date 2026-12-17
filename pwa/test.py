@@ -51,6 +51,8 @@ try:
         page.click('#dev-form [type=submit]')
         page.wait_for_selector('#btn-import-json')
         check_access(True,True)
+        page.set_input_files('#json-file-input',{'name':'teste.json','mimeType':'application/json','buffer':page.evaluate('JSON.stringify({stocks:{WEGE3:STOCKS.WEGE3}})').encode()})
+        page.wait_for_function('!!importedAt')
         page.click('[data-tab=prompt]')
         assert page.locator('#btn-export-json').is_visible()
         page.select_option('#mode-select','personal')
