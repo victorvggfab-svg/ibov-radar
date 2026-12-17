@@ -1,8 +1,12 @@
-import json, threading, http.server, shutil
+import hashlib, re, secrets, json, threading, http.server, shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path('ibov-radar')
 Path('site').rename(root)
+html=root/'index.html'
+original=html.read_text()
+test_key=secrets.token_hex(16)
+html.write_text(re.sub(r"const devDigest='[a-f0-9]{64}'", "const devDigest='"+hashlib.sha256(test_key.encode()).hexdigest()+"'",original))
 try:
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler)
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -21,6 +25,41 @@ try:
         page.wait_for_function("document.querySelector('#sync-state').textContent.includes('salva')")
         assert page.inner_text('#last-update-source')=='Cópia local'
         assert 'h37 (BRT)' in page.inner_text('#next-update-time')
+        def check_access(ranks,dev):
+            for tab in ['top-fiis','top-acoes']:
+                assert page.locator('[data-tab='+tab+']').is_visible()==ranks
+            assert page.locator('[data-tab=prompt]').is_visible()==dev
+            assert page.locator('#btn-import-json').is_visible()==dev
+            assert page.locator('#json-file-input').is_disabled()!=dev
+        check_access(False,False)
+        page.evaluate("switchTab('prompt');switchTab('top-fiis');switchTab('top-acoes')")
+        assert page.evaluate("state.activeTab==='analise' && mergeImportedJson({})===0")
+        page.select_option('#mode-select','personal')
+        check_access(True,False)
+        page.click('[data-tab=top-fiis]')
+        page.select_option('#mode-select','edu')
+        assert page.locator('#view-analise').is_visible()
+        page.select_option('#mode-select','dev')
+        page.fill('#dev-key','invalid')
+        page.click('#dev-form [type=submit]')
+        page.wait_for_selector('#dev-error:not(:empty)')
+        page.click('#dev-cancel')
+        check_access(False,False)
+        # Exercita a interface autorizada sem armazenar credenciais no CI.
+        page.select_option('#mode-select','dev')
+        page.fill('#dev-key',test_key)
+        page.click('#dev-form [type=submit]')
+        page.wait_for_selector('#btn-import-json')
+        check_access(True,True)
+        page.click('[data-tab=prompt]')
+        assert page.locator('#btn-export-json').is_visible()
+        page.select_option('#mode-select','personal')
+        check_access(True,False)
+        assert page.locator('#view-analise').is_visible()
+        page.click('[data-tab=fiis]')
+        assert not page.locator('#btn-open-fii-prompt').is_visible()
+        page.click('[data-tab=analise]')
+        print('OK modos Educacional, Pessoal e Dev')
         def ranked(selector,count):
             scores=page.locator(selector).evaluate_all("""els=>els.map(el=>Number(el.lastElementChild.textContent.replace(',','.').replace('—','-1')))""")
             print(selector,len(scores),scores[:5],scores[-3:])
@@ -81,4 +120,5 @@ try:
         print('OK',n,'ações, FIIs, ordenação, filtros, comparador, simulação e reconexão')
         browser.close()
 finally:
+    html.write_text(original)
     root.rename('site')

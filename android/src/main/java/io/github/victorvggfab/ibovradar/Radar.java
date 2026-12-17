@@ -51,6 +51,57 @@ public class Radar extends Activity {
     private void external(Uri u){
         if("https".equals(u.getScheme()))try{startActivity(new Intent(Intent.ACTION_VIEW,u).addCategory(Intent.CATEGORY_BROWSABLE));}catch(Exception e){Toast.makeText(this,"Não foi possível abrir o link",Toast.LENGTH_SHORT).show();}
     }
+    private ValueCallback<Uri[]> pendingImport;
+    private String pendingExport;
+    private void fileDialogs(){
+        browser.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> callback, FileChooserParams params){
+                if(!ROOT.concat("index.html").equals(v.getUrl()))return false;
+                if(pendingImport!=null)pendingImport.onReceiveValue(null);
+                pendingImport=callback;
+                Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json");
+                try{startActivityForResult(i,41);}catch(ActivityNotFoundException ex){pendingImport=null;callback.onReceiveValue(null);}
+                return true;
+            }
+            @Override public boolean onJsConfirm(WebView v,String url,String message,JsResult result){
+                if(!url.equals(ROOT+"index.html")||!"save-radar-json".equals(message))return false;
+                result.confirm();
+                v.post(()->v.evaluateJavascript("isDev()?window.radarDownload:null",value->{
+                    if(value==null||!value.startsWith("{"))return;
+                    pendingExport=value;
+                    Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("application/json").putExtra(Intent.EXTRA_TITLE,"ibov_data.json");
+                    try{startActivityForResult(i,42);}catch(ActivityNotFoundException ex){pendingExport=null;}
+                }));
+                return true;
+            }
+        });
+    }
+    @Override protected void onActivityResult(int req,int status,Intent data){
+        super.onActivityResult(req,status,data);
+        Uri u=status==RESULT_OK&&data!=null?data.getData():null;
+        if(u!=null&&!"content".equals(u.getScheme()))u=null;
+        if(req==41&&pendingImport!=null){
+            pendingImport.onReceiveValue(u==null?null:new Uri[]{u});
+            pendingImport=null;
+        }
+        if(req==42&&pendingExport!=null){
+            String content=pendingExport;
+            pendingExport=null;
+            browser.evaluateJavascript("delete window.radarDownload",null);
+            if(u==null)return;
+            Uri dest=u;
+            new Thread(()->{
+                try(OutputStream out=getContentResolver().openOutputStream(dest,"wt")){
+                    if(out==null)throw new IOException();
+                    out.write(content.getBytes(StandardCharsets.UTF_8));
+                    runOnUiThread(()->Toast.makeText(this,"JSON salvo",Toast.LENGTH_SHORT).show());
+                }catch(IOException|SecurityException e){
+                    runOnUiThread(()->Toast.makeText(this,"Falha ao salvar o arquivo",Toast.LENGTH_SHORT).show());
+                }
+            }).start();
+        }
+    }
     @Override public void onCreate(Bundle b){
         super.onCreate(b);
         FrameLayout root=new FrameLayout(this);
@@ -82,6 +133,7 @@ public class Radar extends Activity {
                 return new WebResourceResponse("text/plain","UTF-8",403,"Blocked",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));
             }
         });
+        fileDialogs();
         browser.loadUrl(ROOT+"index.html");
     }
     @Override public void onResume(){super.onResume();if(browser!=null)browser.onResume();}
