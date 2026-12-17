@@ -19,7 +19,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.build || '49934300175' }}
+          run-id: ${{ inputs.build || '49950617487' }}
           name: IBOV-Radar-unsigned
       - name: Testar a primeira abertura offline
         run: |
