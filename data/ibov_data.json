@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-18T13:20:25-03:00",
+  "updated_at": "2026-12-18T14:12:50-03:00",
   "macro": {
-    "updated_at": "2026-12-18 16:09 UTC",
-    "ibovespa_pontos": 164585.45,
+    "updated_at": "2026-12-18 17:07 UTC",
+    "ibovespa_pontos": 164817.22,
     "selic_meta_aa": 13.75,
     "selic_data": "27/01/2027",
     "ipca_12m_pct": 4.82,
-    "dolar_ptax": 5.7256,
-    "dolar_data": "17/12/2026"
+    "dolar_ptax": 5.6807,
+    "dolar_data": "18/12/2026"
   },
   "stocks": {
     "VALE3": {
@@ -810,161 +810,169 @@
     "WEGE3": {
       "ticker": "WEGE3",
       "name": "WEG S.A.",
-      "sector": "Bens Industriais",
+      "sector": "Industrials",
       "governanceTag": "Novo Mercado",
       "database": "18/12/2026",
-      "price": 46.83,
-      "var30d": -8.86,
-      "var12m": -6.34,
+      "price": 47.33,
+      "var30d": -7.88,
+      "var12m": -5.34,
       "min52": 41.15,
       "max52": 54.53,
-      "marketCap": "R$ 196,49 bi",
+      "marketCap": "R$ 198,59 bi",
       "overallScore": 8.5,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 41,15 - R$ 46,83",
-      "buyMin": 41.15,
-      "buyMax": 46.83,
-      "buyStatus": "Na zona de acumulação",
+      "buyZone": "R$ 43,00 - R$ 47,33",
+      "buyMin": 43.0,
+      "buyMax": 47.33,
+      "buyStatus": "Na Zona de Compra",
       "targetPrice": 60.6,
-      "baseUpside": 29.4,
-      "baseDY": 3.31,
-      "baseTotalReturn": 32.71,
+      "baseUpside": 28.04,
+      "baseDY": 3.28,
+      "baseTotalReturn": 31.32,
       "stopPrice": "R$ 39,50",
-      "stopNote": "Stop técnico posicionado abaixo da mínima de 52 semanas, considerando volatilidade de curto prazo.",
-      "summary": "A WEG segue como uma das empresas de maior qualidade da B3, combinando ROE superior a 29%, balanço líquido positivo e forte presença global. Embora enfrente pressões marginais recentes e um valuation historicamente esticado, a recente correção de preço abre uma janela de entrada atrativa para investidores de longo prazo.",
+      "stopNote": "Invalidação técnica por perda consistente do suporte de 52 semanas e deterioração macro global.",
+      "summary": "A WEG (WEGE3) mantém-se como um dos pilares de excelência operacional e alocação de capital na B3. Com ROE de quase 30% e posição de caixa líquido superior a sua dívida total, a companhia compensa múltiplos historicamente elevados através de uma capacidade única de execução global e diversificação geográfica. Apesar de recentes pressões de margem reportadas nos balanços e volatilidade setorial, a assimetria atual oferece um excelente ponto de entrada para investidores de longo prazo.",
       "multiples": [
         {
           "label": "P/L",
-          "value": "31,43x"
+          "value": "31,55x"
+        },
+        {
+          "label": "P/VP",
+          "value": "9,95x"
         },
         {
           "label": "EV/EBITDA",
           "value": "22,96x"
         },
         {
-          "label": "P/VP",
-          "value": "9,85x"
+          "label": "Dividend Yield",
+          "value": "3,28%"
         },
         {
-          "label": "Dividend Yield",
-          "value": "3,31%"
+          "label": "ROE",
+          "value": "29,88%"
+        },
+        {
+          "label": "Margem Líquida",
+          "value": "15,39%"
         }
       ],
       "news": [
         {
           "date": "16/12/2026",
-          "text": "Momento B3 destaca movimentações recentes da WEG no mercado acionário."
+          "text": "Momento B3 destaca WEG entre as principais empresas no radar dos investidores institucionais."
         },
         {
           "date": "21/10/2026",
-          "text": "WEG cai mais de 4% após balanço trimestral, com analistas apontando pressões temporárias sobre margens."
+          "text": "WEG recua mais de 4% após balanço trimestral, com analistas repercutindo pressões temporárias sobre as margens."
+        },
+        {
+          "date": "30/07/2026",
+          "text": "WEG deixa temporariamente o ranking das ações mais negociadas da B3 no primeiro semestre de 2026."
         },
         {
           "date": "23/07/2026",
-          "text": "Mercado ignora impactos do tarifaço e ações da WEG sobem 10% na B3."
-        },
-        {
-          "date": "30/06/2026",
-          "text": "Day Trade e análises apontam WEG entre as principais opções para monitoramento na B3."
+          "text": "Mercado ignora impactos iniciais de tarifas e ações da WEG sobem 10% em sessão de forte otimismo."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 9.5,
-          "detail": "Excelente posição de liquidez. A empresa possui mais caixa (R$ 6,34 bi) do que dívida total (R$ 4,55 bi), resultando em dívida líquida negativa e índice de liquidez corrente sólido de 1,54."
+          "detail": "Excelente estrutura de capital. A empresa possui dívida total de R$ 4,55 bi e caixa de R$ 6,34 bi, apresentando posição líquida positiva (caixa líquido). Índice de liquidez corrente saudável em 1,54x."
         },
         {
           "name": "Lucratividade",
           "score": 9.0,
-          "detail": "Retornos de elite com ROE de 29,88% e ROA de 11,30%. Margem líquida de 15,39% e EBITDA de 21,05%, demonstrando alta eficiência operacional mesmo em cenários macroeconômicos desafiadores."
+          "detail": "ROE estelar de 29,88% e ROA de 11,3%. Margem EBITDA robusta em 21,05% e margem líquida de 15,39%, demonstrando forte poder de geração de caixa operacional em cima de uma receita de R$ 40,72 bi."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 8.5,
-          "detail": "Histórico impecável de reinvestimento em expansão orgânica e inorganica. Payout de 111,23% em base recente sinaliza compromisso com o acionista, sustentado por forte geração de caixa."
+          "detail": "Histórico exemplar de reinvestimento orgânico com retornos elevados sobre o capital investido. Payout superior a 100% no período demonstra forte compromisso com a remuneração acionária em paralelo ao crescimento."
         },
         {
           "name": "Vantagens (Moat)",
-          "score": 9.5,
-          "detail": "Forte poder de precificação, escala global, diversificação geográfica e tecnológica em motores elétricos, tintas e equipamentos de automação."
+          "score": 9.0,
+          "detail": "Forte poder de precificação global, escala industrial incomparável na América Latina em equipamentos elétricos e barreiras de entrada elevadas devido à capilaridade de sua rede de assistência e tecnologia."
         },
         {
           "name": "Governança",
           "score": 9.0,
-          "detail": "Listada no Novo Mercado da B3, nível máximo de governança corporativa, com transparência exemplar e dispersão acionária saudável."
+          "detail": "Listada no Novo Mercado da B3, nível máximo de governança corporativa. Transparência exemplar nas divulgações financeiras e alinhamento histórico com o acionista minoritário."
         },
         {
           "name": "Valuation",
-          "score": 6.0,
-          "detail": "Negociando a um P/L projetado de 25,36x e P/VP de 9,85x. Os múltiplos refletem a alta qualidade do ativo, exigindo disciplina de preço na entrada."
+          "score": 6.5,
+          "detail": "Negociada a um P/L trailing de 31,55x e P/VP de 9,95x. Os múltiplos continuam exigentes e refletem a alta qualidade do ativo, exigindo paciência e alocação fracionada."
         }
       ],
       "greenFlags": [
-        "Caixa líquido positivo (mais caixa que dívida total)",
-        "ROE consistentemente superior a 25%",
-        "Posicionamento global resiliente a flutuações locais"
+        "Caixa líquido positivo (R$ 6,34 bi em caixa vs R$ 4,55 bi em dívida)",
+        "ROE consistentemente acima de 25% (atualmente em 29,88%)",
+        "Presença global diversificada mitigando riscos locais no Brasil"
       ],
       "redFlags": [
-        "Valuation historicamente elevado (P/VP próximo a 10x)",
-        "Pressões pontuais de custos e margens no curto prazo",
-        "Dividend yield relativamente baixo (3,31%)"
+        "Múltiplos elevados (P/L acima de 31x e P/VP próximo de 10x)",
+        "Pressões pontuais de margem reportadas em trimestres recentes",
+        "Sensibilidade a ciclos globais de investimento industrial e custos de matérias-primas"
       ],
-      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado, múltiplos relativos históricos e avaliação qualitativa dos 6 pilares estratégicos.",
+      "methodology": "A análise fundamentalista da WEG foi construída com base em dados consolidados de mercado, utilizando o modelo de fluxo de caixa descontado e múltiplos relativos comparados ao consenso de analistas (Target Mean R$ 60,60).",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aprofundamento da compressão de margens e manutenção de juros elevados penalizando múltiplos.",
+          "prem": "Desaceleração global acentuada, compressão persistente de margens e manutenção de múltiplos mais baixos.",
           "price": 42.0,
-          "upside": -10.31,
+          "upside": -11.26,
           "dy": 3.0,
-          "total": -7.31
+          "total": -8.26
         },
         {
           "name": "Base",
-          "prem": "Crescimento estável das receitas internacionais, recuperação gradual das margens e manutenção do ROE.",
+          "prem": "Crescimento contínuo alinhado ao consenso de mercado, atingindo o preço-alvo médio dos analistas.",
           "price": 60.6,
-          "upside": 29.4,
-          "dy": 3.31,
-          "total": 32.71
+          "upside": 28.04,
+          "dy": 3.28,
+          "total": 31.32
         },
         {
           "name": "Otimista",
-          "prem": "Aceleração forte na demanda por eficiência energética e eletrificação, superando estimativas de lucro.",
-          "price": 72.0,
-          "upside": 53.75,
+          "prem": "Forte expansão internacional, superação das margens esperadas e reprecificação de ativos industriais.",
+          "price": 68.0,
+          "upside": 43.67,
           "dy": 3.5,
-          "total": 57.25
+          "total": 47.17
         }
       ],
       "bullTriggers": [
-        "Expansão acelerada nos mercados externos (EUA e Europa)",
-        "Novos contratos em energias renováveis e mobilidade elétrica",
-        "Ganhos de eficiência com automação industrial"
+        "Aceleração de projetos de transição energética e eletrificação industrial no mundo",
+        "Ganhos de eficiência operacional e desoneração de custos logísticos",
+        "Expansão orgânica e inorgânica bem-sucedida em mercados desenvolvidos"
       ],
       "bearTriggers": [
-        "Desaceleração industrial global",
-        "Apreciação acentuada do Real frente ao Dólar",
-        "Pressão inflacionária em matérias-primas essenciais (cobre, aços)"
+        "Recessão global profunda afetando a demanda por motores e equipamentos elétricos",
+        "Aumento expressivo nos custos de insumos fundamentais (cobre, aços especiais)",
+        "Valorização acentuada do Real frente ao Dólar, reduzindo receitas de exportação"
       ],
-      "profile": "Empresa de crescimento com foco em qualidade industrial e exportação, ideal para investidores de longo prazo com perfil moderado a arrojado.",
+      "profile": "Empresa industrial de alta tecnologia, voltada para eficiência energética, geração e distribuição de energia, com forte pegadinha exportadora e histórico de alocação de capital impecável.",
       "sim": {
-        "lpa": 1.49,
+        "lpa": 1.5,
         "lpaMin": 1.2,
-        "lpaMax": 2.1,
-        "pl": 31.43,
-        "plMin": 22.0,
+        "lpaMax": 1.9,
+        "pl": 31.55,
+        "plMin": 25.0,
         "plMax": 38.0,
         "payout": 111,
         "margin": 15
       },
       "compareMetrics": {
-        "pl": "31,4x",
-        "pvp": "9,8x",
-        "roe": "29,9%",
-        "dy": "3,3%"
+        "pl": "31,55x",
+        "pvp": "9,95x",
+        "roe": "29,88%",
+        "dy": "3,28%"
       }
     },
     "ABEV3": {
@@ -4671,54 +4679,46 @@
     "ITSA4": {
       "ticker": "ITSA4",
       "name": "Itaúsa S.A.",
-      "sector": "Conglomerados Financeiros",
+      "sector": "Industrials",
       "governanceTag": "Nível 1",
       "database": "18/12/2026",
-      "price": 12.6,
-      "var30d": -4.18,
-      "var12m": 10.79,
+      "price": 12.71,
+      "var30d": -3.35,
+      "var12m": 11.76,
       "min52": 11.29,
       "max52": 16.63,
-      "marketCap": "R$ 141,21 bi",
-      "overallScore": 8.2,
+      "marketCap": "R$ 142,45 bi",
+      "overallScore": 8.1,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 11,30 - R$ 12,80",
-      "buyMin": 11.3,
-      "buyMax": 12.8,
-      "buyStatus": "Na Zona de Compra",
+      "buyZone": "R$ 11,50 - R$ 13,00",
+      "buyMin": 11.5,
+      "buyMax": 13.0,
+      "buyStatus": "Na zona de compra recomendada",
       "targetPrice": 16.7,
-      "baseUpside": 32.54,
-      "baseDY": 2.79,
-      "baseTotalReturn": 35.33,
-      "stopPrice": "R$ 10,50",
-      "stopNote": "Stop técnico abaixo da mínima de 52 semanas considerando volatilidade sistêmica.",
-      "summary": "A Itaúsa (ITSA4) consolida-se como uma holding de investimentos de primeiríssima linha na B3, tendo como principal ativo o Itaú Unibanco, além de participações em empresas de infraestrutura e consumo (como Alpargatas, CCR e Dexco). Negociando a múltiplos atrativos com P/L de 7,46x e um ROE resiliente de 18,93%, a empresa oferece excelente assimetria para o investidor de longo prazo que busca valor e exposição indireta ao setor financeiro e industrial brasileiro.",
+      "baseUpside": 31.39,
+      "baseDY": 2.76,
+      "baseTotalReturn": 34.15,
+      "stopPrice": "R$ 10,80",
+      "stopNote": "Stop técnico posicionado abaixo do suporte da mínima de 52 semanas e descolamento acentuado do portfólio.",
+      "summary": "Itaúsa apresenta fundamentos sólidos sustentados pelo principal ativo, o Itaú Unibanco, operando com desconto patrimonial tradicional e boa rentabilidade sobre o patrimônio líquido (ROE de 18,93%). A estrutura de capital é equilibrada e a empresa oferece uma porta de entrada eficiente e diversificada para conglomerados industriais e financeiros no Brasil.",
       "multiples": [
         {
-          "label": "P/L",
-          "value": "7,46x"
+          "label": "P/L (Trailing)",
+          "value": "7,52x"
         },
         {
           "label": "P/VP",
-          "value": "1,44x"
+          "value": "1,45x"
         },
         {
           "label": "Dividend Yield",
-          "value": "2,79%"
-        },
-        {
-          "label": "ROE",
-          "value": "18,93%"
+          "value": "2,76%"
         },
         {
           "label": "EV/EBITDA",
           "value": "83,39x"
-        },
-        {
-          "label": "Beta",
-          "value": "0,25"
         }
       ],
       "news": [
@@ -4728,111 +4728,113 @@
         },
         {
           "date": "24/03/2026",
-          "text": "Itaúsa (ITSA4) entra pela primeira vez no ranking de ações mais negociadas da B3, refletindo sua alta liquidez e relevância no mercado."
+          "text": "Itaúsa (ITSA4) entra pela primeira vez no ranking de ações mais negociadas da B3."
         },
         {
           "date": "17/03/2026",
-          "text": "Itaúsa destaca-se entre as ações para acompanhamento diário no noticiário corporativo da InfoMoney."
+          "text": "Itaúsa, Sabesp, Natura, Cury, PRIO, B3 e mais ações para acompanhar no pregão de hoje."
+        },
+        {
+          "date": "25/08/2026",
+          "text": "Ambev (ABEV3) entra no top 10 das ações mais negociadas da B3 pela primeira vez; Itaúsa mantém forte liquidez."
         },
         {
           "date": "24/08/2026",
-          "text": "Agenda de Dividendos: Taesa (TAEE11), Itaú (ITUB4) e Itaúsa (ITSA4) realizam pagamento de remuneração aos acionistas."
+          "text": "Agenda de Dividendos: Taesa (TAEE11), Itaú (ITUB4) e Itaúsa (ITSA4) remuneram o investidor nesta semana."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
-          "score": 8.5,
-          "detail": "Estrutura de capital sólida, com dívida total de R$ 12,12 bi frente a um caixa robusto de R$ 7,06 bi. A liquidez corrente de 2,49 demonstra excelente capacidade de honrar obrigações de curto prazo."
+          "score": 8.0,
+          "detail": "Dívida total de R$ 12,12 bi contra caixa de R$ 7,06 bi, resultando em uma dívida líquida controlada para uma holding de investimentos. Razão corrente saudável em 2,49."
         },
         {
           "name": "Lucratividade",
-          "score": 9.0,
-          "detail": "Apresenta um ROE expressivo de 18,93% e lucro líquido consolidado de R$ 18,91 bilhões, impulsionado majoritariamente pela performance consistente de suas investidas, com destaque para o setor bancário."
+          "score": 8.5,
+          "detail": "Excelente ROE de 18,93%, impulsionado principalmente pela performance operacional consistente do Itaú Unibanco e participações associadas."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 7.5,
-          "detail": "Histórico disciplinado na alocação de capital e diversificação para além do Itaú Unibanco. Payout conservador no período recente (21,79%), priorizando a solidez da holding e novas alocações estratégicas."
+          "detail": "Histórico de alocação disciplinada de capital, com foco na simplificação do portfólio e remuneração via dividendos e JCP (payout de 21,79% no período base)."
         },
         {
           "name": "Vantagens (Moat)",
-          "score": 9.5,
-          "detail": "Moat defensivo fortíssimo devido ao controle e participação relevante em líderes de mercado (Itaú, CCR, Dexco). Barreiras de entrada elevadíssimas e poder de escala incomparável."
+          "score": 9.0,
+          "detail": "Forte fosso competitivo devido à sua participação controladora no Itaú Unibanco e investimentos em infraestrutura e bens de consumo de primeira linha."
         },
         {
           "name": "Governança",
           "score": 8.0,
-          "detail": "Empresa listada no Nível 1 da B3, com ampla transparência nas informações financeiras, governança corporativa madura e alta liquidez nas negociações das ações preferenciais."
+          "detail": "Empresa listada no Nível 1 de Governança da B3, com ampla liquidez e transparência, embora estruturada como holding holding com múltiplos acionistas de referência."
         },
         {
           "name": "Valuation",
           "score": 8.5,
-          "detail": "Negociando a um P/L atrativo de 7,46x e com desconto histórico em relação ao valor patrimonial intrínseco de suas investidas (P/VP de 1,44x), oferecendo excelente margem de segurança."
+          "detail": "Negociando a um P/L projetado atraente de 6,85x e P/VP de 1,45x, o que reflete um desconto histórico em relação ao valor intrínseco de seus ativos subjacentes."
         }
       ],
       "greenFlags": [
-        "Forte geração de resultados impulsionada pelo Itaú Unibanco e portfólio diversificado.",
-        "Entrada recente no ranking das ações mais negociadas da B3, elevando a liquidez diária.",
-        "Múltiplos atrativos (P/L de 7,46x) com desconto frente à média histórica do mercado."
+        "Desconto histórico de negociação frente à soma das partes (NAV dos ativos listados).",
+        "ROE de 18,93% indicando alta eficiência na geração de retorno sobre o capital próprio.",
+        "Liquidez robusta na B3, com entrada recente em novos índices de negociabilidade."
       ],
       "redFlags": [
-        "Dividend Yield recente comprimido (2,79%) devido a políticas pontuais de retenção de lucros e payout de 21,79%.",
-        "Exposição indireta a setores cíclicos e industriais (Alpargatas, Dexco) que podem pressionar o resultado consolidado em cenários macroeconômicos adversos."
+        "Dividend Yield reportado recentemente de 2,76% abaixo da média histórica devido ao mix de retenção de resultados.",
+        "Exposição indireta a ciclos macroeconômicos por meio das participações em múltiplos setores industriais."
       ],
-      "methodology": "A análise fundamentalista da Itaúsa (ITSA4) segue a metodologia de valuation por SOMA DE PARTES (NAV) e Fluxo de Caixa Descontado (FCD) para holdings, ponderando os múltiplos históricos de mercado, a qualidade e o retorno sobre o patrimônio líquido (ROE) das investidas, além da estrutura de capital e o desconto tradicional aplicado a conglomerados na B3.",
+      "methodology": "Análise fundamentalista baseada no modelo de Soma das Partes (NAV), múltiplos relativos (P/L e P/VP) e avaliação da qualidade dos ativos subjacentes da holding, considerando o cenário macro com Selic de 13,75% a.a.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Deterioração do cenário macroeconômico global, inadibência em alta no setor bancário e desvalorização das investidas não-financeiras.",
-          "price": 11.0,
-          "upside": -12.7,
-          "dy": 2.5,
-          "total": -10.2
+          "prem": "Deterioração do crédito no setor financeiro e compressão de múltiplos das investidas.",
+          "price": 13.5,
+          "upside": 6.22,
+          "dy": 2.0,
+          "total": 8.22
         },
         {
           "name": "Base",
-          "prem": "Manutenção da rentabilidade sólida do Itaú Unibanco, inflação controlada e captura gradual de valor das participações em infraestrutura.",
+          "prem": "Manutenção da rentabilidade do Itaú Unibanco e otimização gradual do portfólio de não-financeiros.",
           "price": 16.7,
-          "upside": 32.54,
-          "dy": 2.79,
-          "total": 35.33
+          "upside": 31.39,
+          "dy": 2.76,
+          "total": 34.15
         },
         {
           "name": "Otimista",
-          "prem": "Crescimento acelerado do crédito, melhora operacional expressiva nas investidas industriais e redução mais acentuada da curva de juros.",
+          "prem": "Fechamento do desconto de holding, melhora expressiva nos resultados das investidas industriais e queda da taxa de juros.",
           "price": 19.5,
-          "upside": 54.76,
+          "upside": 53.42,
           "dy": 3.5,
-          "total": 58.26
+          "total": 56.92
         }
       ],
       "bullTriggers": [
-        "Aceleração na distribuição de proventos ou anúncios de JCP extraordinários.",
-        "Melhoria de margens e recuperação de resultados nas empresas não-financeiras do portfólio.",
-        "Queda consistente na taxa Selic, barateando o custo de capital e estimulando o mercado de capitais."
+        "Redução mais rápida que o esperado na taxa Selic, barateando o custo de capital e impulsionando o mercado de capitais.",
+        "Divulgação de proventos extraordinários pelas empresas investidas."
       ],
       "bearTriggers": [
-        "Aumento abrupto da inadimplência no sistema financeiro nacional.",
-        "Intervenções regulatórias no setor bancário ou tributações adicionais sobre lucros e dividendos.",
-        "Desempenho operacional abaixo das expectativas nas teses de consumo e varejo da holding."
+        "Aumento na inadimplência sistêmica afetando os resultados consolidados do Itaú Unibanco.",
+        "Mudanças regulatórias desfavoráveis para o setor financeiro ou tributação de JCP."
       ],
-      "profile": "Holding de investimentos de longo prazo focada em valor, estabilidade e geração de fluxo de caixa consistente por meio de participações em líderes setoriais.",
+      "profile": "Holding de investimentos com foco em valor de longo prazo, ideal para investidores que buscam exposição ao setor financeiro e industrial com desconto patrimonial.",
       "sim": {
         "lpa": 1.69,
-        "lpaMin": 1.4,
-        "lpaMax": 2.1,
-        "pl": 7.46,
-        "plMin": 6.0,
-        "plMax": 9.0,
+        "lpaMin": 1.2,
+        "lpaMax": 2.2,
+        "pl": 7.52,
+        "plMin": 5.5,
+        "plMax": 10.0,
         "payout": 22,
         "margin": 218
       },
       "compareMetrics": {
-        "pl": "7,46x",
-        "pvp": "1,44x",
+        "pl": "7,52x",
+        "pvp": "1,45x",
         "roe": "18,93%",
-        "dy": "2,79%"
+        "dy": "2,76%"
       }
     },
     "USIM5": {
@@ -26504,16 +26506,16 @@
       "reportDate": "2026-10-01"
     }
   },
-  "updated_at_brt": "18/12/2026 às 13h20 (BRT)",
+  "updated_at_brt": "18/12/2026 às 14h12 (BRT)",
   "schedule": "Diária, a cada hora, das 10h37 às 18h37 (BRT)",
   "last_run": {
     "preset": "top15",
-    "started_at_brt": "18/12/2026 às 13h09 (BRT)",
+    "started_at_brt": "18/12/2026 às 14h07 (BRT)",
     "tickers_requested": 15,
-    "finished_at_brt": "18/12/2026 às 13h20 (BRT)",
+    "finished_at_brt": "18/12/2026 às 14h12 (BRT)",
     "stocks_total": 76,
     "fiis_total": 97,
-    "successes": 4
+    "successes": 2
   },
   "initial_coverage": {
     "updated_at": "2026-12-16T20:22:23-03:00",
