@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T14:31:18-03:00",
+  "updated_at": "2026-12-20T15:13:30-03:00",
   "macro": {
-    "updated_at": "2026-12-20 17:28 UTC",
+    "updated_at": "2026-12-20 18:10 UTC",
     "ibovespa_pontos": 165061.0,
     "selic_meta_aa": 13.75,
     "selic_data": "27/01/2027",
@@ -26,33 +26,41 @@
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 54,23 - R$ 62,00",
+      "buyZone": "R$ 54,20 - R$ 58,00",
       "buyMin": 54.23,
-      "buyMax": 62.0,
-      "buyStatus": "Na Zona de Compra",
+      "buyMax": 58.0,
+      "buyStatus": "Na zona de acumulação",
       "targetPrice": 81.04,
       "baseUpside": 47.29,
       "baseDY": 3.69,
       "baseTotalReturn": 50.98,
-      "stopPrice": "R$ 50,00",
-      "stopNote": "Rompimento do suporte histórico de 52 semanas e deterioração prolongada nos preços do minério de ferro na China.",
-      "summary": "A Vale (VALE3) negocia próxima às mínimas de 52 semanas em virtude de pressões cíclicas globais, mas apresenta um valuation forward atrativo (P/L projetado de 5,85x) e EV/EBITDA de 4,61x. Apesar da margem líquida pressionada no período, a sólida margem EBITDA de 32,46% e o forte upside frente ao consenso dos analistas evidenciam assimetria positiva para investidores de longo prazo.",
+      "stopPrice": "R$ 51,50",
+      "stopNote": "Rompimento do suporte histórico dos R$ 54,00 e deterioração do minério de ferro abaixo de US$ 90/t.",
+      "summary": "A Vale S.A. negocia atualmente próxima à sua mínima de 52 semanas, pressionada por ventos contrários no setor de mineração e volatilidade da demanda chinesa. No entanto, com um P/L forward atrativo de 5.85x, forte margem EBITDA de 32,46% e valuation descontado, a assimetria é altamente favorável para investidores de longo prazo focados em valor e geração de caixa.",
       "multiples": [
         {
-          "label": "P/L (Forward)",
-          "value": "5,85x"
+          "label": "P/L Forward",
+          "value": "5.85x"
         },
         {
           "label": "EV/EBITDA",
-          "value": "4,61x"
-        },
-        {
-          "label": "P/VP",
-          "value": "1,20x"
+          "value": "4.61x"
         },
         {
           "label": "Dividend Yield",
-          "value": "3,69%"
+          "value": "3.69%"
+        },
+        {
+          "label": "P/VP",
+          "value": "1.20x"
+        },
+        {
+          "label": "Margem Líquida",
+          "value": "1.01%"
+        },
+        {
+          "label": "ROE",
+          "value": "0.26%"
         }
       ],
       "news": [
@@ -69,74 +77,65 @@
           "text": "Vale (VALE3) puxa a fila, e empresas da B3 elevam dividendos em +26% no 3T26 - Money Times"
         },
         {
-          "date": "Tue, 01 Dec 2026",
-          "text": "Ação barata ou cilada? Como identificar oportunidades na bolsa para dividendos e valorização - Bora Investir"
-        },
-        {
           "date": "Fri, 31 Jul 2026",
-          "text": "Balanços B3: Vale, Santander e outras empresas agitam mercado - ISTOÉ DINHEIRO"
-        },
-        {
-          "date": "Tue, 01 Dec 2026",
-          "text": "Ibovespa de cara nova em 2027: veja as duas ações que podem entrar no principal índice da bolsa brasileira - Seu Dinheiro"
+          "text": "Balanços B3: Vale, Santander e outras empresas agitam mercado -ISTOÉ DINHEIRO"
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 7.0,
-          "detail": "A dívida total de R$ 109,95 bi frente a um caixa de R$ 26,09 bi mantém a alavancagem sob controle, amparada por uma liquidez corrente de 1,10 e forte geração operacional de caixa."
+          "detail": "Dívida total de R$ 109,95 bi frente a um caixa de R$ 26,09 bi. Liquidez corrente em 1,10x demonstra capacidade de honrar obrigações de curto prazo, embora o endividamento exija monitoramento cíclico."
         },
         {
           "name": "Lucratividade",
           "score": 6.5,
-          "detail": "Margem EBITDA robusta de 32,46% e margem bruta de 32,06%. No entanto, a margem líquida e o lucro líquido foram pressionados no período recente por efeitos contábeis e variações cambiais/financeiras."
+          "detail": "Margem EBITDA robusta de 32,46% e margem bruta de 32,06%. Lucro líquido pressionado no período recente (R$ 2,19 bi), resultando em margem líquida de 1,01% e ROE de 0,26%, com expectativa de recuperação via LPA forward (9,40)."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 7.5,
-          "detail": "Histórico de disciplina de capital, foco em projetos de minério de alta qualidade e remuneração aos acionistas via dividendos e recompras, com payout historicamente elevado."
+          "detail": "Histórico de disciplina de capital e remuneração aos acionistas, com destaque para a liderança na distribuição de dividendos na B3 (Payout de 508,19% no trailing, refletindo distribuição de reservas passadas)."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 8.5,
-          "detail": "Posição de liderança global em minério de ferro de alto teor (Carajás), logística integrada (ferrovias e portos) e custos unitários entre os mais baixos do mundo."
+          "detail": "Posição de liderança global na produção de minério de ferro de alta qualidade, logística integrada própria (ferrovias e portos) e barreiras de entrada elevadas no setor de mineração."
         },
         {
           "name": "Governança",
           "score": 8.0,
-          "detail": "Listada no Novo Mercado da B3, o mais alto padrão de governança corporativa, embora o risco regulatório, incidentes históricos e discussões políticas ainda exijam monitoramento constante."
+          "detail": "Listada no segmento do Novo Mercado da B3, garantindo o mais alto padrão de governança corporativa, tag along de 100% e transparência para o acionista minoritário."
         },
         {
           "name": "Valuation",
-          "score": 8.0,
-          "detail": "Negociando a múltiplos atrativos, com EV/EBITDA de 4,61x e P/L forward de 5,85x, o que representa um desconto relevante frente à média histórica e ao preço-alvo do consenso."
+          "score": 9.0,
+          "detail": "Excelente ponto de entrada. Negociando a um EV/EBITDA de 4.61x e P/L forward de 5.85x, o papel oferece um desconto expressivo frente à sua média histórica e ao preço-alvo médio de consenso (R$ 81,04)."
         }
       ],
       "greenFlags": [
-        "Custo caixa (C1) competitivo globalmente.",
-        "Elevada conversão de EBITDA em fluxo de caixa livre.",
-        "Valuation atrativo com P/L forward abaixo de 6x.",
-        "Listagem no segmento de governança do Novo Mercado."
+        "Elevada conversão de fluxo de caixa operacional e múltiplos atrativos (EV/EBITDA de 4,61x).",
+        "Ativos de minério de ferro de classe mundial com teor superior e logística integrada.",
+        "Forte histórico de pagamento de dividendos e compromisso com o acionista."
       ],
       "redFlags": [
-        "Forte dependência do ciclo econômico e imobiliário chinês.",
-        "Margem líquida temporariamente comprimida no consolidado.",
-        "Volatilidade nos preços globais das commodities metálicas."
+        "Forte dependência do ciclo econômico chinês e da demanda imobiliária internacional.",
+        "Volatilidade nos preços do minério de ferro no mercado internacional.",
+        "Passivos contingentes e riscos regulatórios/ambientais inerentes ao setor."
       ],
-      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado (FCD) de longo prazo, múltiplos relativos (EV/EBITDA e P/L Forward) e avaliação qualitativa nos 6 pilares do IBOV Radar.",
+      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado, avaliação relativa por múltiplos (EV/EBITDA, P/L Forward) e verificação cruzada dos 6 pilares de valor e risco institucional.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aprofundamento da crise no setor imobiliário chinês, queda acentuada no preço do minério de ferro para abaixo de US$ 90/t e câmbio desfavorável.",
+          "prem": "Queda prolongada na demanda chinesa e preço do minério abaixo de US$ 80/t.",
           "price": 50.0,
           "upside": -9.12,
-          "dy": 2.5,
-          "total": -6.62
+          "dy": 3.0,
+          "total": -6.12
         },
         {
           "name": "Base",
-          "prem": "Estabilização da demanda chinesa, manutenção dos custos controlados e convergência gradual para o preço-alvo médio do mercado.",
+          "prem": "Estabilização da economia asiática e manutenção das margens operacionais atuais.",
           "price": 81.04,
           "upside": 47.29,
           "dy": 3.69,
@@ -144,28 +143,28 @@
         },
         {
           "name": "Otimista",
-          "prem": "Novos pacotes de estímulo robustos na China, alta vigorosa nas cotações metálicas e expansão de margens operacionais.",
+          "prem": "Recuperação forte de estímulos na China, alta do minério e expansão dos lucros.",
           "price": 95.0,
           "upside": 72.67,
-          "dy": 5.0,
-          "total": 77.67
+          "dy": 4.5,
+          "total": 77.17
         }
       ],
       "bullTriggers": [
-        "Pacotes de estímulo fiscal adicionais na China impulsionando a demanda por aço.",
-        "Otimização contínua dos custos de produção e frete marítimo.",
-        "Anúncio de dividendos extraordinários acima das expectativas."
+        "Pacotes de estímulo econômico mais agressivos na China impulsionando a demanda por aço.",
+        "Aumento nos preços internacionais do minério de ferro acima das projeções de mercado.",
+        "Otimização de custos operacionais e ganhos de eficiência logística."
       ],
       "bearTriggers": [
-        "Desaceleração econômica mais forte que o esperado na Ásia.",
-        "Intervenções regulatórias ou mudanças tributárias no setor mineral.",
-        "Queda abrupta nas cotações internacionais do minério de ferro."
+        "Desaceleração acentuada do setor imobiliário e industrial chinês.",
+        "Queda drástica nos preços das commodities metálicas.",
+        "Intervenções regulatórias ou choques geopolíticos desfavoráveis."
       ],
-      "profile": "Empresa cíclica de grande capitalização, focada em extração de minério de ferro e metais básicos, ideal para investidores com perfil arrojado/moderado que buscam exposição internacional e potencial de valorização e dividendos.",
+      "profile": "Investidor de Longo Prazo / Foco em Valor e Dividendos",
       "sim": {
         "lpa": 9.4,
         "lpaMin": 0.83,
-        "lpaMax": 12.0,
+        "lpaMax": 11.5,
         "pl": 5.85,
         "plMin": 4.5,
         "plMax": 8.0,
@@ -173,10 +172,10 @@
         "margin": 32
       },
       "compareMetrics": {
-        "pl": "5,85x (Fwd)",
-        "pvp": "1,20x",
-        "roe": "0,26%",
-        "dy": "3,69%"
+        "pl": "5.85x",
+        "pvp": "1.20x",
+        "roe": "0.26%",
+        "dy": "3.69%"
       }
     },
     "PETR4": {
@@ -191,24 +190,24 @@
       "min52": 29.53,
       "max52": 59.79,
       "marketCap": "R$ 555,97 bi",
-      "overallScore": 8.5,
-      "verdictPersonal": "Compra Forte",
-      "verdictEdu": "Perfil Muito Atrativo",
+      "overallScore": 8.2,
+      "verdictPersonal": "Compra",
+      "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 38,00 - R$ 41,00",
-      "buyMin": 38.0,
+      "buyZone": "R$ 36,00 - R$ 41,00",
+      "buyMin": 36.0,
       "buyMax": 41.0,
-      "buyStatus": "Na Zona de Compra",
+      "buyStatus": "Na zona de compra ideal para acúmulo com margem de segurança robusta.",
       "targetPrice": 57.5,
       "baseUpside": 41.31,
       "baseDY": 11.98,
       "baseTotalReturn": 53.29,
-      "stopPrice": "R$ 35,50",
-      "stopNote": "Stop técnico abaixo do suporte dos R$ 35,50 e de médias móveis de médio prazo.",
-      "summary": "A Petrobras (PETR4) apresenta fundamentos excepcionais com rentabilidade robusta (ROE de 30,24%), forte geração de caixa e múltiplos extremamente comprimidos (P/L de 3,63x). O Dividend Yield projetado permanece atrativo em patamares de dois dígitos (11,98%), compensando os riscos inerentes de ingerência estatal e alocação de capital em CAPEX de longo prazo.",
+      "stopPrice": "R$ 33,50",
+      "stopNote": "Stop técnico em caso de quebra de suporte relevante e forte deterioração geopolítica do petróleo.",
+      "summary": "A Petrobras (PETR4) apresenta fundamentos sólidos com ROE de 30,24%, margem EBITDA de 45,7% e múltiplos extremamente deprimidos (P/L de 3,63x). O dividend yield projetado atrai investidores focados em renda, embora riscos de governança e alocação de capital via CAPEX agressivo permaneçam no radar.",
       "multiples": [
         {
-          "label": "P/L",
+          "label": "P/L (Trailing)",
           "value": "3,63x"
         },
         {
@@ -222,14 +221,6 @@
         {
           "label": "Dividend Yield",
           "value": "11,98%"
-        },
-        {
-          "label": "ROE",
-          "value": "30,24%"
-        },
-        {
-          "label": "Margem Líquida",
-          "value": "23,80%"
         }
       ],
       "news": [
@@ -261,58 +252,58 @@
       "pillars": [
         {
           "name": "Saúde Financeira",
-          "score": 8.0,
-          "detail": "A dívida total de R$ 362,51 bi é bem dimensionada frente à robusta geração de caixa operacional, embora a liquidez corrente (0,898) aponte para um perfil de capital de giro enxuto, típico do setor."
+          "score": 7.5,
+          "detail": "Dívida total de R$ 362,51 bi frente a um caixa de R$ 62,64 bi, com alavancagem controlada pelo forte fluxo de caixa operacional, embora a liquidez corrente de 0,90 exija monitoramento."
         },
         {
           "name": "Lucratividade",
           "score": 9.5,
-          "detail": "Rentabilidade de elite com ROE de 30,24% e ROA de 11,07%. Margens operacionais e líquidas excelentes, com margem EBITDA em 45,7% e lucro líquido de R$ 140,42 bi."
+          "detail": "Excelente rentabilidade com ROE de 30,24%, ROA de 11,07% e margens líquida e EBITDA robustas de 23,8% e 45,7%, respectivamente."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 7.0,
-          "detail": "Payout de 33,39% garante proventos generosos (DY de 11,98%), mas há constante vigilância do mercado sobre o aumento do CAPEX em energias renováveis e refino."
+          "detail": "Payout de 33,39% e dividend yield atrativo de 11,98%. O risco reside no aumento de investimentos em energias renováveis e refino que podem reduzir o fluxo livre de caixa futuro."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 9.5,
-          "detail": "Monopólio natural na extração do pré-sal com custos de extração (lifting cost) baixíssimos e escala incomparável no mercado brasileiro de óleo e gás."
+          "detail": "Posição dominante no pré-sal com custos de extração (lifting cost) entre os mais baixos do mundo, conferindo enorme poder competitivo."
         },
         {
           "name": "Governança",
           "score": 6.5,
-          "detail": "Listada no Nível 2 da B3, a companhia possui forte aderência a padrões internacionais, mas permanece exposta ao risco de intervenção política e mudanças na política de preços."
+          "detail": "Listada no Nível 2 da B3, mas historicamente sujeita a riscos de interferência política na precificação de combustíveis e diretrizes estratégicas."
         },
         {
           "name": "Valuation",
-          "score": 9.5,
-          "detail": "Múltiplos extremamente deprimidos, negociando a P/L de 3,63x e EV/EBITDA de 3,06x, oferecendo ampla margem de segurança para o acionista."
+          "score": 9.0,
+          "detail": "Negociando a múltiplos atrativos de P/L de 3,63x e EV/EBITDA de 3,06x, oferecendo ampla margem de segurança para o acionista."
         }
       ],
       "greenFlags": [
-        "Custo de extração (lifting cost) no pré-sal entre os mais baixos do mundo.",
-        "Geração de caixa massiva suportando um Dividend Yield histórico de dois dígitos.",
-        "Liderança absoluta em liquidez e volume de negociação na B3."
+        "Custo de extração do pré-sal extremamente competitivo internacionalmente.",
+        "Geração de caixa robusta sustentando dividendos elevados.",
+        "Múltiplos de valuation descontados (P/L abaixo de 4x)."
       ],
       "redFlags": [
-        "Risco regulatório e político inerente ao controle estatal.",
-        "Possibilidade de expansão agressiva de CAPEX em projetos de baixa rentabilidade marginal.",
-        "Liquidez corrente abaixo de 1,0x exigindo gestão rigorosa de passivos de curto prazo."
+        "Risco regulatório e político inerente à estatal.",
+        "Possível escalada de CAPEX em projetos de baixa rentabilidade marginal.",
+        "Liquidez corrente abaixo de 1,0x."
       ],
-      "methodology": "Análise fundamentalista baseada nos dados financeiros reais informados, aplicando o modelo de fluxo de caixa descontado e múltiplos relativos comparados aos pares globais de óleo e gás.",
+      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado e múltiplos relativos comparados ao histórico operacional da companhia, incorporando premissas macroeconômicas brasileiras e setoriais.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Queda acentuada do Brent, intervenção drástica nos preços dos combustíveis e aumento excessivo de investimentos.",
-          "price": 32.5,
-          "upside": -20.13,
+          "prem": "Queda acentuada do Brent, aperto regulatório e aumento expressivo de CAPEX improdutivo.",
+          "price": 32.0,
+          "upside": -21.36,
           "dy": 8.0,
-          "total": -12.13
+          "total": -13.36
         },
         {
           "name": "Base",
-          "prem": "Manutenção dos preços do petróleo em patamares estáveis, disciplina de capital moderada e distribuição contínua de dividendos.",
+          "prem": "Manutenção dos patamares atuais de preço do petróleo, disciplina de capital moderada e distribuição consistente de proventos.",
           "price": 57.5,
           "upside": 41.31,
           "dy": 11.98,
@@ -320,7 +311,7 @@
         },
         {
           "name": "Otimista",
-          "prem": "Choque positivo de oferta no mercado internacional, alta do Brent e foco estrito na rentabilidade dos acionistas.",
+          "prem": "Choque de oferta no mercado internacional elevando o Brent e manutenção de alta conversão de caixa em dividendos.",
           "price": 68.0,
           "upside": 67.12,
           "dy": 14.5,
@@ -328,16 +319,16 @@
         }
       ],
       "bullTriggers": [
-        "Manutenção da disciplina de dividendos extraordinários.",
-        "Sucessos exploratórios na Margem Equatorial.",
-        "Manutenção de preços internacionais do petróleo elevados."
+        "Alta sustentada nos preços internacionais do petróleo (Brent).",
+        "Manutenção de distribuição extraordinária de dividendos.",
+        "Aumento de eficiência operacional e redução de custos de extração."
       ],
       "bearTriggers": [
-        "Mudanças na política de dividendos e retenção excessiva de caixa.",
-        "Intervenção governamental direta no repasse de preços dos derivados.",
-        "Aumento descontrolado do endividamento bruto para financiar o plano estratégico."
+        "Intervenção estatal na política de preços de combustíveis.",
+        "Recessão global reduzindo drasticamente a demanda por commodities energéticas.",
+        "Aumento descontrolado de investimentos sem retorno adequado."
       ],
-      "profile": "Empresa integrada de óleo e gás de atuação global, líder no mercado brasileiro, com forte exposição aos ciclos de commodities e geração expressiva de caixa.",
+      "profile": "Empresa integrada de óleo e gás de grande escala, com foco em exploração, produção, refino e comercialização, apresentando perfil de alta distribuição de dividendos e volatilidade atrelada ao cenário político e às commodities.",
       "sim": {
         "lpa": 11.22,
         "lpaMin": 8.0,
@@ -367,28 +358,28 @@
       "min52": 37.35,
       "max52": 50.85,
       "marketCap": "R$ 423,14 bi",
-      "overallScore": 8.8,
-      "verdictPersonal": "Compra",
-      "verdictEdu": "Perfil Atrativo",
+      "overallScore": 8.5,
+      "verdictPersonal": "Compra Forte",
+      "verdictEdu": "Perfil Muito Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 37,50 - R$ 40,00",
-      "buyMin": 37.5,
+      "buyZone": "R$ 37,35 - R$ 40,00",
+      "buyMin": 37.35,
       "buyMax": 40.0,
-      "buyStatus": "Na zona de acumulação",
+      "buyStatus": "Oportunidade na zona de suporte de 52 semanas",
       "targetPrice": 46.73,
       "baseUpside": 21.72,
       "baseDY": 2.42,
       "baseTotalReturn": 24.14,
-      "stopPrice": "R$ 35,50",
-      "stopNote": "Interrupção da tendência e deterioração macro. Perda do suporte de mínima de 52 semanas.",
-      "summary": "O Itaú Unibanco (ITUB4) consolida sua posição como o banco mais eficiente e lucrativo do sistema financeiro brasileiro. Apresenta ROE consistentemente acima de 20%, margem líquida robusta de 32,46% e forte capitalização, mesmo em um cenário de juros elevados (Selic a 13,75%). A gestão tecnológica avançada e a liderança em investimentos em IA em 2026 fortalecem o seu fosso competitivo (moat). Negociando a um P/L forward atraente de 7.76x, o ativo apresenta excelente assimetria para o médio e longo prazo.",
+      "stopPrice": "R$ 36,00",
+      "stopNote": "Zona de suporte institucional e mínima histórica recente rompida",
+      "summary": "O Itaú Unibanco (ITUB4) consolida-se como o melhor case do setor bancário brasileiro, combinando rentabilidade de elite (ROE superior a 20%), eficiência operacional robusta e forte liderança em inovação e Inteligência Artificial na B3. Mesmo negociando a múltiplos atrativos (P/L projetado de 7,76x), a instituição apresenta excelente solidez patrimonial e contínua geração de valor, figurando como um ativo essencial para carteiras de longo prazo com foco em qualidade.",
       "multiples": [
         {
-          "label": "P/L (Trailing)",
+          "label": "P/L",
           "value": "9.05x"
         },
         {
-          "label": "P/L (Forward)",
+          "label": "P/L Fwd",
           "value": "7.76x"
         },
         {
@@ -415,72 +406,72 @@
         },
         {
           "date": "16/12/2026",
-          "text": "Itaú, Totvs, Bradesco, Positivo e Vivo lideram os investimentos em IA na B3 em 2026."
+          "text": "Itaú lidera investimentos em Inteligência Artificial na B3 em 2026, destacando-se na eficiência operacional."
         },
         {
           "date": "30/11/2026",
-          "text": "Agenda de Dividendos: Itaú (ITUB4) remunera o investidor na semana."
+          "text": "Agenda de dividendos reforça o compromisso do Itaú com a remuneração contínua dos acionistas."
         },
         {
           "date": "01/12/2026",
-          "text": "B3: Nova prévia do Ibovespa inclui Itaú (ITUB3) e Movida (MOVI3), nenhuma ação sai."
+          "text": "Novas prévias do Ibovespa refletem a relevância e liquidez aprimorada das ações do banco na bolsa."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 9.0,
-          "detail": "Excelente nível de capitalização, com Basileia confortável e forte colchão de liquidez (R$ 602,05 bi em caixa frente ao perfil operacional). Índice de inadimplência sob rigoroso controle."
+          "detail": "O banco possui excelente capitalização, confortável índice de Basileia e elevado colchão de liquidez (caixa de R$ 602,05 bi frente ao endividamento total). Gestão de risco conservadora."
         },
         {
           "name": "Lucratividade",
           "score": 9.5,
-          "detail": "ROE de 20,95% e margem líquida de 32,46% reafirmam a superioridade operacional do banco frente aos pares tradicionais e digitais."
+          "detail": "ROE de 20.95% e margem líquida expressiva de 32.46%. Lucro líquido robusto de R$ 47,75 bi, comprovando superioridade operacional frente aos pares."
         },
         {
           "name": "Alocação & CAPEX",
-          "score": 8.5,
-          "detail": "Payout de 72,25% e histórico disciplinado de alocação de capital, combinando remuneração aos acionistas e investimentos pesados em transformação digital e IA."
+          "score": 8.0,
+          "detail": "Payout de 72.25% garante boa distribuição de proventos. Investimentos pesados e assertivos em tecnologia e inteligência artificial geram retornos consistentes."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 9.0,
-          "detail": "Forte poder de precificação, escala massiva, marca consolidada e liderança em inovação tecnológica e inteligência artificial na B3."
+          "detail": "Forte poder de marca, escala massiva, base de clientes incomparável e barreiras de entrada elevadas devido à capilaridade e ecossistema digital avançado."
         },
         {
           "name": "Governança",
           "score": 8.5,
-          "detail": "Listado no Nível 1 da B3, com ampla transparência corporativa, controles de risco rigorosos e inclusão recente das ações ON nas prévias do Ibovespa."
+          "detail": "Listado no Nível 1 da B3, com ampla transparência nas informações financeiras, compliance rigoroso e excelente reputação de mercado."
         },
         {
           "name": "Valuation",
           "score": 8.0,
-          "detail": "P/L forward de 7.76x e P/VP de 1.85x refletem um desconto atrativo em relação à rentabilidade gerada (ROE > 20%), garantindo margem de segurança."
+          "detail": "Negociando a um P/L projetado de 7,76x e P/VP de 1,85x, o ativo oferece margem de segurança atraente frente ao histórico de rentabilidade."
         }
       ],
       "greenFlags": [
-        "ROE consistentemente superior a 20%.",
-        "P/L forward atrativo de 7.76x com lucro líquido robusto de R$ 47,75 bi.",
-        "Liderança em inovação tecnológica e investimentos em IA em 2026.",
-        "Inclusão das ações ON nas prévias do Ibovespa."
+        "ROE consistentemente acima de 20% com alta qualidade de crédito",
+        "Liderança destacada em inovação e investimentos em IA na B3",
+        "Geração de caixa e lucro líquido recordes (R$ 47,75 bi)",
+        "Elevado índice de cobertura e liquidez robusta"
       ],
       "redFlags": [
-        "Cenário macroeconômico brasileiro com Selic ainda elevada em 13,75% a.a., pressionando o custo de crédito.",
-        "Risco de inadimplência caso o IPCA (4,82%) ganhe nova aceleração."
+        "Ambiente macroeconômico com Selic em patamar elevado (13,75%) pressionando o custo de captação",
+        "Crescimento do PIB brasileiro desacelerando pode afetar a originação de crédito no longo prazo"
       ],
-      "methodology": "A análise fundamentalista do IBOV Radar combina o modelo de Fluxo de Caixa Descontado (FCD), múltiplos relativas históricos (P/L e P/VP) e avaliação qualitativa dos 6 pilares do negócio.",
+      "methodology": "Análise fundamentalista baseada no método Top-Down, combinando avaliação macroeconômica brasileira atual, análise contábil de balanços, múltiplos de mercado e fluxo de notícias recentes.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Deterioração macro com alta persistente da inflação, aumento da inadimplência e contração de múltiplos.",
-          "price": 34.5,
-          "upside": -10.13,
+          "prem": "Aumento da inadimplência sistêmica e queda expressiva na margem financeira com manutenção de juros altos por mais tempo.",
+          "price": 35.0,
+          "upside": -8.83,
           "dy": 2.0,
-          "total": -8.13
+          "total": -6.83
         },
         {
           "name": "Base",
-          "prem": "Manutenção da eficiência operacional, expansão moderada do crédito e entrega do preço-alvo médio de mercado.",
+          "prem": "Manutenção da eficiência operacional, expansão moderada da carteira de crédito e captura de ganhos com IA.",
           "price": 46.73,
           "upside": 21.72,
           "dy": 2.42,
@@ -488,7 +479,7 @@
         },
         {
           "name": "Otimista",
-          "prem": "Corte mais acelerado da Selic, ganhos expressivos de eficiência via IA e expansão do múltiplo P/L.",
+          "prem": "Queda mais rápida da inflação e juros, impulsionando a atividade econômica, mercado de capitais e inadimplência controlada.",
           "price": 54.0,
           "upside": 40.66,
           "dy": 3.0,
@@ -496,19 +487,19 @@
         }
       ],
       "bullTriggers": [
-        "Aceleração da transformação digital gerando maiores receitas de tarifas.",
-        "Queda mais rápida da taxa Selic, estimulando a concessão de crédito.",
-        "Ganhos de eficiência decorrentes dos investimentos em IA."
+        "Aceleração da transição digital gerando novas fontes de receita e eficiência",
+        "Ciclo de flexibilização monetária mais benigno no Brasil",
+        "Aumento de payouts e recompra de ações adicionais"
       ],
       "bearTriggers": [
-        "Aumento inesperado da inadimplência na pessoa física e PME.",
-        "Mudanças regulatórias severas no setor bancário e de meios de pagamento."
+        "Choques fiscais internos elevando o prêmio de risco da curva longa de juros",
+        "Aumento inesperado na sinistralidade ou calotes em carteiras específicas de varejo"
       ],
-      "profile": "Empresa de grande capitalização, defensiva e altamente rentável, ideal para investidores focados em crescimento com valor e proventos.",
+      "profile": "Investidor focado em valor e dividendos, com apetite moderado e horizonte de longo prazo, buscando blue chips sólidas do setor financeiro.",
       "sim": {
         "lpa": 4.24,
         "lpaMin": 3.5,
-        "lpaMax": 5.2,
+        "lpaMax": 5.5,
         "pl": 9.05,
         "plMin": 7.0,
         "plMax": 11.0,
@@ -871,116 +862,103 @@
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 41,15 - R$ 47,31",
-      "buyMin": 41.15,
+      "buyZone": "R$ 42,00 - R$ 47,31",
+      "buyMin": 42.0,
       "buyMax": 47.31,
-      "buyStatus": "Oportunidade de Entrada (Preço Atrativo)",
+      "buyStatus": "Na zona de acumulação",
       "targetPrice": 60.6,
       "baseUpside": 28.09,
       "baseDY": 3.28,
       "baseTotalReturn": 31.37,
       "stopPrice": "R$ 39,50",
-      "stopNote": "Stop técnico abaixo da mínima de 52 semanas e suporte estrutural de longo prazo.",
-      "summary": "A WEG S.A. mantém seu status de uma das empresas mais resilientes e bem geridas da B3, destacando-se pela excelência operacional, ROE robusto de 29,88% e forte posição de caixa líquido. Embora negocie a múltiplos historicamente elevados, refletindo sua qualidade premium, correções recentes abriram uma janela atrativa para acumulação de longo prazo.",
+      "stopNote": "Rompimento da mínima histórica recente e deterioração estrutural de margens.",
+      "summary": "A WEG se mantém como uma das joias da coroa da B3, combinando vantagem competitiva global, balanço extremamente sólido (caixa líquido) e ROE de quase 30%. Apesar de pressões recentes de margem e volatilidade setorial, o recuo nos preços abre uma excelente oportunidade de entrada para investidores de longo prazo.",
       "multiples": [
         {
-          "label": "P/L (Trailing)",
+          "label": "P/L",
           "value": "31,75x"
-        },
-        {
-          "label": "P/L (Forward)",
-          "value": "25,47x"
-        },
-        {
-          "label": "P/VP",
-          "value": "9,95x"
         },
         {
           "label": "EV/EBITDA",
           "value": "23,12x"
         },
         {
-          "label": "Dividend Yield",
-          "value": "3,28%"
+          "label": "P/VP",
+          "value": "9,95x"
         },
         {
-          "label": "ROIC/ROE",
-          "value": "29,88% (ROE)"
+          "label": "Dividend Yield",
+          "value": "3,28%"
         }
       ],
       "news": [
         {
-          "date": "Wed, 16 Dec 2026",
-          "text": "Momento B3: Americanas, WEG, Allos, Eucatex e os principais destaques desta quarta-feira (16) - ADVFN"
+          "date": "16/12/2026",
+          "text": "Momento B3: Destaques de mercado incluem WEG entre as análises corporativas do final do ano."
         },
         {
-          "date": "Wed, 21 Oct 2026",
-          "text": "WEG cai mais de 4% após balanço e analistas falam em pressão sobre margens - UOL Economia"
+          "date": "21/10/2026",
+          "text": "WEG cai mais de 4% após balanço trimestral e analistas apontam pressão momentânea sobre as margens operacionais."
         },
         {
-          "date": "Thu, 30 Jul 2026",
-          "text": "Weg (WEGE3) deixa o ranking das ações mais negociadas da B3 no 1S26; veja top 10 - Investidor10"
-        },
-        {
-          "date": "Thu, 23 Jul 2026",
-          "text": "Mercado ignora impacto do tarifaço e ações da WEG sobem 10% na B3 - Valor Econômico"
+          "date": "23/07/2026",
+          "text": "Mercado ignora impacto de tarifas externas e ações da WEG sobem 10% na B3 impulsionadas por demanda internacional."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 9.5,
-          "detail": "Excelente estrutura de capital. A empresa possui dívida total de R$ 4,55 bi e caixa total de R$ 6,34 bi, resultando em caixa líquido positivo. Índice de liquidez corrente em 1,54x."
+          "detail": "Posição financeira impecável com caixa líquido positivo (R$ 6,34 bi em caixa versus R$ 4,55 bi em dívida total) e liquidez corrente robusta de 1,54."
         },
         {
           "name": "Lucratividade",
           "score": 9.0,
-          "detail": "ROE de 29,88% e margem líquida de 15,39%. A margem EBITDA permanece sólida em 21,05%, evidenciando a eficiência produtiva e poder de repasse de custos."
+          "detail": "Retornos excepcionais sobre o capital investido, com ROE de 29,88% e margem líquida consistente de 15,39%, mesmo com pressões inflacionárias recentes."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 8.5,
-          "detail": "Histórico impecável de reinvestimento em P&D e expansão internacional orgânica e via M&As disciplinares. Payout recente de 111,23% demonstra retorno de capital acionário consistente."
+          "detail": "Histórico exemplar de alocação de capital em expansão orgânica e inorgânica disciplinada, com payout superior a 100% no último exercício."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 9.5,
-          "detail": "Forte poder de precificação global, escala industrial incomparável na América Latina em equipamentos elétricos e barreiras de entrada elevadas devido à capilaridade de assistência técnica e confiabilidade."
+          "detail": "Forte poder de precificação global, escala massiva, eficiência operacional incomparável e barreiras de entrada elevadas na fabricação de motores e tintas."
         },
         {
           "name": "Governança",
           "score": 9.0,
-          "detail": "Listada no Novo Mercado da B3, nível máximo de governança corporativa, com controles rígidos e transparência exemplar para com os acionistas minoritários."
+          "detail": "Listada no Novo Mercado da B3, com controles rigorosos, transparência exemplar e governança corporativa consolidada."
         },
         {
           "name": "Valuation",
-          "score": 6.0,
-          "detail": "Negocia a um P/L forward de 25,47x e P/VP de 9,95x. Os múltiplos são exigentes e refletem a alta qualidade do ativo, exigindo paciência do investidor em ciclos de alta volatilidade."
+          "score": 6.5,
+          "detail": "Negociada historicamente a múltiplos esticados (P/L de 31,75x e P/VP de 9,95x), o que exige crescimento contínuo para justificar o preço."
         }
       ],
       "greenFlags": [
-        "Posição de caixa líquido (R$ 6,34 bi em caixa vs R$ 4,55 bi em dívida)",
-        "ROE consistentemente acima de 25% (29,88% atual)",
-        "Presença global diversificada mitigando riscos locais"
+        "Estrutura de capital com caixa líquido positivo e sólida liquidez.",
+        "ROE consistentemente acima de 25%.",
+        "Presença global diversificada mitigando riscos locais no Brasil."
       ],
       "redFlags": [
-        "Múltiplos elevados (P/L acima de 30x no trailing)",
-        "Riscos eventuais de pressões de margem decorrentes de volatilidade em insumos e câmbio",
-        "Dividend Yield baixo estruturalmente (3,28%) devido ao alto volume de reinvestimento"
+        "Múltiplos elevados (P/L > 30x) deixam a ação vulnerável a revisões de lucro.",
+        "Pressões pontuais de margem reportadas em balanços recentes."
       ],
-      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado (Gordon/DCF simplificado), múltiplos relativos históricos e avaliação qualitativa dos 6 pilares estratégicos.",
+      "methodology": "Análise fundamentalista baseada no modelo Gordon Growth, fluxo de caixa descontado simplificado e consistência histórica dos indicadores financeiros e consensos de mercado.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Pressão contínua nas margens por custos de insumos, desaceleração industrial global e manutenção de juros altos por mais tempo.",
+          "prem": "Arrefecimento prolongado da demanda global e margens comprimidas por custos.",
           "price": 40.0,
           "upside": -15.45,
-          "dy": 2.8,
-          "total": -12.65
+          "dy": 2.5,
+          "total": -12.95
         },
         {
           "name": "Base",
-          "prem": "Crescimento orgânico estável, expansão contínua dos negócios internacionais e manutenção da eficiência operacional com margens resilientes.",
+          "prem": "Manutenção do crescimento secular com expansão gradual em energias renováveis e eficiência.",
           "price": 60.6,
           "upside": 28.09,
           "dy": 3.28,
@@ -988,7 +966,7 @@
         },
         {
           "name": "Otimista",
-          "prem": "Aceleração acentuada da demanda por eficiência energética, transição verde global e automação industrial com forte alavancagem operacional.",
+          "prem": "Aceleração forte de projetos de eletrificação industrial e forte demanda externa.",
           "price": 70.0,
           "upside": 47.96,
           "dy": 3.5,
@@ -996,20 +974,18 @@
         }
       ],
       "bullTriggers": [
-        "Aceleração de projetos de transição energética e energias renováveis no mundo",
-        "Ganhos de market share em mercados desenvolvidos via aquisições estratégicas",
-        "Aumento inesperado na demanda por automação industrial e motores de alta eficiência"
+        "Aceleração da transição energética global e demanda por inversores solares e motores eficientes.",
+        "Ganhos de eficiência em novas plantas industriais no exterior."
       ],
       "bearTriggers": [
-        "Escalada de custos de matérias-primas fundamentais (cobre, aço, silício) sem capacidade total de repasse",
-        "Desaceleração econômica acentuada nos EUA e Europa",
-        "Apreciação cambial agressiva do Real frente ao Dólar prejudicando as receitas de exportação"
+        "Escalada de custos de matérias-primas (como cobre e aços especiais).",
+        "Desaceleração macroeconômica acentuada nos EUA e Europa."
       ],
-      "profile": "Investidor de Crescimento e Qualidade (Long-Term Growth/Quality), focado em empresas resilientes com vantagens competitivas duradouras.",
+      "profile": "Empresa de crescimento com alta qualidade (Quality Growth), ideal para investidores de longo prazo focados em valor patrimonial e resiliência.",
       "sim": {
         "lpa": 1.49,
-        "lpaMin": 1.2,
-        "lpaMax": 2.0,
+        "lpaMin": 1.0,
+        "lpaMax": 2.5,
         "pl": 31.75,
         "plMin": 20.0,
         "plMax": 40.0,
@@ -1737,14 +1713,14 @@
       "buyZone": "R$ 48,00 - R$ 55,35",
       "buyMin": 48.0,
       "buyMax": 55.35,
-      "buyStatus": "Na zona de compra com forte desconto",
+      "buyStatus": "Na Zona de Compra",
       "targetPrice": 72.58,
       "baseUpside": 31.13,
       "baseDY": 0.0,
       "baseTotalReturn": 31.13,
-      "stopPrice": "R$ 45,50",
-      "stopNote": "Quebra de suporte técnico importante e deterioração severa do brent.",
-      "summary": "Prio S.A. (PRIO3) demonstra excelente eficiência operacional e forte conversão de fluxo de caixa no setor de Petróleo e Gás E&P. Com margem EBITDA robusta de 62,51% e valuation atrativo negociando a um P/L forward de 4,91x, a empresa destaca-se pela gestão de custos e revitalização de campos maduros. Embora não pague dividendos atualmente (focando em reinvestimento e M&A), seu potencial de alta é respaldado por forte crescimento nos lucros projetados.",
+      "stopPrice": "R$ 44,50",
+      "stopNote": "Stop técnico abaixo do suporte intermediário e mínimas recentes, considerando volatilidade do petróleo.",
+      "summary": "A Prio (PRIO3) destaca-se como a principal petroleira independente do Brasil, focada na revitalização de campos maduros com custos operacionais (lifting cost) altamente competitivos. Apresenta forte margem EBITDA de 62,51% e um P/E forward atrativo de 4,91x, refletindo excelente eficiência na alocação de capital e forte conversão de fluxo de caixa, apesar da recente volatilidade nos preços da commodity.",
       "multiples": [
         {
           "label": "P/L (Trailing)",
@@ -1763,12 +1739,12 @@
           "value": "1,42x"
         },
         {
-          "label": "Dividend Yield",
-          "value": "0,00%"
-        },
-        {
           "label": "ROE",
           "value": "21,68%"
+        },
+        {
+          "label": "Dividend Yield",
+          "value": "0,00%"
         }
       ],
       "news": [
@@ -1786,7 +1762,7 @@
         },
         {
           "date": "22/10/2026",
-          "text": "Instituições financeiras ocupam metade do Top 10 das ações mais negociadas em setembro; confira."
+          "text": "Instituições financeiras ocupam metade do Top 10 das ações mais negociadas em setembro; confira - Bora Investir."
         },
         {
           "date": "25/11/2026",
@@ -1797,49 +1773,50 @@
         {
           "name": "Saúde Financeira",
           "score": 7.5,
-          "detail": "Dívida total de R$ 24,93 bi frente a um caixa de R$ 6,40 bi, resultando em uma alavancagem administrável dada a forte geração de EBITDA. Índice de liquidez corrente em 1,83 indica boa capacidade de honrar obrigações de curto prazo."
+          "detail": "A dívida total de R$ 24,93 bi é bem balanceada pelo caixa de R$ 6,40 bi e um EV/EBITDA de apenas 3,81x. A liquidez corrente de 1,83 demonstra sólida capacidade de honrar obrigações de curto prazo."
         },
         {
           "name": "Lucratividade",
           "score": 9.0,
-          "detail": "Margem EBITDA de 62,51% e margem líquida de 23,53%. O ROE de 21,68% e o ROA de 9,74% comprovam a alta eficiência operacional da companhia na extração e monetização de óleo."
+          "detail": "Margem EBITDA excelente de 62,51% e margem líquida de 23,53%. O ROE de 21,68% atesta a alta eficiência operacional e excelente retorno sobre o capital investido."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 8.0,
-          "detail": "Foco estratégico em M&A e revitalização de campos maduros para maximizar o retorno sobre o capital investido. Atualmente não distribui dividendos (0% DY), retendo caixa para crescimento."
+          "detail": "Histórico impecável de alocação de capital em M&A de campos maduros, maximizando o fator de recuperação dos reservatórios com baixo custo de extração."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 8.5,
-          "detail": "Expertise única na operação e redesenvolvimento de campos maduros com custos operacionais (lifting cost) reduzidos, gerando barreiras de entrada significativas no nicho de junior independents."
+          "detail": "Know-how único em revitalização de campos maduros no Brasil, operando com um lifting cost entre os mais baixos do mundo, conferindo forte resiliência a baixas do Brent."
         },
         {
           "name": "Governança",
-          "score": 8.5,
-          "detail": "Listada no Novo Mercado da B3, garantindo o mais alto nível de governança corporativa, transparência e tag along de 100% para os acionistas."
+          "score": 9.0,
+          "detail": "Empresa listada no Novo Mercado da B3 (mais alto padrão de governança), com alta transparência e desalinhamento de conflitos corporativos reduzido."
         },
         {
           "name": "Valuation",
-          "score": 9.0,
-          "detail": "Negociando a um EV/EBITDA de 3,81x e P/L forward de 4,91x, a ação apresenta desconto acentuado em relação aos seus pares globais e ao seu potencial de lucros."
+          "score": 8.5,
+          "detail": "Negociando a um P/L forward de 4,91x e EV/EBITDA de 3,81x, a ação está descontada frente ao seu potencial de geração de caixa e à média histórica do setor."
         }
       ],
       "greenFlags": [
-        "Margem EBITDA excepcional de 62,51%",
-        "P/L forward atrativo de 4,91x",
-        "Governança corporativa de excelência (Novo Mercado)"
+        "Custo de extração (lifting cost) altamente competitivo globalmente",
+        "Margem EBITDA robusta acima de 62%",
+        "Elevada conversão de lucro em fluxo de caixa livre",
+        "Governança corporativa de nível máximo (Novo Mercado)"
       ],
       "redFlags": [
-        "Ausência de pagamento de dividendos no momento atual",
-        "Alta volatilidade decorrente da oscilação dos preços internacionais do petróleo",
-        "Endividamento bruto que exige monitoramento contínuo"
+        "Forte exposição à volatilidade internacional do preço do petróleo (Brent)",
+        "Riscos operacionais inerentes à atividade de E&P offshore",
+        "Ausência de pagamento de dividendos recorrentes (foco em reinvestimento)"
       ],
-      "methodology": "Análise fundamentalista baseada nos dados financeiros reais informados, aplicando critérios de valuation relative (EV/EBITDA e P/L), análise de eficiência operacional, estrutura de capital e projeções de consenso de mercado.",
+      "methodology": "A metodologia utiliza análise fundamentalista baseada no modelo de fluxo de caixa descontado e múltiplos relativos (P/L e EV/EBITDA), ponderando a eficiência operacional, o perfil de endividamento e a volatilidade macroeconômica do setor de óleo e gás.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Queda acentuada no preço do petróleo Brent e atrasos operacionais na revitalização de campos.",
+          "prem": "Queda acentuada no preço do Brent e atrasos operacionais na revitalização de novos poços.",
           "price": 45.0,
           "upside": -18.7,
           "dy": 0.0,
@@ -1847,7 +1824,7 @@
         },
         {
           "name": "Base",
-          "prem": "Manutenção dos patamares atuais de produção, custos controlados e preço do Brent estável.",
+          "prem": "Manutenção dos patamares atuais de produção, Brent estável e execução eficiente do guidance.",
           "price": 72.58,
           "upside": 31.13,
           "dy": 0.0,
@@ -1855,7 +1832,7 @@
         },
         {
           "name": "Otimista",
-          "prem": "Alta do petróleo no mercado internacional e forte avanço na eficiência dos novos campos adquiridos.",
+          "prem": "Alta do petróleo no mercado internacional e sinergias aceleradas acima das expectativas nos ativos.",
           "price": 88.0,
           "upside": 58.99,
           "dy": 0.0,
@@ -1863,23 +1840,23 @@
         }
       ],
       "bullTriggers": [
-        "Aumento expressivo na produção dos campos em operação",
-        "Novas aquisições de ativos (M&A) geradoras de sinergias",
-        "Recuperação das cotações globais do petróleo Brent"
+        "Recuperação forte nas cotações internacionais do petróleo tipo Brent",
+        "Sucesso acima do esperado na exploração e aumento de reservas provadas (1P/2P)",
+        "Redução adicional no custo de extração por barril"
       ],
       "bearTriggers": [
-        "Queda drástica na cotação internacional do petróleo",
-        "Paradas não programadas em plataformas de produção",
-        "Aperto regulatório ou tributário sobre o setor de óleo e gás no Brasil"
+        "Recessão global derrubando a demanda e os preços da commodity",
+        "Acidentes ou paralisações não planejadas em plataformas offshore",
+        "Aumento na carga tributária ou regulação mais restritiva para o setor de petróleo"
       ],
-      "profile": "Empresa do setor de Petróleo e Gás focada em E&P (Exploração e Produção), reconhecida pelo modelo de negócios voltado para a revitalização de campos maduros com baixo custo operacional.",
+      "profile": "Investidores de perfil arrojado com foco em ganho de capital (growth/value), dispostos a tolerar a volatilidade do setor de commodities em troca de assimetria atrativa de preço.",
       "sim": {
         "lpa": 7.52,
         "lpaMin": 5.0,
         "lpaMax": 12.0,
         "pl": 7.36,
         "plMin": 4.0,
-        "plMax": 11.0,
+        "plMax": 12.0,
         "payout": 0,
         "margin": 24
       },
@@ -1902,7 +1879,7 @@
       "min52": 33.02,
       "max52": 44.34,
       "marketCap": "R$ 69,59 bi",
-      "overallScore": 8.5,
+      "overallScore": 8.2,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
@@ -1910,21 +1887,25 @@
       "buyMin": 33.0,
       "buyMax": 36.0,
       "buyStatus": "Na Zona de Compra",
-      "targetPrice": 42.5,
-      "baseUpside": 18.55,
+      "targetPrice": 42.0,
+      "baseUpside": 17.15,
       "baseDY": 12.8,
-      "baseTotalReturn": 31.35,
+      "baseTotalReturn": 29.95,
       "stopPrice": "R$ 31,50",
-      "stopNote": "Perda do suporte histórico e deterioração severa do canal de distribuição com o Banco do Brasil.",
-      "summary": "A BB Seguridade consolida-se como uma das maiores pagadoras de dividendos da B3, sustentada por margens operacionais excepcionais superiores a 88% e um ROE impressionante de quase 70%. Apesar de operar em um ambiente de juros elevados (Selic a 13,75%), a forte geração de caixa e o compromisso contínuo de distribuição próxima a 100% do lucro líquido atraem investidores focados em renda.",
+      "stopNote": "Stop técnico posicionado abaixo da mínima de 52 semanas, considerando suporte estrutural e volatilidade macro.",
+      "summary": "A BB Seguridade apresenta fundamentos sólidos, destacando-se por rentabilidade de elite com ROE de 69,75% e margens líquidas superiores a 88%. A empresa se beneficia de sua forte sinergia com o Banco do Brasil na distribuição de seguros, previdência e capitalização, além de manter uma política agressiva de remuneração ao acionista com payout próximo a 97% e dividend yield atrativo de 12,8%. Negociando a um P/L atrativo de 7,56x, o papel oferece boa margem de segurança na faixa atual.",
       "multiples": [
         {
-          "label": "P/L (Trailing)",
+          "label": "P/L",
           "value": "7,56x"
         },
         {
           "label": "P/VP",
           "value": "5,16x"
+        },
+        {
+          "label": "EV/EBITDA",
+          "value": "6,53x"
         },
         {
           "label": "Dividend Yield",
@@ -1933,84 +1914,90 @@
         {
           "label": "ROE",
           "value": "69,75%"
+        },
+        {
+          "label": "Margem Líquida",
+          "value": "88,23%"
         }
       ],
       "news": [
         {
           "date": "19/12/2026",
-          "text": "BB Seguridade distribuirá 100% do lucro, mantendo atratividade recorde para proventos."
+          "text": "BB Seguridade distribuirá 100% do lucro, mantendo o compromisso de forte remuneração aos acionistas."
         },
         {
           "date": "09/11/2026",
-          "text": "Bora Investir destaca o sólido desempenho das seguradoras, colocando a BB Seguridade em destaque no setor."
+          "text": "Análise de desempenho do setor de seguros aponta resiliência e forte geração de caixa para BB Seguridade, Porto e Caixa."
         },
         {
           "date": "26/10/2026",
-          "text": "Volatilidade macroeconômica afeta o mercado geral, mas fundamentos da companhia seguem resilientes."
+          "text": "Opções de venda de ações do setor financeiro disparam em meio a quedas pontuais de mercado, refletindo a volatilidade macro."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
-          "score": 9.0,
-          "detail": "Estrutura patrimonial extremamente sólida, sem dívida corporativa líquida relevante e com forte posição de caixa de R$ 4,57 bilhões, além de excelente índice de liquidez corrente."
+          "score": 8.5,
+          "detail": "Estrutura de capital muito sólida. A empresa possui caixa líquido de R$ 4,57 bilhões, ausência de dívida onerosa relevante reportada e excelente índice de liquidez corrente de 1,84x."
         },
         {
           "name": "Lucratividade",
           "score": 9.5,
-          "detail": "ROE expressivo de 69,75% e margem líquida de 88,23%, refletindo a alta eficiência do modelo de negócios baseado em parcerias e distribuição via rede do Banco do Brasil."
+          "detail": "Destaque absoluto com ROE de 69,75% e margem líquida de 88,23%. A conversão de receita em lucro líquido (R$ 9,19 bi sobre R$ 10,41 bi de receita) reflete o modelo de negócios de baixo ativo imobilizado e alta eficiência."
         },
         {
           "name": "Alocação & CAPEX",
-          "score": 8.5,
-          "detail": "Payout agressivo de 96,84%, alinhado à política de retorno robusto de capital aos acionistas sem comprometer a operação."
+          "score": 9.0,
+          "detail": "Modelo de negócios exige baixo CAPEX de manutenção, permitindo a distribuição quase integral do lucro. Payout reportado de 96,84% e anúncio recente de distribuição próxima a 100% do resultado."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 9.0,
-          "detail": "Exclusividade de acesso à capilarizada rede de agências do Banco do Brasil, criando barreiras intransponíveis para concorrentes no segmento de seguros massificados."
+          "detail": "Vantagem competitiva intransponível decorrente do acordo operacional exclusivo com o Banco do Brasil, garantindo acesso privilegiado a uma imensa base de clientes correntistas."
         },
         {
           "name": "Governança",
           "score": 8.0,
-          "detail": "Listada no segmento do Novo Mercado, possui elevada transparência, apesar da influência estatal indireta por meio do controle acionário do Banco do Brasil."
+          "detail": "Listada no Novo Mercado da B3, garantindo o mais alto padrão de governança corporativa e tag-along de 100%. Possui exposição indireta ao risco estatal por ser controlada pelo Banco do Brasil."
         },
         {
           "name": "Valuation",
           "score": 7.5,
-          "detail": "Negociando a um P/L trailing atrativo de 7,56x e oferecendo um Dividend Yield de dois dígitos (12,8%), o papel apresenta margem de segurança interessante frente ao histórico."
+          "detail": "Negociando a um P/L projetado de 7,56x e com dividend yield de 12,8%, os múltiplos atuais encontram-se descontados frente à rentabilidade histórica entregue pela companhia."
         }
       ],
       "greenFlags": [
-        "Dividend Yield elevado e recorrente de dois dígitos (12,8%)",
-        "ROE de excelência mundial (~69,75%)",
-        "Ausência de dívida financeira onerosa e robusto caixa livre"
+        "ROE excepcional de quase 70%",
+        "Política de dividendos muito generosa com payout próximo a 97%",
+        "Posição de caixa robusta de R$ 4,57 bilhões sem alavancagem financeira",
+        "Canal de distribuição exclusivo via rede do Banco do Brasil"
       ],
       "redFlags": [
-        "Forte dependência do canal de distribuição e performance do Banco do Brasil",
-        "Sensibilidade dos resultados financeiros ao ciclo da taxa de juros (Selic)"
+        "Forte dependência do acordo operacional e comercial com o Banco do Brasil",
+        "Risco regulatório e mudanças nas regras de previdência ou tributação de seguros",
+        "Sensibilidade a oscilações macroeconômicas na cadência de emissão de novos prêmios"
       ],
-      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado (Gordon Growth / DDM adaptado para seguradoras), múltiplos relativos históricos e avaliação qualitativa de risco setorial e macroeconômico.",
+      "methodology": "A análise fundamentalista da BBSE3 foi conduzida através do modelo de Fluxo de Caixa Descontado (FCD) de longo prazo, complementado por análise de múltiplos relativos (P/L e EV/EBITDA) e avaliação da sustentabilidade do Dividend Yield com base no histórico de payout da companhia.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Cenário de queda abrupta na arrecadação de prêmios rurais e deterioração da sinistralidade.",
-          "price": 31.0,
-          "upside": -13.53,
-          "dy": 10.0,
-          "total": -3.53
+          "prem": "Aumento da sinistralidade, queda nos rendimentos financeiros sobre reservas e aperto regulatório no setor de seguros.",
+          "price": 32.0,
+          "upside": -10.74,
+          "dy": 10.5,
+          "total": -0.24
         },
         {
           "name": "Base",
-          "prem": "Manutenção do ritmo atual de emissão de prêmios, payout próximo a 100% e inflação controlada.",
-          "price": 42.5,
-          "upside": 18.55,
+          "prem": "Manutenção do crescimento moderado dos prêmios emitidos, manutenção da taxa Selic em patamar elevado e payout de ~97%.",
+          "price": 42.0,
+          "upside": 17.15,
           "dy": 12.8,
-          "total": 31.35
+          "total": 29.95
         },
         {
           "name": "Otimista",
-          "prem": "Expansão forte do crédito imobiliário e rural no BB, gerando volumes recordes de vendas de seguros.",
+          "prem": "Expansão acima do esperado no crédito consignado e rural impulsionando vendas cruzadas de seguros e previdência.",
           "price": 48.0,
           "upside": 33.89,
           "dy": 14.0,
@@ -2018,23 +2005,23 @@
         }
       ],
       "bullTriggers": [
-        "Anúncio de distribuição extraordinária de dividendos",
-        "Crescimento acima do esperado na carteira de crédito rural e residencial do Banco do Brasil",
-        "Queda controlada da inflação beneficiando os ativos financeiros vinculados ao resultado financeiro"
+        "Aceleração na concessão de crédito pelo Banco do Brasil gerando novas vendas de seguros",
+        "Resultados financeiros acima do esperado devido a patamares elevados de juros",
+        "Anúncios de pagamentos extraordinários de dividendos"
       ],
       "bearTriggers": [
-        "Intervenções regulatórias no setor de seguros ou previdência privada",
-        "Quebra de safras agrícolas severa que afete o seguro rural",
-        "Mudanças na alíquota de tributação sobre JCP ou dividendos"
+        "Intervenção regulatória em tarifas ou produtos de seguridade e previdência",
+        "Queda abrupta e acentuada na taxa de juros básica (Selic) reduzindo o resultado financeiro",
+        "Aumento inesperado nos índices de sinistralidade"
       ],
-      "profile": "Empresa voltada para o ganho de capital com forte ênfase em geração de renda passiva através de dividendos consistentes, ideal para investidores de perfil moderado a arrojado focados em valor.",
+      "profile": "Investidor focado em geração de renda passiva (dividendos), com perfil moderado a arrojado, disposto a assumir riscos regulatórios em troca de um elevado retorno sobre o capital investido.",
       "sim": {
         "lpa": 4.74,
         "lpaMin": 4.0,
         "lpaMax": 5.5,
         "pl": 7.56,
-        "plMin": 6.0,
-        "plMax": 10.0,
+        "plMin": 6.5,
+        "plMax": 9.0,
         "payout": 97,
         "margin": 88
       },
@@ -2061,55 +2048,55 @@
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 16,50 - R$ 18,50",
-      "buyMin": 16.5,
-      "buyMax": 18.5,
-      "buyStatus": "Oportunidade de Entrada",
+      "buyZone": "R$ 15,50 - R$ 18,65",
+      "buyMin": 15.5,
+      "buyMax": 18.65,
+      "buyStatus": "Oportunidade na zona de acumulação",
       "targetPrice": 21.14,
       "baseUpside": 13.35,
       "baseDY": 7.41,
       "baseTotalReturn": 20.76,
-      "stopPrice": "R$ 15,20",
-      "stopNote": "Stop técnico abaixo da mínima de 52 semanas e suporte estrutural de médio prazo.",
-      "summary": "Caixa Seguridade apresenta fundamentos sólidos, destacando-se por uma rentabilidade de elite (ROE de 33,16%), margens operacionais e líquidas extremamente elevadas (75,85% de margem líquida) e forte geração de caixa associada a um payout generoso. A empresa negocia a um P/L forward atrativo de 11,01x e oferece um dividend yield projetado de 7,41% em um ambiente de Selic elevada, beneficiando-se do canal de distribuição exclusivo da Caixa Econômica Federal.",
+      "stopPrice": "R$ 14,90",
+      "stopNote": "Stop técnico abaixo da mínima de 52 semanas e suporte relevante de médio prazo.",
+      "summary": "A Caixa Seguridade (CXSE3) apresenta fundamentos sólidos, destacando-se por margens operacionais elevadas, ROE expressivo de 33.16% e forte geração de caixa. Negociando a um P/L projetado de 11.02x e oferecendo um dividend yield atrativo de 7.41%, a empresa mantém uma alocação eficiente com payout de 88.92% e baixo endividamento, compensando os riscos regulatórios e discussões tributárias recentes no Carf.",
       "multiples": [
         {
-          "label": "P/L (Trailing)",
-          "value": "12,27x"
-        },
-        {
-          "label": "P/L (Forward)",
-          "value": "11,02x"
+          "label": "P/L",
+          "value": "12.27x"
         },
         {
           "label": "P/VP",
-          "value": "3,99x"
+          "value": "3.99x"
         },
         {
-          "label": "Dividend Yield",
-          "value": "7,41%"
+          "label": "Div. Yield",
+          "value": "7.41%"
         },
         {
           "label": "ROE",
-          "value": "33,16%"
+          "value": "33.16%"
+        },
+        {
+          "label": "Margem Líquida",
+          "value": "75.85%"
         },
         {
           "label": "EV/EBITDA",
-          "value": "11,17x"
+          "value": "11.17x"
         }
       ],
       "news": [
         {
-          "date": "16/11/2026",
-          "text": "Agenda de Dividendos: Caixa Seguridade (CXSE3) remunera investidores na semana."
+          "date": "22/11/2026",
+          "text": "Carf valida IRPJ e CSLL contra a Caixa por ganho em troca de ações da Bolsa, monitorando riscos fiscais no setor."
         },
         {
-          "date": "22/11/2026",
-          "text": "Carf valida IRPJ e CSLL contra a Caixa por ganho em troca de ações da Bolsa, monitorado pelo mercado."
+          "date": "16/11/2026",
+          "text": "Agenda de Dividendos: Caixa Seguridade (CXSE3) remunera o investidor na semana, mantendo constância nos proventos."
         },
         {
           "date": "09/11/2026",
-          "text": "Setor de seguradoras mantém foco em resiliência e distribuição de proventos elevados em meio ao cenário macro."
+          "text": "Seguradoras: análise de desempenho aponta resiliência em BB Seguridade, Porto e Caixa no cenário macroeconômico."
         },
         {
           "date": "27/10/2026",
@@ -2120,50 +2107,50 @@
         {
           "name": "Saúde Financeira",
           "score": 9.0,
-          "detail": "Estrutura de capital extremamente saudável, com dívida total irrelevante de R$ 10,65 milhões frente a uma posição de caixa de R$ 1,00 bilhão e índice de liquidez corrente de 1,41x."
+          "detail": "Endividamento total irrisório de R$ 10,65 milhões frente a uma sólida posição de caixa de R$ 1,00 bilhão. Liquidez corrente em 1.41, demonstrando excelente solidez patrimonial."
         },
         {
           "name": "Lucratividade",
           "score": 9.5,
-          "detail": "Retorno sobre o patrimônio líquido (ROE) de impressionantes 33,16% e margem líquida de 75,85%, demonstrando alta eficiência operacional e conversão direta de receita em lucro líquido."
+          "detail": "Excelente rentabilidade com ROE de 33.16% e margem líquida impressionante de 75.85%. O lucro líquido atingiu R$ 4,56 bilhões sobre receitas de R$ 6,01 bilhões."
         },
         {
           "name": "Alocação & CAPEX",
-          "score": 8.5,
-          "detail": "Modelo de negócios asset-light com baixas necessidades de CAPEX, permitindo um payout robusto de 88,92% e remuneração recorrente atrativa via dividendos."
+          "score": 9.0,
+          "detail": "Elevada eficiência na distribuição de capital aos acionistas, sustentada por um payout robusto de 88.92% e um dividend yield recorrente de 7.41%."
         },
         {
           "name": "Vantagens (Moat)",
-          "score": 9.0,
-          "detail": "Forte fosso econômico baseado na exclusividade de distribuição de produtos de seguros e previdência na rede massificada da Caixa Econômica Federal, garantindo baixo custo de aquisição de clientes."
+          "score": 8.5,
+          "detail": "Forte vantagem competitiva através do acesso exclusivo à vasta rede de distribuição da Caixa Econômica Federal, especialmente em seguros habitacionais e de crédito."
         },
         {
           "name": "Governança",
-          "score": 8.0,
-          "detail": "Listada no segmento do Novo Mercado da B3, assegurando elevados padrões de governança, embora ainda mantenha forte vínculo controlador indireto com o setor público."
+          "score": 7.5,
+          "detail": "Listada no Novo Mercado da B3, garantindo altos padrões de governança, embora permaneça exposta a riscos de ingerência política e questões tributárias/estatais."
         },
         {
           "name": "Valuation",
-          "score": 7.5,
-          "detail": "Negociando a um P/L forward de 11,02x e oferecendo um dividend yield de 7,41%, o ativo apresenta valuation equilibrado com bom potencial de valorização rumo ao preço-alvo médio de R$ 21,14."
+          "score": 8.0,
+          "detail": "Negociando a um P/L projetado de 11.02x e P/L histórico de 12.27x, com um desconto interessante após a recente retração de 9.02% em 30 dias."
         }
       ],
       "greenFlags": [
-        "ROE de excelência superior a 33%, indicando alto retorno para o acionista.",
-        "Margem líquida excepcional acima de 75%, refletindo o modelo de negócios altamente eficiente.",
-        "Payout elevado (88,92%) sustentado por forte e previsível geração de caixa.",
-        "Parceria de distribuição exclusiva e de capilaridade incomparável com a Caixa Econômica Federal."
+        "ROE de excelência superior a 33% ao ano",
+        "Margem líquida excepcional acima de 75%",
+        "Estrutura de capital com dívida líquida negativa (caixa superior à dívida)",
+        "Payout elevado e atrativo dividend yield de 7.41%"
       ],
       "redFlags": [
-        "Exposição ao risco regulatório e político por conta do controle estatal indireto do conglomerado.",
-        "Sensibilidade a eventuais mudanças nas regras de crédito imobiliário e habitação na rede Caixa.",
-        "Passivos fiscais eventuais monitorados pelo mercado (ex: discussões no Carf)."
+        "Exposição a riscos regulatórios e contenciosos tributários recentes no Carf",
+        "Dependência do canal de distribuição da Caixa Econômica Federal",
+        "P/VP elevado em torno de 3.99x devido à alta distribuição de dividendos e patrimônio líquido enxuto"
       ],
-      "methodology": "Análise fundamentalista bottom-up baseada no modelo de fluxo de caixa descontado, múltiplos relativos comparados ao histórico do setor de seguros e seguradoras da B3, alinhada às premissas macroeconômicas vigentes.",
+      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado, múltiplos relativos projetados e avaliação qualitativa dos pilares de governança e vantagem competitiva (Moat).",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento da sinistralidade, desaceleração na venda de seguros habitacionais e pressão regulatória desfavorável.",
+          "prem": "Aumento de pressões regulatórias/tributárias e desaceleração do crédito imobiliário na Caixa.",
           "price": 16.0,
           "upside": -14.21,
           "dy": 6.5,
@@ -2171,7 +2158,7 @@
         },
         {
           "name": "Base",
-          "prem": "Manutenção do ritmo comercial na rede Caixa, margens estáveis e cumprimento do consenso de analistas (R$ 21,14).",
+          "prem": "Manutenção do crescimento estável das vendas de seguros habitacionais e repasse eficiente de dividendos.",
           "price": 21.14,
           "upside": 13.35,
           "dy": 7.41,
@@ -2179,7 +2166,7 @@
         },
         {
           "name": "Otimista",
-          "prem": "Expansão acima do esperado nos ramos elementares e capitalização, corte de custos e forte apetite do mercado por dividendos.",
+          "prem": "Expansão expressiva de novas linhas de produtos fora do crédito imobiliário e queda mais rápida da inflação.",
           "price": 24.5,
           "upside": 31.37,
           "dy": 8.2,
@@ -2187,31 +2174,31 @@
         }
       ],
       "bullTriggers": [
-        "Aceleração na venda de seguros de vida e habitacionais na rede de agências e canais digitais.",
-        "Anúncio de dividendos extraordinários acima das expectativas do mercado.",
-        "Melhoria no ambiente macroeconômico com queda gradual na curva de juros longos."
+        "Aceleração nas vendas de seguros residenciais e de vida no canal digital",
+        "Resolução favorável em contenciosos tributários no Carf",
+        "Manutenção da alta taxa de conversão de lucro em dividendos extraordinários"
       ],
       "bearTriggers": [
-        "Intervenções ou mudanças na gestão do banco controlador que afetem a parceria de exclusividade.",
-        "Decisões desfavoráveis em contenciosos tributários de grande relevância.",
-        "Queda drástica na concessão de crédito imobiliário na Caixa, principal motor de prêmios habitacionais."
+        "Alterações desfavoráveis nas regras de repasse de comissões pela Caixa Econômica Federal",
+        "Decisões judiciais desfavoráveis em litígios fiscais",
+        "Aumento da sinistralidade nas carteiras de seguros massificados"
       ],
-      "profile": "A Caixa Seguridade atua na exploração de seguros, previdência privada, capitalização e consórcios, usufruindo com exclusividade do canal de distribuição da Caixa Econômica Federal, o que confere escala massiva e baixíssima despesa de captação.",
+      "profile": "Empresa focada em valor e dividendos, ideal para investidores de longo prazo que buscam fluxo de caixa recorrente e proteção contra a volatilidade do mercado.",
       "sim": {
         "lpa": 1.52,
         "lpaMin": 1.2,
-        "lpaMax": 1.85,
-        "pl": 12.27,
+        "lpaMax": 2.0,
+        "pl": 12.0,
         "plMin": 9.0,
         "plMax": 15.0,
         "payout": 89,
         "margin": 76
       },
       "compareMetrics": {
-        "pl": "12,27x",
-        "pvp": "3,99x",
-        "roe": "33,16%",
-        "dy": "7,41%"
+        "pl": "12.27x",
+        "pvp": "3.99x",
+        "roe": "33.16%",
+        "dy": "7.41%"
       }
     },
     "RADL3": {
@@ -2402,21 +2389,21 @@
       "min52": 11.83,
       "max52": 24.28,
       "marketCap": "R$ 75,75 bi",
-      "overallScore": 8.2,
+      "overallScore": 7.8,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
       "buyZone": "R$ 13,50 - R$ 15,23",
       "buyMin": 13.5,
       "buyMax": 15.23,
-      "buyStatus": "Na zona de acumulação",
+      "buyStatus": "Oportunidade Tática",
       "targetPrice": 17.54,
       "baseUpside": 15.17,
       "baseDY": 5.93,
       "baseTotalReturn": 21.1,
       "stopPrice": "R$ 11,80",
-      "stopNote": "Invalidação técnica caso perca o suporte da mínima de 52 semanas em um cenário de forte estresse de juros.",
-      "summary": "A B3 (B3SA3) consolida-se como um monopólio natural de infraestrutura de mercado financeiro no Brasil, operando com margens operacionais e líquidas extraordinárias (EBITDA de 67,02% e líquida de 51,67%). Apesar de um ambiente macroeconômico adverso com Selic em 13,75%, a companhia apresenta excelente solidez patrimonial, com caixa líquido superior à dívida financeira total (R$ 16,98 bi de caixa versus R$ 16,14 bi de dívida) e ROE de 29,52%. Negociando a um P/L projetado de 12,11x e oferecendo um dividend yield de 5,93%, a ação apresenta assimetria positiva para investidores focados em valor e proventos.",
+      "stopNote": "Invalidação técnica abaixo da mínima de 52 semanas e deterioração do volume negociado no mercado acionário.",
+      "summary": "A B3 S.A. apresenta um perfil fundamentalista resiliente, sustentado por seu monopólio natural na infraestrutura do mercado financeiro brasileiro. Com margens operacionais e líquidas extraordinárias, além de um ROE de 29,52%, a companhia demonstra alta eficiência na conversão de receita em lucro. Apesar de negociar a múltiplos atrativos com P/E forward de 12,11x e pagar um dividend yield saudável de 5,93%, o cenário macroeconômico com Selic em patamar elevado (13,75%) impõe desafios de alocação e limita o apetite a risco no mercado de capitais doméstico, criando contudo uma assimetria interessante para o investidor de longo prazo.",
       "multiples": [
         {
           "label": "P/L (Trailing)",
@@ -2424,7 +2411,7 @@
         },
         {
           "label": "P/L (Forward)",
-          "value": "12.12x"
+          "value": "12.11x"
         },
         {
           "label": "P/VP",
@@ -2445,72 +2432,74 @@
       ],
       "news": [
         {
+          "date": "18/12/2026",
+          "text": "Anúncio de distribuição expressiva de proventos via JCP (Juros sobre o Capital Próprio), reforçando o compromisso com o retorno de capital aos acionistas."
+        },
+        {
+          "date": "18/12/2026",
+          "text": "Nova estrutura de ações da Raízen (RAIZ44) começa a ser negociada na B3, evidenciando o papel contínuo da bolsa em reestruturações societárias e listagens."
+        },
+        {
           "date": "17/12/2026",
-          "text": "PREVIC e B3 assinam acordo para troca de informações sobre investimentos das EFPCs."
-        },
-        {
-          "date": "18/12/2026",
-          "text": "Nova estrutura de ações da Raízen começa a ser negociada na B3, com foco em novas alternativas de listagem."
-        },
-        {
-          "date": "18/12/2026",
-          "text": "B3 anuncia movimentação robusta com distribuição de proventos expressivos via JCP."
+          "text": "PREVIC e B3 firmam acordo estratégico para cooperação e troca de informações sobre investimentos das Entidades Fechadas de Previdência Complementar."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
-          "score": 9.0,
-          "detail": "Posição de caixa invejável de R$ 16,98 bilhões superando o total de dívidas (R$ 16,14 bilhões). Liquidez corrente saudável de 1,81 e estrutura de capital robusta para absorver choques de juros."
+          "score": 7.5,
+          "detail": "A companhia apresenta uma estrutura equilibrada com dívida total de R$ 16,14 bi e caixa robusto de R$ 16,98 bi. A liquidez corrente de 1,81 corrobora a solidez financeira de curto prazo."
         },
         {
           "name": "Lucratividade",
-          "score": 9.5,
-          "detail": "Rentabilidade de elite com ROE de 29,52% e margem líquida de 51,67%. A margem EBITDA de 67,02% reforça a altíssima eficiência operacional do modelo de negócio."
+          "score": 9.0,
+          "detail": "Destaque absoluto do case. Margem EBITDA de 67,02%, margem líquida de 51,67% e um ROE de 29,52%, refletindo o alto poder de barganha e eficiência operacional do negócio."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 8.0,
-          "detail": "Histórico de disciplina na alocação de capital, com payout consistente (69,37%) que retorna grande parte do fluxo de caixa aos acionistas via dividendos e JCP."
+          "detail": "Excelente histórico de retorno de caixa via payout de 69,37% e distribuições consistentes de JCP e dividendos, além de investimentos disciplinados em tecnologia e infraestrutura."
         },
         {
           "name": "Vantagens (Moat)",
-          "score": 10.0,
-          "detail": "Monopólio natural de câmbio, balcão, depositária e clearing no Brasil. Possui barreiras de entrada intransponíveis devido aos efeitos de rede e exigências regulatórias complexas."
+          "score": 9.5,
+          "detail": "Moat intransponível. A B3 opera como monopólio natural na custódia, compensação e negociação de ativos no Brasil, criando barreiras de entrada intransponíveis para novos entrantes."
         },
         {
           "name": "Governança",
           "score": 9.0,
-          "detail": "Listada no Novo Mercado da B3, padrão máximo de governança corporativa, com tag along de 100% e forte transparência nas informações prestadas ao mercado."
+          "detail": "Listada no segmento especial do Novo Mercado, garantindo padrões elevados de transparência, tag along de 100% e forte alinhamento com os acionistas minoritários."
         },
         {
           "name": "Valuation",
           "score": 6.5,
-          "detail": "Negociando a um P/L projetado de 12,12x e P/VP de 4,01x. Não está excessivamente barata pelo histórico, mas justifica-se pelo moat impenetrável e alta geração de caixa."
+          "detail": "Negociando a um P/L forward de 12,11x e P/VP de 4,01x. Os múltiplos estão em linha ou ligeiramente abaixo da média histórica, oferecendo um carrego interessante via dividendos."
         }
       ],
       "greenFlags": [
-        "Posição de caixa líquido positivo (R$ 16,98 bi em caixa vs R$ 16,14 bi de dívida total).",
-        "ROE excelente de 29,52% e margens líquidas superiores a 50%.",
-        "Posição de monopólio natural intransponível na infraestrutura de capitais do Brasil."
+        "Monopólio natural com barreiras de entrada intransponíveis no mercado acionário brasileiro.",
+        "Rentabilidade de elite com ROE de 29,52% e margens líquidas superiores a 50%.",
+        "Forte geração de caixa e compromisso histórico com a remuneração ao acionista (Payout de quase 70%).",
+        "Governança corporativa de excelência listada no Novo Mercado."
       ],
       "redFlags": [
-        "Sensibilidade a volumes de negociação na bolsa e a patamares elevados de taxa de juros (Selic a 13,75%).",
-        "P/VP elevado em 4,01x, exigindo manutenção de alta rentabilidade para justificar o múltiplo."
+        "Sensibilidade a ciclos macroeconômicos adversos e taxas de juros elevadas (Selic a 13,75%), que deprimem o volume negociado na bolsa.",
+        "Risco de disrupção tecnológica de longo prazo com o avanço de novas plataformas de ativos digitais e tokenização.",
+        "P/VP elevado (4,01x) exige cautela na entrada para não comprimir o retorno sobre o capital investido."
       ],
-      "methodology": "A metodologia do IBOV Radar combina análise quantitativa de múltiplos fundamentalistas com uma avaliação qualitativa rigorosa dividida em 6 pilares estratégicos. Os preços-alvo derivam da média de consenso de mercado combinada com modelagem de fluxo de caixa descontado e premissas de payout sustentável.",
+      "methodology": "A metodologia aplicada baseia-se na análise fundamentalista bottom-up combinada com o diagnóstico macroeconômico do IBOV Radar. O preço-alvo de consenso considera o modelo de fluxo de caixa descontado e múltiplos projetados para os próximos 12 meses.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Volumes de negociação deprimidos pela manutenção de juros longos elevados e escassez de IPOs.",
-          "price": 13.5,
-          "upside": -11.36,
+          "prem": "Manutenção de juros muito altos por mais tempo, forte retração no volume médio diário (ADTV) e fuga de capital estrangeiro da B3.",
+          "price": 13.0,
+          "upside": -14.64,
           "dy": 5.0,
-          "total": -6.36
+          "total": -9.64
         },
         {
           "name": "Base",
-          "prem": "Cenário de estabilização macroeconômica, mantendo volumes operacionais alinhados ao consenso e forte repasse de JCP.",
+          "prem": "Estabilização do ambiente macro com inflação convergindo para a meta, retomada gradual de IPOs e manutenções saudáveis de ADTV.",
           "price": 17.54,
           "upside": 15.17,
           "dy": 5.93,
@@ -2518,36 +2507,36 @@
         },
         {
           "name": "Otimista",
-          "prem": "Retomada consistente do ciclo de cortes de juros no Brasil, reacendendo o mercado de capitais, IPOs e derivativos.",
-          "price": 21.0,
-          "upside": 37.89,
+          "prem": "Ciclo de corte de juros mais agressivo pelo Banco Central, forte reaquecimento do mercado de capitais e recorde de novos investidores ativos.",
+          "price": 21.5,
+          "upside": 41.17,
           "dy": 6.5,
-          "total": 44.39
+          "total": 47.67
         }
       ],
       "bullTriggers": [
-        "Ciclo de queda da Selic abaixo de dois dígitos, estimulando migração para a renda variável.",
-        "Retomada robusta de aberturas de capital (IPOs) e novas emissões de dívida corporativa.",
-        "Aumento na volatilidade dos mercados financeiros globais e locais, impulsionando volumes em derivativos."
+        "Início de um ciclo consistente de afrouxamento monetário (queda da Selic) no Brasil.",
+        "Aceleração expressiva no pipeline de ofertas públicas (IPOs e follow-ons).",
+        "Aumento estrutural da base de investidores pessoas físicas na bolsa."
       ],
       "bearTriggers": [
-        "Manutenção da Selic em patamares contracionistas (13,75%+) por período prolongado.",
-        "Queda drástica na ADTV (Volume Médio Diário de Negociação) na bolsa.",
-        "Aumento da competição regulada ou surgimento de disrupções tecnológicas não antecipadas."
+        "Aumento inesperado da inflação (IPCA) forçando novas altas na taxa Selic.",
+        "Crises sistêmicas globais provocando forte saída de capital estrangeiro da América Latina.",
+        "Mudanças regulatórias punitivas sobre taxas de corretagem, custódia ou tributação de proventos."
       ],
-      "profile": "A B3 S.A. é a empresa responsável pela gestão de sistemas de negociação, compensação, liquidação, depósito e registro de ativos financeiros e de capitais no Brasil. Atua como o coração do mercado financeiro nacional.",
+      "profile": "Empresa de infraestrutura de mercado financeiro com perfil defensivo-cíclico, ideal para investidores focados em dividendos e valor que buscam exposição ao crescimento de longo prazo do mercado de capitais brasileiro.",
       "sim": {
         "lpa": 1.26,
         "lpaMin": 1.09,
         "lpaMax": 1.45,
-        "pl": 12.12,
+        "pl": 12.11,
         "plMin": 10.0,
         "plMax": 15.0,
         "payout": 69,
         "margin": 52
       },
       "compareMetrics": {
-        "pl": "12.12x Fwd",
+        "pl": "12.11x (Fwd)",
         "pvp": "4.01x",
         "roe": "29.52%",
         "dy": "5.93%"
@@ -2742,24 +2731,24 @@
       "min52": 36.8,
       "max52": 46.91,
       "marketCap": "R$ 39,63 bi",
-      "overallScore": 8.1,
+      "overallScore": 7.8,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 36,80 - R$ 39,00",
+      "buyZone": "R$ 36,80 - R$ 38,50",
       "buyMin": 36.8,
-      "buyMax": 39.0,
-      "buyStatus": "Na Zona de Compra",
+      "buyMax": 38.5,
+      "buyStatus": "Na zona de compra",
       "targetPrice": 42.5,
       "baseUpside": 10.82,
       "baseDY": 8.15,
       "baseTotalReturn": 18.97,
       "stopPrice": "R$ 34,90",
-      "stopNote": "Stop loss técnico baseado no suporte dos últimos 12 meses menos margem de volatilidade.",
-      "summary": "A Taesa (TAEE11) apresenta um perfil clássico de alta previsibilidade de receitas através de contratos regulados reajustados pela inflação. Com ROE robusto de 20.87%, margens operacional e líquida excepcionais (63.9% e 41.11%, respectivamente) e um dividend yield atrativo de 8.15%, a companhia é um porto seguro para investidores focados em renda, negociando atrativamente com P/L forward de 9.35x.",
+      "stopNote": "Stop técnico abaixo da mínima de 52 semanas e suporte relevante de longo prazo.",
+      "summary": "A Taesa (TAEE11) consolida-se como uma das principais pagadoras de dividendos do setor elétrico brasileiro, operando com alta previsibilidade de receitas indexadas à inflação (IGPM/IPCA). Apesar de um P/E trailing elevado devido a efeitos contábeis pontuais, o P/E forward de 9.35x e o dividend yield atrativo de 8,15% demonstram robustez operacional e atratividade para investidores focados em renda.",
       "multiples": [
         {
-          "label": "P/L Forward",
+          "label": "P/L (Forward)",
           "value": "9.35x"
         },
         {
@@ -2767,95 +2756,95 @@
           "value": "10.28x"
         },
         {
+          "label": "Dividend Yield",
+          "value": "8.15%"
+        },
+        {
+          "label": "ROE",
+          "value": "20.87%"
+        },
+        {
           "label": "P/VP",
           "value": "1.61x"
         },
         {
-          "label": "Dividend Yield",
-          "value": "8.15%"
+          "label": "Margem Líquida",
+          "value": "41.11%"
         }
       ],
       "news": [
         {
-          "date": "20-12-2026",
-          "text": "Notícia da Gerdau, Taesa, SLC, Klabin, Movida, BB Seguridade, Petrobras, M.Dias, B3 e de outras companhias."
+          "date": "20/12/2026",
+          "text": "Notícias corporativas destacam a solidez de Taesa, Petrobras e outras companhias no encerramento do ano."
         },
         {
-          "date": "23-11-2026",
-          "text": "Petrobras (PETR4), Taesa (TAEE3) e mais empresas pagam dividendos nesta semana; veja valores."
+          "date": "23/11/2026",
+          "text": "Taesa (TAEE3) e Petrobras realizam pagamentos de proventos e dividendos aos acionistas na semana."
         },
         {
-          "date": "30-10-2026",
-          "text": "Com muita disputa, Aneel leiloou oito lotes de transmissão de energia."
+          "date": "30/10/2026",
+          "text": "Aneel realiza leilão de transmissão contratando R$ 8,9 bilhões em novos investimentos, movimentando o setor."
         },
         {
-          "date": "29-10-2026",
-          "text": "Leilão de transmissão prevê R$ 8,9 bi em investimentos nesta sexta."
-        },
-        {
-          "date": "24-08-2026",
-          "text": "Agenda de Dividendos: Taesa (TAEE11), Itaú (ITUB4) e Itaúsa (ITSA4) remuneram o investidor nesta semana."
-        },
-        {
-          "date": "12-08-2026",
-          "text": "B3, Taesa, Multiplan, Direcional, Cury e mais ações para acompanhar hoje."
+          "date": "24/08/2026",
+          "text": "Agenda de dividendos coloca Taesa (TAEE11) em evidência ao lado de Itaú e Itaúsa."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 7.5,
-          "detail": "A empresa possui dívida total de R$ 13,63 bi e caixa de R$ 379,08 mi. O índice de liquidez corrente em 3,70x evidencia excelente capacidade de honrar obrigações de curto prazo, embora a alavancagem reflita o perfil capital-intensivo do setor de transmissão."
+          "detail": "A dívida total de R$ 13,63 bi é típica de empresas de transmissão intensivas em capital, porém equilibrada por uma liquidez corrente confortável de 3.70x e um caixa de R$ 379,08 mi."
         },
         {
           "name": "Lucratividade",
-          "score": 9.0,
-          "detail": "Destaque absoluto com ROE de 20.87% e margens líquida e EBITDA impressionantes de 41.11% e 63.9%, respectivamente. A conversão de receita em lucro líquido robusto (R$ 1,66 bi) demonstra alta eficiência operacional."
+          "score": 8.5,
+          "detail": "Excelente patamares de lucratividade, com ROE de 20.87%, margem EBITDA de 63.9% e margem líquida robusta de 41.11%."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 8.0,
-          "detail": "Histórico consistente de entrega em leilões de transmissão e foco na remuneração aos acionistas via proventos, sustentando um Dividend Yield projetado de 8.15%."
+          "detail": "Histórico consistente de retorno de capital via proventos, com dividend yield projetado de 8.15% e participação seletiva em leilões de novos ativos de transmissão."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 9.0,
-          "detail": "Forte moat regulatório com receitas ancoradas em contratos de concessão de longo prazo reajustados pela inflação (IPCA/IGP-M), barreiras de entrada elevadíssimas e baixíssima volatilidade (beta de -0,014)."
+          "detail": "Forte moat regulatório com contratos de concessão de longo prazo reajustados pela inflação e barreiras de entrada elevadas no subsetor de transmissão."
         },
         {
           "name": "Governança",
-          "score": 8.5,
-          "detail": "Listada no Novo Mercado da B3, garantindo o mais alto padrão de governança corporativa e tag along de 100% para todas as classes de acionistas."
+          "score": 8.0,
+          "detail": "Empresa listada no Novo Mercado (nível mais alto de governança da B3), com acionistas de referência sólidos (CEMIG e Alupar)."
         },
         {
           "name": "Valuation",
-          "score": 7.5,
-          "detail": "Negociando a um P/L forward atrativo de 9.35x e EV/EBITDA de 10.28x. O P/VP de 1.61x é justificado pela alta rentabilidade sobre o patrimônio líquido."
+          "score": 7.0,
+          "detail": "Negociando a um P/E forward atrativo de 9.35x e EV/EBITDA de 10.28x, compensando o múltiplo passado distorcido por eventos contábeis."
         }
       ],
       "greenFlags": [
-        "Receitas previsíveis e reajustadas pela inflação com contratos de longo prazo.",
-        "Margem EBITDA excepcional de 63,9% e Margem Líquida de 41,11%.",
-        "Excelente governança corporativa listada no Novo Mercado da B3.",
-        "Dividend Yield atrativo na casa de 8,15% a preços atuais."
+        "Dividend Yield atrativo de 8,15% amparado por forte geração de caixa.",
+        "Contratos de concessão blindados contra a inflação (IPCA/IGPM).",
+        "Alta eficiência operacional refletida na margem EBITDA de 63,9% e ROE de 20,87%.",
+        "Nível de Governança corporativa Novo Mercado."
       ],
       "redFlags": [
-        "Estrutura de capital altamente alavancada (dívida total de R$ 13,63 bi) sensível ao patamar da taxa Selic.",
-        "Risco regulatório inerente a concessões de serviços públicos e revisões tarifárias da Aneel."
+        "Alavancagem nominal alta (dívida total de R$ 13,63 bi), sensível ao patamar de juros Selic elevados (13,75% a.a.).",
+        "Risco regulatório associado a revisões tarifárias e obrigações de entrega nos leilões da Aneel."
       ],
-      "methodology": "A metodologia combina o modelo de fluxo de caixa descontado (FCF) adaptado para concessionárias de transmissão de energia elétrica, análise comparativa de múltiplos prospectivos (P/L Forward e EV/EBITDA) e o histórico de distribuição de dividendos.",
+      "methodology": "A metodologia combina a análise fundamentalista tradicional top-down (cenário macro com Selic a 13,75% e IPCA a 4.82%) com o bottom-up dos fundamentos contábeis (P/L forward, EV/EBITDA, ROE e margens) e modelagem de fluxo de caixa descontado para definição de zonas de preço e cenários probabilísticos.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento prolongado das taxas de juros, compressão de margens por reajustes inflacionários desfavoráveis e atrasos na entrega de novos ativos.",
+          "prem": "Queda nos reajustes tarifários, impacto adverso contínuo da alta de juros sobre o serviço da dívida e desoneração de receitas.",
           "price": 34.0,
           "upside": -11.34,
-          "dy": 7.5,
-          "total": -3.84
+          "dy": 7.0,
+          "total": -4.34
         },
         {
           "name": "Base",
-          "prem": "Manutenção da eficiência operacional, recebimento regular das receitas de RAP (Receita Anual Permitida) e distribuição estável de proventos.",
+          "prem": "Manutenção da eficiência operacional, recebimento regular dos pagamentos de RAP e distribuição de dividendos na média histórica.",
           "price": 42.5,
           "upside": 10.82,
           "dy": 8.15,
@@ -2863,32 +2852,32 @@
         },
         {
           "name": "Otimista",
-          "prem": "Queda mais acentuada da taxa Selic reduzindo o custo da dívida, avanço bem-sucedido em novos leilões da Aneel e sinergias operacionais.",
+          "prem": "Redução mais acelerada da curva de juros no Brasil, expansão via novos lotes lucrativos em leilões Aneel e sinergias operacionais.",
           "price": 47.0,
           "upside": 22.56,
-          "dy": 8.8,
-          "total": 31.36
+          "dy": 9.0,
+          "total": 31.56
         }
       ],
       "bullTriggers": [
-        "Ciclo de queda de juros (Selic) que alivia o custo do serviço da dívida da companhia.",
-        "Sucesso na aquisição de novos lotes rentáveis nos leilões de transmissão da Aneel.",
-        "Manutenção de um payout elevado direcionando caixa excedente aos acionistas."
+        "Antecipação de cortes na taxa Selic pelo Banco Central, aliviando o custo da dívida.",
+        "Novas aquisições ou arremates bem-sucedidos de lotes com alta Taxa Interna de Retorno (TIR) em leilões da Aneel.",
+        "Anúncio de dividendos extraordinários além do payout regular."
       ],
       "bearTriggers": [
-        "Manutenção da taxa Selic em patamares elevados por período superior ao esperado.",
-        "Eventuais penalidades regulatórias ou atrasos na implantação de reforços e melhorias nas redes.",
-        "Choques macroeconômicos que afetem o custo de captação de novas dívidas."
+        "Manutenção da taxa Selic em patamares contracionistas por período prolongado.",
+        "Aumento inesperado de custos com manutenção de ativos de transmissão.",
+        "Mudanças regulatórias desfavoráveis ou interferência estatal nas diretrizes das concessões."
       ],
-      "profile": "Investidor focado em geração de renda passiva, preservação de capital a longo prazo e baixa volatilidade na carteira.",
+      "profile": "Investidor focado em geração de renda passiva (dividendos), preservação de capital e perfil moderado disposto a tolerar volatilidade de curto prazo atrelada à curva de juros macroeconômica.",
       "sim": {
         "lpa": 4.1,
-        "lpaMin": 3.0,
-        "lpaMax": 5.0,
+        "lpaMin": 1.09,
+        "lpaMax": 4.5,
         "pl": 9.35,
-        "plMin": 8.0,
+        "plMin": 8.5,
         "plMax": 12.0,
-        "payout": 80,
+        "payout": 85,
         "margin": 41
       },
       "compareMetrics": {
@@ -3078,21 +3067,21 @@
       "min52": 39.93,
       "max52": 55.72,
       "marketCap": "R$ 25,58 bi",
-      "overallScore": 8.1,
-      "verdictPersonal": "Compra",
-      "verdictEdu": "Perfil Atrativo",
+      "overallScore": 8.2,
+      "verdictPersonal": "Compra Forte",
+      "verdictEdu": "Perfil Muito Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 38,00 - R$ 42,00",
-      "buyMin": 38.0,
-      "buyMax": 42.0,
+      "buyZone": "R$ 39,93 - R$ 45,00",
+      "buyMin": 39.93,
+      "buyMax": 45.0,
       "buyStatus": "Na Zona de Compra",
       "targetPrice": 54.0,
       "baseUpside": 35.2,
       "baseDY": 8.84,
       "baseTotalReturn": 44.04,
       "stopPrice": "R$ 35,50",
-      "stopNote": "Stop loss técnico posicionado abaixo da mínima recente de 52 semanas, considerando volatilidade do segmento de crédito.",
-      "summary": "A Porto Seguro (PSSA3) negocia atualmente próxima à sua mínima de 52 semanas, pressionada por ruídos pontuais no segmento de crédito do Banco da Porto. No entanto, a companhia exibe fundamentos robustos com um ROE atraente de 23,41%, P/L forward de 6,90x e um Dividend Yield projetado de 8,84%. A queda recente abre uma assimetria interessante para acumulação focada em valor e proventos.",
+      "stopNote": "Perda do suporte histórico e deterioração acentuada na qualidade da carteira de crédito do Banco Porto.",
+      "summary": "Porto Seguro (PSSA3) negocia atualmente próxima às mínimas de 52 semanas, pressionada por ruídos pontuais no segmento de crédito do Banco Porto. No entanto, os fundamentos operacionais permanecem sólidos, com ROE robusto acima de 23%, margens saudáveis e um valuation altamente atrativo (P/L forward abaixo de 7x), combinado com um Dividend Yield relevante de 8,84%.",
       "multiples": [
         {
           "label": "P/L Forward",
@@ -3103,95 +3092,82 @@
           "value": "1,53x"
         },
         {
-          "label": "EV/EBITDA",
-          "value": "2,26x"
-        },
-        {
           "label": "Dividend Yield",
           "value": "8,84%"
         },
         {
           "label": "ROE",
           "value": "23,41%"
-        },
-        {
-          "label": "Margem Líquida",
-          "value": "8,01%"
         }
       ],
       "news": [
         {
           "date": "17/12/2026",
-          "text": "Momento B3 destaca Porto Seguro entre os principais movimentos do pregão corporativo."
+          "text": "Momento B3: IRB, JHSF, Porto, Bradesco, Motiva e os principais destaques desta quinta-feira."
+        },
+        {
+          "date": "14/12/2026",
+          "text": "Momento B3: Porto, Engie Brasil Energia, Kepler Weber, Vulcabras e os principais destaques."
         },
         {
           "date": "23/11/2026",
-          "text": "Agenda de proventos da Porto Seguro (PSSA3) atrai foco dos investidores na semana."
-        },
-        {
-          "date": "10/11/2026",
-          "text": "Analistas discutem a resiliência do papel para proteção de carteira em momentos de volatilidade macro."
-        },
-        {
-          "date": "07/08/2026",
-          "text": "Desafios pontuais no crédito do Banco da Porto pressionaram os papéis, gerando oportunidade segundo o BTG."
+          "text": "Agenda de Dividendos: Petrobras (PETR4) e Porto Seguro (PSSA3) remuneram o investidor nesta semana."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 8.5,
-          "detail": "A empresa apresenta uma posição de caixa robusta de R$ 16,13 bi frente a uma dívida total de R$ 1,69 bi, evidenciando uma estrutura de capital sólida e confortável para absorver choques operacionais."
+          "detail": "Excelente posição de caixa de R$ 16,13 bi frente a uma dívida total de R$ 1,69 bi, garantindo liquidez robusta (Current Ratio de 1,23) e ampla flexibilidade para operar os negócios de seguros e banking."
         },
         {
           "name": "Lucratividade",
           "score": 9.0,
-          "detail": "Destaque para o ROE de 23,41% e ROA de 5,55%, sustentados por uma geração de receita líquida consistente que totalizou R$ 46,10 bi nos últimos períodos."
+          "detail": "ROE de expressivos 23,41% e ROA de 5,55%, sustentados por um lucro líquido recorrente de R$ 3,69 bi sobre receitas totais de R$ 46,10 bi."
         },
         {
           "name": "Alocação & CAPEX",
-          "score": 7.5,
-          "detail": "Historicamente disciplinada na alocação de capital, mantendo um perfil atrativo de distribuição de proventos com Dividend Yield de 8,84%, apesar de ruídos operacionais pontuais na divisão de crédito."
+          "score": 8.0,
+          "detail": "Histórico consistente de alocação de capital com foco na expansão do ecossistema e remuneração atrativa ao acionista via dividendos recorrentes."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 8.5,
-          "detail": "Forte poder de marca no setor de seguros brasileiro, ampla rede de corretores parceiros e diversificação bem estabelecida em verticais de saúde, automóveis e serviços financeiros."
+          "detail": "Forte reconhecimento de marca no setor de seguros brasileiro, ampla rede de corretores parceiros e alta capilaridade no ecossistema de serviços financeiros."
         },
         {
           "name": "Governança",
           "score": 9.0,
-          "detail": "Listada no Novo Mercado da B3, nível mais elevado de governança corporativa, assegurando plenos direitos aos acionistas minoritários e transparência nas informações."
+          "detail": "Empresa listada no Novo Mercado da B3, o mais alto padrão de governança corporativa, garantindo transparência e direitos plenos aos acionistas minoritários."
         },
         {
           "name": "Valuation",
           "score": 8.0,
-          "detail": "Negociando a um P/L forward atrativo de 6,90x e upside projetado superior a 35% com base na média dos analistas (R$ 54,00), o que confere margem de segurança satisfatória."
+          "detail": "Negociando a um P/L forward de 6,90x, abaixo de sua média histórica, oferecendo uma assimetria bastante favorável para o médio e longo prazo."
         }
       ],
       "greenFlags": [
-        "ROE elevado de 23,41%, demonstrando alta eficiência na alavancagem do patrimônio líquido",
-        "Dividend Yield atrativo de 8,84%, garantindo fluxo de caixa recorrente ao acionista",
-        "Posição de caixa líquida confortável (R$ 16,13 bi em caixa vs R$ 1,69 bi de dívida)",
-        "Governança corporativa de excelência listada no Novo Mercado"
+        "ROE de 23,41% demonstra alta eficiência na alocação de capital próprio",
+        "Caixa líquido robusto de R$ 16,13 bilhões",
+        "Dividend Yield atrativo de 8,84% ao ano"
       ],
       "redFlags": [
-        "Ruídos recentes no segmento de crédito do Banco da Porto exigem monitoramento da inadimplência",
-        "Volatilidade de curto prazo acentuada com queda de 15,95% no acumulado de 12 meses"
+        "Ruídos recentes no segmento de crédito do Banco Porto pressionaram margens pontualmente",
+        "Volatilidade de curto prazo refletida na queda de 15,95% nos últimos 12 meses"
       ],
-      "methodology": "A metodologia aplicada baseia-se na análise fundamentalista de longo prazo (Long-Only), conjugando avaliação qualitativa de governança e vantagens competitivas com o crivo quantitativo de múltiplos de valuation, fluxo de caixa e consistência de lucros.",
+      "methodology": "Análise fundamentalista baseada no modelo proprietário IBOV Radar, cruzando múltiplos contábeis, consistência de lucros, estrutura de capital, indicadores macroeconômicos correntes (Selic a 13,75% a.a.) e preço justo por fluxo de caixa descontado.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Deterioração persistente na carteira de crédito do banco e sinistralidade acima da média no setor de seguros.",
-          "price": 34.0,
-          "upside": -14.87,
+          "prem": "Deterioração prolongada na inadimplência do crédito e sinistralidade elevada no setor de seguros.",
+          "price": 35.0,
+          "upside": -12.37,
           "dy": 6.5,
-          "total": -8.37
+          "total": -5.87
         },
         {
           "name": "Base",
-          "prem": "Normalização gradual do segmento de crédito, manutenção da eficiência operacional e convergência para o preço-alvo de R$ 54,00.",
+          "prem": "A tese se cumpre com a normalização do crédito, manutenção do ROE acima de 22% e convergência para o preço-alvo.",
           "price": 54.0,
           "upside": 35.2,
           "dy": 8.84,
@@ -3199,24 +3175,23 @@
         },
         {
           "name": "Otimista",
-          "prem": "Crescimento acima do esperado nas verticais de serviços e expansão expressiva de margens com queda adicional da Selic.",
+          "prem": "Expansão acelerada do ecossistema de serviços financeiros com forte melhora na rentabilidade do banco e queda da Selic.",
           "price": 62.0,
           "upside": 55.23,
-          "dy": 9.5,
-          "total": 64.73
+          "dy": 10.0,
+          "total": 65.23
         }
       ],
       "bullTriggers": [
-        "Aceleração na originação de prêmios com controle rigoroso de sinistralidade",
-        "Melhoria nos resultados da divisão do Banco da Porto com queda da inadimplência",
-        "Divulgação de proventos extraordinários adicionais devido ao forte caixa"
+        "Divulgação de resultados trimestrais superando as expectativas de inadimplência no crédito",
+        "Anúncio de proventos extraordinários adicionais",
+        "Ciclo de flexibilização monetária futuro que favoreça o mercado de capitais e seguros"
       ],
       "bearTriggers": [
-        "Aumento inesperado nas taxas de inadimplência do crédito pessoal e cartões",
-        "Eventos climáticos extremos que elevem a sinistralidade na divisão de automóveis e residências",
-        "Cenário macroeconômico brasileiro mais restritivo pressionando o poder de compra"
+        "Aumento sistêmico da inadimplência no Brasil acima das projeções",
+        "Elevação imprevista da sinistralidade na carteira de seguros de automóveis e residenciais"
       ],
-      "profile": "Empresa consolidada no setor financeiro e de seguros, ideal para investidores com perfil focado em geração de valor, dividendos e diversificação setorial com viés defensivo.",
+      "profile": "Empresa consolidada no setor financeiro e de seguros com foco em diversificação de receitas, forte geração de caixa e perfil focado tanto em valor quanto em proventos.",
       "sim": {
         "lpa": 5.79,
         "lpaMin": 4.5,
@@ -3246,24 +3221,24 @@
       "min52": 24.54,
       "max52": 39.36,
       "marketCap": "R$ 36,74 bi",
-      "overallScore": 8.1,
+      "overallScore": 7.8,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 24,54 - R$ 28,50",
-      "buyMin": 24.54,
-      "buyMax": 28.5,
-      "buyStatus": "Na zona de acumulação",
+      "buyZone": "R$ 24,50 a R$ 27,00",
+      "buyMin": 24.5,
+      "buyMax": 27.0,
+      "buyStatus": "Oportunidade na mínima",
       "targetPrice": 32.61,
       "baseUpside": 25.71,
       "baseDY": 4.58,
       "baseTotalReturn": 30.29,
-      "stopPrice": "R$ 23,30",
-      "stopNote": "Stop loss técnico abaixo da mínima de 52 semanas considerando volatilidade do setor.",
-      "summary": "A Engie Brasil Energia consolida-se como uma das maiores produtoras privadas de energia elétrica do país, destacando-se pelo portfólio 100% renovável e alta eficiência operacional. Negociando próxima às mínimas de 52 semanas devido ao descasamento com taxas de juros elevadas (Selic a 13,75%), a companhia apresenta fundamentos sólidos com ROE robusto de 23,34% e margem EBITDA de 53,97%, oferecendo excelente assimetria para o médio e longo prazo.",
+      "stopPrice": "R$ 23,20",
+      "stopNote": "Stop técnico abaixo da mínima de 52 semanas e suporte relevante.",
+      "summary": "A Engie Brasil (EGIE3) negocia atualmente a preços atrativos após correção de 15,39% nos últimos 12 meses, impulsionada pelo recente follow-on e incorporação do ativo Jirau. Com margens operacionais elevadas (EBITDA de 53,97%), forte ROE de 23,34% e baixa volatilidade (Beta de 0,356), a companhia se consolida como uma excelente pagadora de dividendos e geradora de caixa no setor de utilidades públicas.",
       "multiples": [
         {
-          "label": "P/L Atual",
+          "label": "P/L",
           "value": "7,98x"
         },
         {
@@ -3287,61 +3262,80 @@
           "value": "28,10%"
         }
       ],
-      "news": [],
+      "news": [
+        {
+          "date": "14/12/2026",
+          "text": "Momento B3: Destaques de mercado para Engie Brasil Energia - ADVFN."
+        },
+        {
+          "date": "17/07/2026",
+          "text": "Follow-on: Engie Brasil realiza oferta subsequente de ações na B3, levantando capital e incorporando o projeto Jirau."
+        },
+        {
+          "date": "15/07/2026",
+          "text": "Engie (EGIE3) levanta R$ 8,4 bilhões com oferta de ações após ajuste inicial nos papéis."
+        },
+        {
+          "date": "06/07/2026",
+          "text": "Engie lança oferta de ações que pode movimentar até R$ 10,5 bi e leva Jirau para dentro da companhia."
+        }
+      ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 7.5,
-          "detail": "Dívida líquida controlada com alavancagem alinhada ao setor de utilities, suportada por uma sólida geração de caixa operacional. A liquidez corrente de 1,30x garante cobertura adequada para as obrigações de curto prazo."
+          "detail": "A dívida total de R$ 30,78 bi reflete o forte ciclo de investimentos e a incorporação de ativos de grande porte como Jirau, contrabalançada por uma robusta posição de caixa de R$ 4,64 bi e liquidez corrente saudável de 1,30."
         },
         {
           "name": "Lucratividade",
           "score": 9.0,
-          "detail": "Excelente patamar de rentabilidade, com ROE de 23,34% e margens operacionais elevadas (margem EBITDA de 53,97% e margem líquida de 28,10%), demonstrando forte eficiência na conversão de receita em lucro."
+          "detail": "Excelente patamar de rentabilidade, com ROE de 23,34%, margem EBITDA de 53,97% e margem líquida de 28,10%, demonstrando alta eficiência na conversão de receita em lucro."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 8.0,
-          "detail": "Histórico consistente de disciplina na alocação de capital, focando em expansão em energias renováveis e transmissão, com política de dividendos atrelada a payouts previsíveis."
+          "detail": "O follow-on de R$ 8,4 bi em julho de 2026 permitiu internalizar Jirau para dentro do perímetro da companhia, otimizando a estrutura de capital e direcionando recursos para expansão em renováveis."
         },
         {
           "name": "Vantagens (Moat)",
-          "score": 9.0,
-          "detail": "Forte fosso econômico baseado em contratos de longo prazo no mercado regulado e livre, ativos essenciais de geração renovável e escala nacional com barreiras de entrada elevadas."
+          "score": 8.5,
+          "detail": "Posição de destaque no setor elétrico brasileiro com portfólio 100% renovável, contratos de longo prazo indexados à inflação e barreiras de entrada elevadas pela escala dos ativos."
         },
         {
           "name": "Governança",
           "score": 9.0,
-          "detail": "Listada no Novo Mercado da B3, nível mais elevado de governança corporativa, com forte alinhamento de interesses e controle transparente pelo grupo francês Engie."
+          "detail": "Listada no segmento do Novo Mercado da B3, garantindo tag along de 100% e elevados padrões de transparência corporativa e equidade para os acionistas."
         },
         {
           "name": "Valuation",
-          "score": 8.0,
-          "detail": "Múltiplos atrativos frente ao histórico da companhia, negociando a um P/L de 7,98x e EV/EBITDA de 8,47x, o que reflete a pressão macroeconômica dos juros altos mas abre janela de entrada."
+          "score": 7.5,
+          "detail": "Negociando a um P/L trailing de apenas 7,98x e EV/EBITDA de 8,47x, os múltiplos encontram-se abaixo das médias históricas, oferecendo margem de segurança atrativa."
         }
       ],
       "greenFlags": [
-        "Portfólio de geração de energia 100% renovável e diversificado.",
-        "Margem EBITDA expressiva acima de 50%.",
-        "Governança corporativa de excelência (Novo Mercado)."
+        "ROE elevado de 23,34% e margem EBITDA acima de 53%.",
+        "Padrão de governança corporativa Novo Mercado.",
+        "Modelo de negócios defensivo com Beta reduzido (0,356).",
+        "Internalização bem-sucedida do complexo Jirau via oferta subsequente de ações."
       ],
       "redFlags": [
-        "Sensibilidade ao ciclo de altas taxas de juros (Selic a 13,75%), que encarece o custo de capital e compete com o carrego de renda fixa.",
-        "Exposição a riscos hidrológicos e volatilidade de preços de energia no mercado de curto prazo."
+        "Alavancagem nominal elevada devido aos investimentos estruturais (dívida total de R$ 30,78 bi).",
+        "Diluição de acionistas decorrente do follow-on de R$ 8,4 bilhões em 2026.",
+        "Sensibilidade a oscilações hidrológicas e descasques regulatórios no setor elétrico."
       ],
-      "methodology": "A metodologia combina a análise fundamentalista tradicional dos 6 pilares do IBOV Radar com valuation por fluxo de caixa descontado e múltiplos relativos, considerando o cenário macroeconômico atual com Selic de 13,75% ao ano.",
+      "methodology": "A metodologia aplicada baseia-se na análise fundamentalista de fluxo de caixa descontado e múltiplos relativos (P/L e EV/EBITDA), cruzando a conjuntura macroeconômica brasileira (Selic em 13,75% e IPCA de 4,82%) com a solidez operacional, alavancagem e governança da companhia no segmento de utilities.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Manutenção de juros reais muito elevados por mais tempo, compressão de margens e atrasos em projetos de expansão.",
-          "price": 22.0,
-          "upside": -15.19,
-          "dy": 4.0,
-          "total": -11.19
+          "prem": "Aumento dos custos de capital, estresse hidrológico severo e pressão contínua na alavancagem.",
+          "price": 24.0,
+          "upside": -7.48,
+          "dy": 3.8,
+          "total": -3.68
         },
         {
           "name": "Base",
-          "prem": "Convergência para o preço-alvo médio dos analistas de mercado, mantendo a eficiência operacional e contratos protegidos pela inflação.",
+          "prem": "Consolidação de Jirau, manutenção das margens operacionais e convergência para o preço-alvo médio de mercado.",
           "price": 32.61,
           "upside": 25.71,
           "dy": 4.58,
@@ -3349,7 +3343,7 @@
         },
         {
           "name": "Otimista",
-          "prem": "Início antecipado do ciclo de queda de juros, melhora expressiva no apetite por ativos de risco e reavaliação dos múltiplos do setor.",
+          "prem": "Queda mais rápida da inflação e juros, sinergias aceleradas do follow-on e reprecificação para múltiplos históricos.",
           "price": 37.5,
           "upside": 44.56,
           "dy": 5.2,
@@ -3357,23 +3351,23 @@
         }
       ],
       "bullTriggers": [
-        "Corte na taxa Selic pelo Banco Central, reduzindo a taxa de desconto e atraindo fluxo para ações pagadoras de dividendos.",
-        "Novos contratos de energia de longo prazo com reajustes favoráveis pela inflação (IPCA/IGP-M).",
-        "Aceleração na entrega e monetização de projetos de transmissão."
+        "Redução antecipada da taxa Selic, barateando o serviço da dívida.",
+        "Captura rápida de sinergias operacionais com a incorporação total de Jirau.",
+        "Geração de caixa acima das expectativas permitindo expansão do payout."
       ],
       "bearTriggers": [
-        "Aumento persistente da inflação levando a novas altas da Selic.",
-        "Crise hídrica severa que afete a geração das usinas hidrelétricas e eleve os custos com exposição de curto prazo no PLD.",
-        "Alterações regulatórias desfavoráveis no setor elétrico brasileiro."
+        "Manutenção de juros reais elevados por período prolongado.",
+        "Eventos climáticos adversos prolongados que afetem a geração hidrelétrica.",
+        "Cenário macroeconômico global pressionando a reprecificação de ativos de risco na B3."
       ],
-      "profile": "Empresa defensiva do setor de utilidade pública, ideal para investidores focados em valor, previsibilidade de fluxo de caixa e proteção contra a inflação a longo prazo.",
+      "profile": "Empresa voltada a investidores de perfil moderado a arrojado que buscam exposição ao setor de infraestrutura e energia renovável, aceitando volatilidade de curto prazo em troca de forte geração de caixa e dividendos consistentes no longo prazo.",
       "sim": {
         "lpa": 3.25,
-        "lpaMin": 2.39,
-        "lpaMax": 4.0,
-        "pl": 8.0,
-        "plMin": 7.0,
-        "plMax": 11.0,
+        "lpaMin": 2.4,
+        "lpaMax": 4.1,
+        "pl": 7.98,
+        "plMin": 6.5,
+        "plMax": 10.0,
         "payout": 34,
         "margin": 28
       },
@@ -4230,7 +4224,7 @@
       "ticker": "BPAC11",
       "name": "Banco BTG Pactual S.A.",
       "sector": "Financial Services",
-      "governanceTag": "Nível 2 da B3",
+      "governanceTag": "Nível 2",
       "database": "18/12/2026",
       "price": 54.15,
       "var30d": 8.06,
@@ -4242,39 +4236,39 @@
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 48,00 - R$ 54,50",
+      "buyZone": "R$ 48,00 - R$ 54,15",
       "buyMin": 48.0,
-      "buyMax": 54.5,
-      "buyStatus": "Na zona de acumulação",
+      "buyMax": 54.15,
+      "buyStatus": "Na zona de compra",
       "targetPrice": 67.38,
       "baseUpside": 24.43,
       "baseDY": 2.62,
       "baseTotalReturn": 27.05,
-      "stopPrice": "R$ 47,50",
-      "stopNote": "Stop técnico abaixo da mínima de 52 semanas e suporte relevante em R$ 48,73.",
-      "summary": "O BTG Pactual (BPAC11) destaca-se pela sua alta rentabilidade (ROE de 24,36%) e forte expansão em linhas de negócios diversificadas, como wealth e asset management, investment banking e corporate lending. Com um P/L forward atrativo de 8,9x e um ROA sólido, o banco negocia abaixo do seu preço-alvo médio de consenso, representando uma excelente oportunidade de entrada para investidores de longo prazo na B3.",
+      "stopPrice": "R$ 46,50",
+      "stopNote": "Perda do suporte dos 12 meses e deterioração sistêmica do crédito corporativo.",
+      "summary": "O BTG Pactual (BPAC11) destaca-se pela excepcional rentabilidade (ROE de 24,36%) e alta eficiência operacional com margem líquida superior a 42%. Negociando a um P/L forward atrativo de 8,9x e com suporte analítico em R$ 67,38, o banco apresenta sólido posicionamento no investment banking e gestão de ativos, compensando a alavancagem alta típica do setor financeiro.",
       "multiples": [
         {
           "label": "P/L Forward",
-          "value": "8.92x"
+          "value": "8,92x"
         },
         {
           "label": "P/VP",
-          "value": "3.23x"
+          "value": "3,23x"
         },
         {
           "label": "Dividend Yield",
-          "value": "2.62%"
+          "value": "2,62%"
         },
         {
           "label": "ROE",
-          "value": "24.36%"
+          "value": "24,36%"
         }
       ],
       "news": [
         {
           "date": "Fri, 18 Dec 2026",
-          "text": "Petrobras (PETR4) reina na Bolsa; veja as 10 ações mais negociadas da B3 - Suno - Investimentos Inteligentes"
+          "text": "Petrobras (PETR4) reina na Bolsa; veja as 10 ações mais negociadas da B3 - Suno"
         },
         {
           "date": "Thu, 17 Dec 2026",
@@ -4292,58 +4286,58 @@
       "pillars": [
         {
           "name": "Saúde Financeira",
-          "score": 8.5,
-          "detail": "O balanço apresenta total de caixa e equivalentes superior ao endividamento bruto (R$ 511,41 bi em caixa vs. R$ 502,97 bi em dívida total), garantindo uma estrutura de capital muito confortável e excelente liquidez para suportar as operações de crédito e expansão."
+          "score": 7.5,
+          "detail": "Possui caixa total de R$ 511,41 bi, superando a dívida total de R$ 502,97 bi. Estrutura típica de conglomerado financeiro com robustez de liquidez."
         },
         {
           "name": "Lucratividade",
-          "score": 9.0,
-          "detail": "Rentabilidade de elite no setor financeiro brasileiro, com ROE de 24,36%, ROA de 2.43% e margem líquida robusta de 42,52%. O lucro líquido anualizado atinge expressivos R$ 18,95 bilhões sobre uma receita de R$ 44,58 bilhões."
+          "score": 9.5,
+          "detail": "ROE de 24,36% e margem líquida excelente de 42,52%, demonstrando alta eficiência na conversão de receita (R$ 44,58 bi) em lucro líquido (R$ 18,95 bi)."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 8.0,
-          "detail": "Excelente histórico de alocação de capital em novas avenidas de crescimento (como o digital banking, platform business e expansão internacional), mantendo disciplina e gerando retornos consistentes sobre o capital investido."
+          "detail": "Histórico consistente de expansão em wealth management e investment banking, com alocação eficiente de capital via M&As e investimentos orgânicos."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 8.5,
-          "detail": "Forte ecossistema integrado (Investment Banking, Asset, Wealth Management e Corporate & SME Lending), marca consolidada e barreiras de entrada elevadas para novos entrantes no segmento de alta renda e grandes corporações."
+          "detail": "Forte poder de precificação e liderança em assessoria corporativa e mercado de capitais no Brasil, criando barreiras significativas para entrantes."
         },
         {
           "name": "Governança",
           "score": 7.5,
-          "detail": "Listado no Nível 2 de governança da B3, com estrutura de parceria forte e alinhada ao desempenho de longo prazo, embora possua controle concentrado na família/sócios fundadores (BTG Pactual Holding)."
+          "detail": "Listado no Nível 2 da B3, com boa transparência, mas com estrutura de controle societário que exige monitoramento de riscos regulatórios."
         },
         {
           "name": "Valuation",
-          "score": 7.8,
-          "detail": "Negociando a um P/L forward de 8,92x e com upside potencial de 24,43% frente ao preço-alvo de consenso dos analistas (R$ 67,38). O P/VP de 3,23x reflete a alta qualidade e o prêmio histórico justificado pela superioridade do ROE."
+          "score": 8.0,
+          "detail": "P/L forward de 8,92x mostra-se descontado frente ao histórico de crescimento e rentabilidade, com upside atrativo em direção ao preço-alvo médio de R$ 67,38."
         }
       ],
       "greenFlags": [
-        "ROE consistentemente superior a 24%, evidenciando alta eficiência operacional.",
-        "Caixa total (R$ 511,41 bi) superior à dívida total (R$ 502,97 bi).",
-        "Forte diversificação de receitas com baixa dependência de uma única linha de negócio."
+        "ROE elevado de 24,36% mantido de forma consistente.",
+        "Margem líquida expressiva de 42,52% respaldada por receitas diversificadas.",
+        "P/L forward atrativo de 8,92x frente ao lucro projetado."
       ],
       "redFlags": [
-        "P/VP elevado (3,23x) em relação a bancos tradicionais de varejo.",
-        "Sensibilidade a oscilações macroeconômicas de juros e volatilidade nos mercados de capitais.",
-        "Dividend yield histórico relativamente baixo (2,62%), pois o banco retém capital para crescer."
+        "P/VP elevado em 3,23x reflete a alta precificação do prêmio de qualidade.",
+        "Dividend Yield de 2,62% relativamente baixo para investidores focados em renda passiva pura.",
+        "Alta complexidade no balanço patrimonial devido ao volume de operações de mercado."
       ],
-      "methodology": "A análise fundamentalista utiliza o modelo de avaliação por múltiplos projetados (P/L Forward), análise de fluxo de caixa, estrutura de capital e projeções de consenso de mercado compiladas pela plataforma, ajustadas pelo cenário macroeconômico brasileiro vigente.",
+      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado e múltiplos relativos (P/L e P/VP), cruzando dados de balanço, rentabilidade e consenso de mercado para ativos do IBOVESPA.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento prolongado da taxa Selic, estagnação dos mercados de capitais e compressão dos spreads de crédito.",
-          "price": 46.5,
-          "upside": -14.13,
-          "dy": 2.2,
-          "total": -11.93
+          "prem": "Aumento dos juros e compressão das margens de tesouraria e investment banking.",
+          "price": 45.0,
+          "upside": -16.9,
+          "dy": 2.0,
+          "total": -14.9
         },
         {
           "name": "Base",
-          "prem": "Manutenção do crescimento nas frentes de wealth management, retomada moderada do IB e estabilização macro.",
+          "prem": "Manutenção do ritmo de captação em wealth management e estabilidade macroeconômica.",
           "price": 67.38,
           "upside": 24.43,
           "dy": 2.62,
@@ -4351,39 +4345,39 @@
         },
         {
           "name": "Otimista",
-          "prem": "Corte de juros mais acelerado, forte atividade de M&A e IPOs na B3, expansão recorde das plataformas digitais.",
+          "prem": "Retomada forte do mercado de capitais brasileiro e expansão acelerada internacional.",
           "price": 78.5,
-          "upside": 44.97,
-          "dy": 3.0,
-          "total": 47.97
+          "upside": 45.0,
+          "dy": 3.2,
+          "total": 48.2
         }
       ],
       "bullTriggers": [
-        "Retomada vigorosa das operações de mercado de capitais (IPOs e M&As na B3).",
-        "Captação líquida recorde (inflows) nas divisões de Asset e Wealth Management.",
-        "Expansão bem-sucedida das frentes internacionais e de banking para PMEs."
+        "Recuperação expressiva das atividades de M&A e ofertas públicas na B3.",
+        "Crescimento contínuo e acelerado das divisões de Wealth & Asset Management.",
+        "Expansão internacional bem-sucedida em mercados latino-americanos."
       ],
       "bearTriggers": [
-        "Choque inflacionário e juros básicos (Selic) mais altos por mais tempo.",
-        "Aumento na inadimplência ou provisões (PDD) na carteira de crédito corporativo ou SME.",
-        "Eventuais mudanças regulatórias severas no setor financeiro e de investimentos."
+        "Manutenção da Selic em patamares contracionistas por período prolongado impactando o crédito.",
+        "Volatilidade extrema nos mercados globais afetando a mesa de tesouraria.",
+        "Mudanças regulatórias severas no setor financeiro."
       ],
-      "profile": "Investidores com perfil arrojado ou moderado que buscam exposição ao setor financeiro de maior crescimento e eficiência no Brasil, aceitando menor dividendo imediato em troca de forte valorização de capital (growth).",
+      "profile": "Empresa de serviços financeiros diversificados, com forte atuação em banco de investimento, asset management e wealth management.",
       "sim": {
         "lpa": 6.07,
         "lpaMin": 4.5,
         "lpaMax": 7.5,
         "pl": 8.92,
         "plMin": 7.0,
-        "plMax": 11.0,
+        "plMax": 12.0,
         "payout": 30,
         "margin": 43
       },
       "compareMetrics": {
-        "pl": "8.92x (Forward)",
-        "pvp": "3.24x",
-        "roe": "24.36%",
-        "dy": "2.62%"
+        "pl": "8,92x (Forward)",
+        "pvp": "3,23x",
+        "roe": "24,36%",
+        "dy": "2,62%"
       }
     },
     "ENGI11": {
@@ -4717,7 +4711,7 @@
     "ITSA4": {
       "ticker": "ITSA4",
       "name": "Itaúsa S.A.",
-      "sector": "Industrials",
+      "sector": "Conglomerados Financeiros",
       "governanceTag": "Nível 1",
       "database": "18/12/2026",
       "price": 12.68,
@@ -4726,29 +4720,25 @@
       "min52": 11.29,
       "max52": 16.63,
       "marketCap": "R$ 142,11 bi",
-      "overallScore": 8.2,
+      "overallScore": 8.5,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 11,50 - R$ 13,00",
+      "buyZone": "R$ 11,50 - R$ 12,80",
       "buyMin": 11.5,
-      "buyMax": 13.0,
+      "buyMax": 12.8,
       "buyStatus": "Na Zona de Compra",
       "targetPrice": 16.7,
       "baseUpside": 31.69,
       "baseDY": 2.77,
       "baseTotalReturn": 34.46,
       "stopPrice": "R$ 10,70",
-      "stopNote": "Stop técnico abaixo da mínima de 52 semanas considerando volatilidade recente.",
-      "summary": "A Itaúsa S.A. (ITSA4) consolida-se como uma holding de investimentos sólida com forte exposição ao Itaú Unibanco. Apresenta ROE atrativo de 18,93% e negocia a múltiplos de P/L atrativos abaixo de 8x, oferecendo um upside expressivo frente ao preço-alvo médio de analistas de R$ 16,70.",
+      "stopNote": "Stop loss técnico posicionado abaixo do suporte de 52 semanas, considerando volatilidade macro.",
+      "summary": "Itaúsa é uma holding de investimentos sólida, ancorada principalmente na participação majoritária do Itaú Unibanco, além de ativos de infraestrutura e consumo (como CCR e Alpargatas). Apresenta excelente rentabilidade, ROE de duplo dígito e negocia com desconto histórico sobre o valor patrimonial somado às suas investidas.",
       "multiples": [
         {
-          "label": "P/L (Trailing)",
+          "label": "P/L",
           "value": "7.50x"
-        },
-        {
-          "label": "P/L (Forward)",
-          "value": "6.84x"
         },
         {
           "label": "P/VP",
@@ -4769,77 +4759,73 @@
       ],
       "news": [
         {
-          "date": "Mon, 28 Sep 2026",
-          "text": "Agenda de dividendos: Copel (CPLE3), Itaúsa (ITSA4), Allos (ALOS3) e Alupar (ALUP11) remuneram o investidor nesta semana"
+          "date": "28/09/2026",
+          "text": "Agenda de dividendos: Copel (CPLE3), Itaúsa (ITSA4), Allos (ALOS3) e Alupar (ALUP11) remuneram o investidor nesta semana."
         },
         {
-          "date": "Tue, 24 Mar 2026",
-          "text": "Itaúsa (ITSA4) entra no ranking de ações mais negociadas da B3; veja lista"
+          "date": "24/03/2026",
+          "text": "Itaúsa (ITSA4) entra no ranking de ações mais negociadas da B3, atestando alta liquidez no mercado secundário."
         },
         {
-          "date": "Tue, 17 Mar 2026",
-          "text": "Itaúsa, Sabesp, Natura, Cury, PRIO, B3 e mais ações para acompanhar hoje"
-        },
-        {
-          "date": "Mon, 24 Aug 2026",
-          "text": "Agenda de Dividendos: Taesa (TAEE11), Itaú (ITUB4) e Itaúsa (ITSA4) remuneram o investidor nesta semana"
+          "date": "24/08/2026",
+          "text": "Agenda de Dividendos reforça o fluxo recorrente de proventos pagos aos acionistas da holding."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 8.0,
-          "detail": "Boa liquidez corrente de 2,49 e endividamento administrável na holding frente ao caixa de R$ 7,06 bilhões e dívida total de R$ 12,12 bilhões."
+          "detail": "A holding apresenta dívida total controlada de R$ 12,12 bi frente a uma posição de caixa de R$ 7,06 bi, com liquidez corrente de 2,49, demonstrando conforto na gestão do endividamento."
         },
         {
           "name": "Lucratividade",
-          "score": 8.5,
-          "detail": "Excelente ROE de 18,93% e margem líquida elevada decorrente do resultado via equivalência patrimonial de suas investidas."
+          "score": 9.0,
+          "detail": "Retorno sobre o Patrimônio Líquido (ROE) de 18,93% e lucro líquido robusto de R$ 18,91 bi, impulsionado pelo forte desempenho operacional do Itaú Unibanco."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 8.0,
-          "detail": "Histórico consistente de alocação em ativos defensivos e geradores de caixa, com pagamento recorrente de proventos."
+          "detail": "Histórico de alocação prudente de capital, focada em setores perenes com distribuição recorrente de dividendos e juros sobre o capital próprio."
         },
         {
           "name": "Vantagens (Moat)",
-          "score": 9.0,
-          "detail": "Amplo fosso competitivo devido à participação de controle no Itaú Unibanco e diversificação em setores essenciais como saneamento e energia."
+          "score": 9.5,
+          "detail": "Forte fosso competitivo derivado da dominância do Itaú Unibanco no setor financeiro brasileiro e portfólio diversificado em infraestrutura e bens de consumo."
         },
         {
           "name": "Governança",
           "score": 8.0,
-          "detail": "Empresa listada no Nível 1 da B3, com ampla liquidez e forte presença institucional no mercado acionário brasileiro."
+          "detail": "Empresa listada no Nível 1 da B3, com ampla liquidez nas negociações e elevado padrão de transparência corporativa e prestação de contas."
         },
         {
           "name": "Valuation",
-          "score": 8.5,
-          "detail": "Negociando a um P/L projetado de 6,84x e desconto relevante em relação ao valor intrínseco e preço-alvo médio de R$ 16,70."
+          "score": 8.0,
+          "detail": "Negociando a um P/L projetado atrativo de 6.84x e P/VP de 1.45x, oferecendo margem de segurança interessante frente ao preço-alvo médio de consenso de R$ 16,70."
         }
       ],
       "greenFlags": [
-        "ROE de 18,93% demonstrando alta eficiência na alocação de capital.",
-        "P/L Forward atrativo de 6,84x, abaixo da média histórica do mercado.",
-        "Liquidez robusta com entrada recente no top 10 de ações mais negociadas da B3.",
-        "Exposição indireta a empresas líderes de mercado via portfólio da holding."
+        "Exposição direta ao Itaú Unibanco, uma das instituições mais rentáveis da América Latina.",
+        "Estrutura de capital equilibrada com liquidez corrente superior a 2.0x.",
+        "Elevada liquidez das ações ordinárias e preferenciais na B3, integrando o topo do ranking de negociação."
       ],
       "redFlags": [
-        "Desconto de holding intrínseco que pode persistir no curto prazo.",
-        "Dividend Yield reportado de 2,77% em patamar pontual inferior à média histórica devido à retenção de resultados."
+        "Desconto histórico de holding (geralmente negociada com deságio em relação ao valor intrínseco dos ativos subjacentes).",
+        "Exposição a setores fora do core financeiro (ex: Alpargatas) que enfrentaram volatilidade operacional recente.",
+        "Sensibilidade a mudanças no cenário macroeconômico e tributário brasileiro."
       ],
-      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado, múltiplos relativos comparados aos pares do setor de holdings e avaliação qualitativa dos pilares de governança, moat e solidez financeira.",
+      "methodology": "Análise fundamentalista baseada no método value investing, combinando múltiplos de mercado, fluxo de caixa descontado implícito, qualidade de gestão e solidez do portfólio de participações.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento do custo de capital, desaceleração econômica e piora no resultado das investidas principais.",
-          "price": 11.5,
-          "upside": -9.31,
-          "dy": 2.2,
-          "total": -7.11
+          "prem": "Aumento da inadimplência sistêmica e deterioração do portfólio não-financeiro.",
+          "price": 11.0,
+          "upside": -13.25,
+          "dy": 2.5,
+          "total": -10.75
         },
         {
           "name": "Base",
-          "prem": "Manutenção das margens atuais, estabilidade macroeconômica e convergência para o preço-alvo de consenso.",
+          "prem": "Manutenção da rentabilidade do Itaú e alocação disciplinada de capital pela holding.",
           "price": 16.7,
           "upside": 31.69,
           "dy": 2.77,
@@ -4847,24 +4833,24 @@
         },
         {
           "name": "Otimista",
-          "prem": "Redução da taxa Selic, forte expansão do crédito e repatriação de capital para a bolsa brasileira.",
-          "price": 19.0,
-          "upside": 49.84,
-          "dy": 3.5,
-          "total": 53.34
+          "prem": "Fechamento do desconto de holding e forte recuperação dos ativos de infraestrutura e consumo.",
+          "price": 19.5,
+          "upside": 53.79,
+          "dy": 3.2,
+          "total": 56.99
         }
       ],
       "bullTriggers": [
-        "Queda mais rápida que o esperado da taxa Selic, beneficiando o mercado de capitais.",
-        "Surpreendente melhora na distribuição de dividendos extraordinários pelas investidas.",
-        "Redução do desconto histórico de holding na B3."
+        "Resultados acima das expectativas reportados pelo Itaú Unibanco.",
+        "Redução do deságio (discount-to-NAV) da holding no mercado.",
+        "Ciclo de valorização dos ativos de infraestrutura da carteira."
       ],
       "bearTriggers": [
-        "Aumento da carga tributária sobre lucros e dividendos de holdings.",
-        "Deterioração da qualidade de crédito no setor bancário brasileiro.",
-        "Cenário macroeconômico global adverso gerando fuga de capital estrangeiro."
+        "Elevação abrupta e prolongada da Selic ou inadimplência corporativa/varejo.",
+        "Mudanças regulatórias desfavoráveis ao setor financeiro ou tributação de dividendos.",
+        "Desempenho fraco crônico de subsidiárias fora do setor financeiro."
       ],
-      "profile": "Investidor focado em valor, crescimento de longo prazo e construção de patrimônio com foco em empresas consolidadas do setor financeiro e industrial.",
+      "profile": "Investidor de Longo Prazo / Renda (Dividendos e Valorização Patrimonial)",
       "sim": {
         "lpa": 1.69,
         "lpaMin": 1.4,
@@ -9154,45 +9140,37 @@
       "min52": 23.17,
       "max52": 35.32,
       "marketCap": "R$ 97,58 bi",
-      "overallScore": 8.1,
+      "overallScore": 8.2,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 24,50 - R$ 28,00",
-      "buyMin": 24.5,
+      "buyZone": "R$ 24,00 a R$ 28,00",
+      "buyMin": 24.0,
       "buyMax": 28.0,
-      "buyStatus": "Na zona de acumulação",
+      "buyStatus": "Na Zona de Compra",
       "targetPrice": 34.73,
       "baseUpside": 25.5,
       "baseDY": 5.22,
       "baseTotalReturn": 30.72,
-      "stopPrice": "R$ 22,80",
-      "stopNote": "Stop técnico abaixo da mínima de 52 semanas, considerando volatilidade regulatória.",
-      "summary": "A Sabesp (SBSP3) consolida sua nova fase pós-privatização com forte geração de caixa, margem EBITDA de 38,74% e ROE de 16,3%. Negociando a um P/L forward de 11,3x e com upside atrativo em direção ao preço-alvo médio de R$ 34,73, a empresa apresenta perfil equilibrado para investidores de longo prazo focados em infraestrutura regulada.",
+      "stopPrice": "R$ 21,50",
+      "stopNote": "Stop técnico posicionado abaixo da mínima de 52 semanas, considerando volatilidade regulatória.",
+      "summary": "A Sabesp (SBSP3) destaca-se após a sua privatização e transição para o Novo Mercado, apresentando margens operacionais robustas, sólidos retornos sobre o patrimônio e forte poder de precificação em seu setor regulado.",
       "multiples": [
         {
-          "label": "P/L (Trailing)",
-          "value": "12,87x"
-        },
-        {
-          "label": "P/L (Forward)",
-          "value": "11,30x"
+          "label": "P/L",
+          "value": "12.87x"
         },
         {
           "label": "P/VP",
-          "value": "2,08x"
+          "value": "2.08x"
         },
         {
           "label": "EV/EBITDA",
-          "value": "8,34x"
+          "value": "8.34x"
         },
         {
           "label": "Dividend Yield",
-          "value": "5,22%"
-        },
-        {
-          "label": "ROE",
-          "value": "16,30%"
+          "value": "5.22%"
         }
       ],
       "news": [
@@ -9205,65 +9183,65 @@
           "text": "Quase US$ 1 bilhão em JCP: confira os detalhes dos proventos da B3 (B3SA3) - Seu Dinheiro"
         },
         {
-          "date": "18/12/2026",
-          "text": "Petrobras (PETR4) reina na Bolsa; veja as 10 ações mais negociadas da B3 - Suno"
+          "date": "16/12/2026",
+          "text": "‘Nova Raízen’ estreia na B3: o que muda para quem tem ações, debêntures e CRAs - InvestNews"
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 7.5,
-          "detail": "Dívida total de R$ 46,44 bi frente a caixa de R$ 9,18 bi. Liquidez corrente em 1,22x demonstra capacidade adequada de honrar compromissos de curto prazo em ambiente de juros elevados."
+          "detail": "Dívida total de R$ 46,44 bi frente a uma posição de caixa de R$ 9,18 bi. Liquidez corrente em 1,22x, demonstrando capacidade adequada de atendimento às obrigações de curto prazo."
         },
         {
           "name": "Lucratividade",
           "score": 8.5,
-          "detail": "Excelente margem EBITDA de 38,74% e margem líquida de 17,47%. O ROE de 16,30% reflete eficiências operacionais capturadas após a transição para o capital privado."
+          "detail": "ROE de 16,3% e ROA de 8,08%. Margem líquida de 17,47% e margem EBITDA expressiva de 38,74%, com receita líquida de R$ 41,59 bi e lucro líquido de R$ 7,27 bi."
         },
         {
           "name": "Alocação & CAPEX",
           "score": 8.0,
-          "detail": "Payout de 32,5% equilibrado com a necessidade de investimentos massivos em universalização do saneamento no estado de São Paulo."
+          "detail": "Payout de 32,5% e Dividend Yield de 5,22%, equilibrando a remuneração ao acionista com o forte volume de investimentos exigidos pelo marco legal do saneamento."
         },
         {
           "name": "Vantagens (Moat)",
-          "score": 9.5,
-          "detail": "Monopólio natural regulado na prestação de serviços de saneamento básico para dezenas de milhões de habitantes, com barreiras de entrada intransponíveis."
+          "score": 9.0,
+          "detail": "Monopólio natural regulado no fornecimento de água e coleta de esgoto no estado de São Paulo, conferindo barreiras de entrada intransponíveis e forte poder de precificação."
         },
         {
           "name": "Governança",
-          "score": 8.0,
-          "detail": "Listada no Novo Mercado da B3, garantindo o mais alto padrão de transparência e equidade para os acionistas minoritários após o processo de desestatização."
+          "score": 8.5,
+          "detail": "Listada no Novo Mercado da B3, com governança corporativa aprimorada após o processo de desestatização e pulverização acionária."
         },
         {
           "name": "Valuation",
           "score": 7.5,
-          "detail": "Negociando a um EV/EBITDA de 8,34x e P/L forward de 11,30x, apresentando desconto em relação ao potencial de entrega de valor via universalização."
+          "detail": "Negociando a um P/L forward de 11,30x e EV/EBITDA de 8,34x, com upside atrativo rumo ao preço-alvo médio de consenso de R$ 34,73."
         }
       ],
       "greenFlags": [
-        "Forte poder de precificação e proteção contra inflação via contratos regulados",
-        "Margem EBITDA robusta acima de 38%",
-        "Governança corporativa de nível máximo (Novo Mercado)",
-        "Demanda inelástica por serviços de água e esgoto"
+        "Margem EBITDA robusta de 38,74%",
+        "Elevado poder de monopólio natural regulado",
+        "Transição bem-sucedida para o Novo Mercado",
+        "Geração de caixa sólida com lucro líquido de R$ 7,27 bi"
       ],
       "redFlags": [
-        "Alavancagem financeira requer monitoramento constante devido ao alto volume de CAPEX",
-        "Riscos inerentes a eventuais revisões tarifárias e ingerência regulatória"
+        "Alavancagem requer monitoramento constante devido ao CAPEX intensivo",
+        "Risco regulatório inerente a concessões de serviços públicos"
       ],
-      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado e múltiplos relativos comparados ao setor de utilities, considerando o cenário macroeconômico atual com Selic a 13,75% a.a.",
+      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado, múltiplos relativos de mercado (P/L e EV/EBITDA) e avaliação dos pilares qualitativos e quantitativos.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Atrasos no plano de universalização, aperto regulatório severo e manutenção de juros reais elevados por mais tempo.",
-          "price": 23.5,
-          "upside": -15.07,
+          "prem": "Aperto regulatório severo e atrasos na execução do plano de investimentos.",
+          "price": 24.0,
+          "upside": -13.26,
           "dy": 4.5,
-          "total": -10.57
+          "total": -8.76
         },
         {
           "name": "Base",
-          "prem": "Execução bem-sucedida dos investimentos previstos, manutenção de margens operacionais sólidas e cumprimento do target médio de mercado.",
+          "prem": "Manutenção das margens operacionais, cumprimento do cronograma de universalização e estabilidade macroeconômica.",
           "price": 34.73,
           "upside": 25.5,
           "dy": 5.22,
@@ -9271,39 +9249,39 @@
         },
         {
           "name": "Otimista",
-          "prem": "Ganhos de eficiência acima do esperado, queda mais rápida da Selic e expansão de múltiplos com prêmio de privatização.",
-          "price": 41.5,
-          "upside": 49.98,
+          "prem": "Ganhos de eficiência acima do esperado pós-privatização e queda mais acentuada da taxa de juros.",
+          "price": 40.0,
+          "upside": 44.56,
           "dy": 6.0,
-          "total": 55.98
+          "total": 50.56
         }
       ],
       "bullTriggers": [
-        "Aceleração nos ganhos de eficiência operacional pós-privatização",
-        "Ciclo de queda da taxa Selic barateando o custo da dívida",
-        "Antecipação de metas de universalização com reajustes tarifários favoráveis"
+        "Ganhos de eficiência operacional acelerados após a privatização",
+        "Queda da curva de juros no Brasil (Selic)",
+        "Antecipação de metas de universalização do saneamento"
       ],
       "bearTriggers": [
-        "Aumento inesperado da inflação pressionando os custos operacionais e da dívida",
-        "Intervenção regulatória em tarifas ou restrições políticas estaduais",
-        "Problemas de execução em grandes frentes de obras de saneamento"
+        "Intervenção regulatória em tarifas",
+        "Aumento expressivo no custo da dívida",
+        "Atrasos em grandes obras de infraestrutura"
       ],
-      "profile": "Empresa de serviços de utilidade pública (saneamento básico), ideal para investidores que buscam estabilidade, fluxo de caixa previsível e proteção inflacionária com potencial de valorização de capital.",
+      "profile": "Empresa do setor de utilidades públicas focada em serviços de saneamento básico, operando em regime de concessão regulada.",
       "sim": {
         "lpa": 2.15,
         "lpaMin": 1.8,
-        "lpaMax": 2.8,
+        "lpaMax": 2.6,
         "pl": 12.87,
         "plMin": 10.0,
-        "plMax": 16.0,
-        "payout": 33,
+        "plMax": 15.0,
+        "payout": 32,
         "margin": 17
       },
       "compareMetrics": {
-        "pl": "12,87x",
-        "pvp": "2,08x",
-        "roe": "16,30%",
-        "dy": "5,22%"
+        "pl": "12.87x",
+        "pvp": "2.08x",
+        "roe": "16.3%",
+        "dy": "5.22%"
       }
     },
     "UGPA3": {
@@ -12537,7 +12515,7 @@
       "min52": 28.99,
       "max52": 43.47,
       "marketCap": "R$ 112,80 bi",
-      "overallScore": 7.8,
+      "overallScore": 8.2,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
@@ -12550,12 +12528,16 @@
       "baseDY": 6.98,
       "baseTotalReturn": 15.22,
       "stopPrice": "R$ 28,50",
-      "stopNote": "Abaixo da mínima de 52 semanas e suporte técnico de médio prazo.",
-      "summary": "A Telefônica Brasil (VIVT3) apresenta fundamentos sólidos, destacando-se pela liderança no mercado de telefonia móvel pós-pago, forte geração de caixa operacional e margem EBITDA robusta de 32,83%. O lucro líquido apresentou aceleração recente, impulsionando a distribuição de proventos via dividendos e reduções de capital. Embora a liquidez corrente esteja ligeiramente abaixo de 1 (0,94), o endividamento líquido controlado e a baixa volatilidade (beta de 0,17) tornam o ativo defensivo e atrativo para o cenário macroeconômico atual com Selic em 13,75%.",
+      "stopNote": "Abaixo da mínima das últimas 52 semanas e suporte técnico de médio prazo.",
+      "summary": "A Telefônica Brasil (VIVT3) apresenta fundamentos sólidos, marcada por margens operacionais robustas, forte geração de caixa e flexibilidade na remuneração aos acionistas através de dividendos e reduções de capital. Negociando a um EV/EBITDA atrativo de 6,15x e com projeções de expansão do lucro por ação, a companhia consolida sua posição defensiva no setor de telecomunicações no Brasil.",
       "multiples": [
         {
-          "label": "P/L",
+          "label": "P/L (Trailing)",
           "value": "15,76x"
+        },
+        {
+          "label": "P/L (Forward)",
+          "value": "11,63x"
         },
         {
           "label": "P/VP",
@@ -12566,98 +12548,86 @@
           "value": "6,15x"
         },
         {
-          "label": "Div. Yield",
+          "label": "Dividend Yield",
           "value": "6,98%"
         },
         {
           "label": "ROE",
           "value": "10,61%"
-        },
-        {
-          "label": "Margem Líquida",
-          "value": "11,40%"
         }
       ],
       "news": [
         {
           "date": "15/12/2026",
-          "text": "Momento B3: Bradsaúde, Tim, Telefônica Brasil, Raízen e os principais destaques desta terça-feira - ADVFN"
+          "text": "Momento B3: Destaques de mercado envolvendo o setor de telecomunicações e Telefônica Brasil."
         },
         {
           "date": "01/12/2026",
-          "text": "Ibovespa de cara nova em 2027: veja as duas ações que podem entrar no principal índice da bolsa brasileira - Seu Dinheiro"
+          "text": "Ibovespa de cara nova em 2027: movimentações e análises sobre o principal índice da bolsa brasileira."
         },
         {
           "date": "11/11/2026",
-          "text": "Na Vivo, salto de 30% no lucro puxa rali na B3 - NeoFeed"
-        },
-        {
-          "date": "14/09/2026",
-          "text": "Ventos contrários pesam sobre ações das teles na B3 - Valor Econômico"
+          "text": "Na Vivo, salto de 30% no lucro puxa rali expressivo nas negociações da B3."
         },
         {
           "date": "15/05/2026",
-          "text": "Gigante da B3 decide reduzir capital e vai devolver R$ 1,25 por ação - Investidor10"
-        },
-        {
-          "date": "13/04/2026",
-          "text": "Dividendos da semana: B3, IRB, Renner, Telefônica e outras pagam proventos - EuQueroInvestir"
+          "text": "Gigante da B3 decide reduzir capital e vai devolver R$ 1,25 por ação aos acionistas."
         }
       ],
       "pillars": [
         {
           "name": "Saúde Financeira",
           "score": 7.5,
-          "detail": "Dívida total de R$ 21,14 bi e caixa de R$ 7,09 bi geram uma alavancagem confortável. A liquidez corrente de 0,94 exige monitoramento de curto prazo, mas é mitigada pela forte previsibilidade de fluxo de caixa."
+          "detail": "A dívida total de R$ 21,14 bi frente a uma posição de caixa de R$ 7,09 bi mantém a alavancagem em patamares controlados. A liquidez corrente de 0,94 indica atenção ao capital de giro, mitigada pela forte previsibilidade de receitas da operação."
         },
         {
           "name": "Lucratividade",
-          "score": 8.0,
-          "detail": "Margem EBITDA expressiva de 32,83% e margem líquida de 11,40%. O ROE de 10,61% reflete o ganho de eficiência operacional e o recente salto de 30% no lucro líquido reportado no trimestre."
+          "score": 8.5,
+          "detail": "Margem EBITDA expressiva de 32,83% e margem líquida de 11,40%. O lucro líquido consolidado de R$ 7,17 bi reflete a eficiência operacional e o forte desempenho na base de pós-pago e fibra."
         },
         {
           "name": "Alocação & CAPEX",
-          "score": 8.5,
-          "detail": "Histórico consistente de remuneração ao acionista via dividendos e restituição de capital (ex: R$ 1,25 por ação), com payout superior a 100% (113,54%), evidenciando foco na eficiência de capital."
+          "score": 8.0,
+          "detail": "Histórico consistente de retorno de capital aos acionistas, combinando dividendos atrativos (DY de 6,98%) e operações complementares de redução de capital, com payout superior a 100% no período analisado."
         },
         {
           "name": "Vantagens (Moat)",
           "score": 9.0,
-          "detail": "Liderança destacada no segmento móvel pós-pago brasileiro, infraestrutura de rede de fibra ótica de abrangência nacional e barreiras de entrada elevadas no setor de telecomunicações."
+          "detail": "Liderança consolidada no segmento de telefonia móvel pós-paga no Brasil, com alta barreira de entrada devido à infraestrutura de rede móvel (4G/5G) e expansão da rede de fibra óptica FTTH."
         },
         {
           "name": "Governança",
           "score": 9.0,
-          "detail": "Empresa listada no segmento do Novo Mercado da B3, o mais alto padrão de governança corporativa, garantindo tag along de 100% e transparência aos acionistas minoritários."
+          "detail": "Companhia listada no segmento do Novo Mercado da B3, garantindo o mais alto padrão de governança corporativa, transparência e tag along de 100% para os acionistas ordinários."
         },
         {
           "name": "Valuation",
-          "score": 6.5,
-          "detail": "Negociando a um EV/EBITDA de 6,15x e P/L projetado (forward) de 11,63x, a ação está em patamar justo, oferecendo um dividend yield atrativo de quase 7% ao ano."
+          "score": 8.0,
+          "detail": "Negociando a um EV/EBITDA de 6,15x e P/L forward de 11,63x, os múltiplos encontram-se atrativos frente ao histórico e à capacidade de geração de fluxo de caixa livre da empresa."
         }
       ],
       "greenFlags": [
-        "Liderança consolidada no segmento pós-pago de telefonia móvel.",
-        "Elevado padrão de governança corporativa (Novo Mercado).",
-        "Forte histórico de remuneração ao acionista com payout elevado e restituição de capital."
+        "Forte geração de caixa operacional permitindo proventos consistentes.",
+        "Liderança de mercado no segmento de maior valor agregado (pós-pago).",
+        "Governança corporativa de excelência (Novo Mercado)."
       ],
       "redFlags": [
-        "Liquidez corrente de 0,94 abaixo do ideal de 1,0.",
-        "Intensa intensidade de CAPEX e concorrência contínua no setor de banda larga e móvel."
+        "Liquidez corrente abaixo de 1,0 (0,94), exigindo monitoramento rigoroso do capital de giro de curto prazo.",
+        "Intensa intensidade de CAPEX regulatório e tecnológico para manutenção de infraestrutura."
       ],
-      "methodology": "Análise fundamentalista baseada nos relatórios financeiros divulgados pela companhia, múltiplos de mercado atuais, cenários macroeconômicos projetados e consenso de analistas de mercado (Brapi/Bloomberg).",
+      "methodology": "Análise fundamentalista baseada no modelo de fluxo de caixa descontado, avaliação relativa por múltiplos (P/L e EV/EBITDA) e verificação dos 6 pilares estratégicos do IBOV Radar.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento da pressão concorrencial em banda larga, inflação persistente elevando custos e restrição de margens.",
+          "prem": "Aumento da pressão inflacionária elevando custos operacionais e desaceleração do consumo de dados.",
           "price": 31.0,
           "upside": -12.18,
-          "dy": 6.0,
-          "total": -6.18
+          "dy": 6.5,
+          "total": -5.68
         },
         {
           "name": "Base",
-          "prem": "Manutenção da liderança no pós-pago, entrega das sinergias operacionais e continuidade dos pagamentos de proventos.",
+          "prem": "Manutenção das margens atuais, estabilidade regulatória e captura de sinergias na expansão de fibra e 5G.",
           "price": 38.21,
           "upside": 8.24,
           "dy": 6.98,
@@ -12665,32 +12635,32 @@
         },
         {
           "name": "Otimista",
-          "prem": "Aceleração expressiva no lucro líquido, expansão de margens e queda mais rápida da taxa de juros beneficiando múltiplos.",
-          "price": 43.0,
-          "upside": 21.81,
+          "prem": "Queda mais acentuada da taxa Selic barateando o custo de capital e forte expansão do lucro líquido por ação.",
+          "price": 43.5,
+          "upside": 23.23,
           "dy": 7.5,
-          "total": 29.31
+          "total": 30.73
         }
       ],
       "bullTriggers": [
-        "Aceleração contínua do lucro líquido e expansão da base de clientes pós-pago.",
-        "Redução mais rápida da taxa Selic, tornando o Dividend Yield da companhia ainda mais atrativo frente à renda fixa.",
-        "Anúncio de novos programas de recompra de ações ou reduções de capital."
+        "Redução mais rápida que o esperado na taxa de juros básica (Selic).",
+        "Aceleração no crescimento da receita média por usuário (ARPU) no pós-pago e FTTH.",
+        "Novas iniciativas de otimização de estrutura de capital e restituição de valor."
       ],
       "bearTriggers": [
-        "Elevação inesperada da inflação e dos custos operacionais de rede e pessoal.",
-        "Agressividade de preços por concorrentes no mercado de telefonia e fibra.",
-        "Mudanças regulatórias desfavoráveis pelo setor de telecomunicações."
+        "Elevação imprevista da carga tributária sobre o setor de telecomunicações.",
+        "Agressividade excessiva na guerra de preços entre as principais operadoras concorrentes.",
+        "Aumento do custo da dívida atrelado a oscilações macroeconômicas adversas."
       ],
-      "profile": "Perfil Defensivo / Renda",
+      "profile": "Perfil Defensivo / Renda com Potencial de Valorização. Ideal para investidores que buscam exposição ao setor de serviços de comunicação com foco em geração de dividendos e estabilidade.",
       "sim": {
         "lpa": 2.24,
-        "lpaMin": 1.8,
-        "lpaMax": 3.03,
+        "lpaMin": 2.0,
+        "lpaMax": 3.5,
         "pl": 15.76,
-        "plMin": 11.0,
+        "plMin": 10.0,
         "plMax": 18.0,
-        "payout": 114,
+        "payout": 113,
         "margin": 11
       },
       "compareMetrics": {
@@ -26741,13 +26711,13 @@
       "reportDate": "2026-10-01"
     }
   },
-  "updated_at_brt": "20/12/2026 às 14h31 (BRT)",
+  "updated_at_brt": "20/12/2026 às 15h13 (BRT)",
   "schedule": "Diária, a cada hora, das 10h37 às 18h37 (BRT)",
   "last_run": {
     "preset": "top15",
-    "started_at_brt": "20/12/2026 às 14h28 (BRT)",
+    "started_at_brt": "20/12/2026 às 15h10 (BRT)",
     "tickers_requested": 15,
-    "finished_at_brt": "20/12/2026 às 14h31 (BRT)",
+    "finished_at_brt": "20/12/2026 às 15h13 (BRT)",
     "stocks_total": 76,
     "fiis_total": 97,
     "successes": 15
