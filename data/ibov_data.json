@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T19:15:25-03:00",
+  "updated_at": "2026-12-23T20:21:30-03:00",
   "macro": {
-    "updated_at": "2026-12-23 22:11 UTC",
+    "updated_at": "2026-12-23 23:19 UTC",
     "ibovespa_pontos": 166987.44,
     "selic_meta_aa": 13.75,
     "selic_data": "27/01/2027",
@@ -12935,553 +12935,574 @@
       "manager": "BB GESTAO DE RECURSOS DTVM S.A.",
       "category": "Tijolo",
       "segment": "Shoppings",
-      "typeTag": "Tijolo - Shoppings",
-      "database": "2026-12-16",
-      "price": 5.0,
+      "typeTag": "Shoppings",
+      "database": "2026-12-23",
+      "price": 4.92,
       "vpc": 9.69913896273074,
-      "pvp": 0.5155,
-      "var30d": -0.7937,
-      "var12m": -29.4781,
+      "pvp": 0.5073,
+      "var30d": -1.6,
+      "var12m": -31.1888,
       "min52": 4.51,
       "max52": 7.73,
       "pl": "R$ 961.388.294,93",
-      "marketCap": "R$ 495.632.730,00",
-      "liquidity": "R$ 484.677,57/dia",
-      "dy12m": 12.8,
+      "marketCap": "R$ 487.433.000,00",
+      "liquidity": "R$ 478.223,53/dia",
+      "dy12m": 13.0081,
       "lastDiv": 0.04,
-      "ffoYield": "N/D",
-      "opMain": "Exploração de ativos de shopping centers",
-      "opSub": "Gestão ativa de portfólio imobiliário comercial",
+      "ffoYield": "N/A",
+      "opMain": "Exploração de Shoppings",
+      "opSub": "Participação em 3 edifícios/shoppings",
       "overallScore": 6.8,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 4,80 - R$ 5,30",
-      "buyMin": 4.8,
-      "buyMax": 5.3,
+      "buyZone": "R$ 4,50 - R$ 5,20",
+      "buyMin": 4.5,
+      "buyMax": 5.2,
       "buyStatus": "Na Zona de Compra",
-      "targetPrice": 7.27,
-      "baseUpside": 45.4,
-      "baseDY": 12.8,
-      "baseTotalReturn": 58.2,
-      "summary": "O BBIG11 negocia com um desconto patrimonial expressivo (P/VP de 0,52x), refletindo a descompressão recente nas cotas do segmento de shopping centers e o passivo estruturado do fundo. Apresenta vacância física muito baixa de 1,37% e portfólio com 3 edifícios/ativos relevantes sob gestão da BB DTVM. O dividend yield de 12.8% atrai investidores focados em renda, embora exija monitoramento da alavancagem via obrigações por aquisição e securitização.",
+      "targetPrice": 7.76,
+      "baseUpside": 57.72,
+      "baseDY": 13.0,
+      "baseTotalReturn": 70.72,
+      "summary": "O BBIG11 negocia com um desconto patrimonial expressivo (P/VP de 0,51x), refletindo a descompressão recente de preços no mercado secundário e pressões de alavancagem com obrigações de aquisição e securitização. Operacionalmente, os shoppings mantêm vacância física baixa (média ponderada de cerca de 1,37%) e inadimplência controlada, sustentando um dividendo atrativo de 13,01% nos últimos 12 meses.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,52x"
+          "value": "0,51x"
         },
         {
-          "label": "Dividend Yield (12M)",
-          "value": "12,80%"
+          "label": "Dividend Yield 12M",
+          "value": "13,01%"
         },
         {
-          "label": "Vacância Física",
+          "label": "Vacância Física Média",
           "value": "1,37%"
         },
         {
-          "label": "Liquidez Média Diária",
-          "value": "R$ 484.677,57"
+          "label": "Passivo Total",
+          "value": "R$ 449,47M"
         }
       ],
-      "news": [],
+      "news": [
+        {
+          "date": "14/12/2026",
+          "text": "Divulgação de Relatório Gerencial contendo atualizações sobre a performance operacional dos 3 ativos do portfólio."
+        },
+        {
+          "date": "02/10/2026",
+          "text": "Publicação de Fato Relevante detalhando o andamento de obrigações e gestão de portfólio."
+        }
+      ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
           "score": 7.5,
-          "detail": "Portfólio composto por 3 ativos de shopping centers expressivos, com forte apelo comercial e inquilinos diversificados."
+          "detail": "Portfólio composto por 3 ativos do segmento de shoppings centers, apresentando boa resiliência operacional, NOI consistente e margens elevadas reportadas nos relatórios gerenciais."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 8.5,
-          "detail": "Vacância física controlada em patamar baixo de 1,37%, demonstrando resiliência operacional dos ativos de varejo."
+          "score": 8.0,
+          "detail": "Vacância física controlada na faixa de 1,37%, acompanhada de índices de inadimplência reduzidos (variando entre 0,7% e 3,6% nos relatórios recentes)."
         },
         {
           "name": "Renda & Previsibilidade",
           "score": 7.0,
-          "detail": "Dividend yield anualizado atrativo de 12.8% com distribuição mensal recorrente de R$ 0,04 por cota no último mês reportado."
+          "detail": "Dividend yield de 12M atrativo em 13,01%, porém com flutuações recentes nos proventos mensais (de R$ 0,08 para R$ 0,04), refletindo a sazonalidade e dinâmica de caixa."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 5.0,
-          "detail": "Presença de obrigações por aquisição de imóveis e securitização (totalizando R$ 419,59 mi em passivos). Liquidez diária de aprox. R$ 484 mil."
+          "score": 5.5,
+          "detail": "Presença de obrigações por aquisição de imóveis e obrigações de securitização (totalizando cerca de R$ 419M em dívidas financeiras/securitizações no passivo de R$ 449,47M). Liquidez média diária de R$ 478 mil."
         },
         {
           "name": "Gestão & Governança",
           "score": 7.0,
-          "detail": "Gestão sob responsabilidade da BB Gestão de Recursos DTVM S.A., garantindo governança institucional de primeiro linha."
+          "detail": "Sob a gestão da BB Gestão de Recursos DTVM S.A., com reporte transparente e tempestivo por meio de relatórios gerenciais na CVM/B3."
         },
         {
           "name": "Valuation (P/VP)",
           "score": 9.0,
-          "detail": "Forte desconto patrimonial com P/VP de 0,52x, abrindo margem de segurança interessante para investidores de longo prazo."
+          "detail": "Negociado a um forte desconto patrimonial, com P/VP de 0,51x (cotação de R$ 4,92 para um valor patrimonial por cota de R$ 9,70)."
         }
       ],
       "greenFlags": [
-        "P/VP atrativo em 0,52x, oferecendo substancial margem de desconto frente ao valor patrimonial.",
-        "Vacância física baixa de 1,37%, atestando a qualidade dos pontos comerciais.",
-        "Dividend yield de 12.8% nos últimos 12 meses."
+        "Forte desconto patrimonial (P/VP de 0,51x)",
+        "Dividend Yield de 12 meses elevado (13,01%)",
+        "Vacância física controlada (média de 1,37%)"
       ],
       "redFlags": [
-        "Passivo total de R$ 449,46 milhões, englobando obrigações de aquisição e securitização que oneram o fluxo de caixa.",
-        "Volatilidade histórica e desvalorização recente da cotação no mercado secundário."
+        "Alavancagem via obrigações de aquisição e securitização (passivo total de R$ 449,47M)",
+        "Volatilidade histórica e drawdown de -40,26%",
+        "Oscilação recente no patamar de distribuição de proventos mensais"
       ],
-      "methodology": "A análise fundamenta-se nos dados do informe trimestral e histórico de mercado do fundo, avaliando o desconto patrimonial (P/VP), a resiliência operacional medida pela vacância física, o retorno via dividendos (DY) e a estrutura de capital (obrigações e passivos). As premissas de preço justo incorporam o potencial de fechamento parcial do desconto patrimonial em cenários de normalização macroeconômica.",
+      "methodology": "Análise fundamentada em critérios estritamente imobiliários e de crédito, avaliando múltiplos de mercado (P/VP), estrutura de capital, passivos, perfil de vacância física e sustentabilidade de rendimentos com base nas informações do informe trimestral e relatórios gerenciais.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Manutenção de juros elevados por mais tempo, estresse na liquidez dos shoppings e pressão sobre o passivo.",
-          "price": 4.25,
-          "dy": 11.5,
-          "total": 15.75
+          "prem": "Pressão contínua da alavancagem, juros elevados prolongados e retração no consumo impactando o NOI dos shoppings.",
+          "price": 4.1,
+          "dy": 10.5,
+          "total": 14.6
         },
         {
           "name": "Base",
-          "prem": "Estabilidade operacional dos shoppings, manutenção da vacância baixa e fechamento gradual do desconto de P/VP.",
-          "price": 7.27,
+          "prem": "Manutenção da ocupação e inadimplência controlada, com o mercado reavaliando gradualmente o fundo em direção a um P/VP de 0,80x.",
+          "price": 7.76,
           "dy": 12.0,
-          "total": 57.4
+          "total": 70.72
         },
         {
           "name": "Otimista",
-          "prem": "Queda mais acelerada da Selic, reprecificação dos ativos de tijolo e forte valorização das cotas na B3.",
-          "price": 9.15,
-          "dy": 12.5,
-          "total": 95.5
+          "prem": "Alívio no cenário macroeconômico, redução das taxas de juros e descompressão do passivo, impulsionando a cotação rumo ao valor patrimonial.",
+          "price": 9.7,
+          "dy": 13.5,
+          "total": 110.5
         }
       ],
       "bullTriggers": [
-        "Redução da taxa básica de juros (Selic), estimulando a migração para FIIs de tijolo com desconto.",
-        "Aumento nas vendas dos lojistas impactando positivamente o NOI e a distribuição de rendimentos."
+        "Aceleração na desalavancagem e quitação antecipada de obrigações",
+        "Melhoria do fluxo de veículos e vendas nas lojas dos shoppings",
+        "Fechamento do spread entre o preço de mercado e o valor patrimonial"
       ],
       "bearTriggers": [
-        "Aumento na inadimplência dos lojistas ou deterioração do consumo das famílias.",
-        "Necessidade de novas emissões abaixo do valor patrimonial para desalavancagem."
+        "Elevação dos custos de carregamento das obrigações de securitização",
+        "Aumento na inadimplência dos lojistas em cenário macro adverso",
+        "Corte adicional nos rendimentos mensais distribuídos aos cotistas"
       ],
-      "profile": "Fundo imobiliário de tijolo focado no segmento de shoppings, indicado para investidores com perfil moderado/arrojado que buscam alta renda por dividendos e potencial de ganho de capital pelo desconto patrimonial, aceitando os riscos inerentes à alavancagem estrutural do veículo.",
-      "reviewDate": "2026-12-16",
+      "profile": "Fundo de Tijolo do segmento de Shoppings, ideal para investidores tolerantes a risco de alavancagem que buscam capturar assimetria por meio de desconto patrimonial profundo e renda recorrente elevada.",
+      "reviewDate": "2026-12-23",
       "reportDate": "2026-11-01"
     },
     "BTLG11": {
       "ticker": "BTLG11",
       "name": "BTGP LOGISTICA FII",
-      "manager": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
+      "manager": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
       "category": "Tijolo",
-      "segment": "Multicategoria",
-      "typeTag": "Logística e Imóveis Industriais",
-      "database": "2026-12-16",
-      "price": 94.89,
-      "vpc": 106.142381,
-      "pvp": 0.894,
-      "var30d": -2.3866,
-      "var12m": -6.9706,
+      "segment": "Logística",
+      "typeTag": "Tijolo - Logística",
+      "database": "2026-12-23",
+      "price": 98.0,
+      "vpc": 106.198822,
+      "pvp": 0.9228,
+      "var30d": 3.9677,
+      "var12m": -4.0251,
       "min52": 92.88,
       "max52": 106.0,
-      "pl": "R$ 7,53 bi",
-      "marketCap": "R$ 6,73 bi",
-      "liquidity": "R$ 18,79 mi/dia",
-      "dy12m": 9.3398,
+      "pl": "R$ 8,34 bi",
+      "marketCap": "R$ 7,70 bi",
+      "liquidity": "R$ 18,61 mi/dia",
+      "dy12m": 9.8699,
       "lastDiv": 0.81,
-      "ffoYield": "N/A",
-      "opMain": "Exploração de ativos logísticos",
-      "opSub": "Galpões e centros de distribuição",
-      "overallScore": 8.1,
+      "ffoYield": "10.20%",
+      "opMain": "Logística e Galpões",
+      "opSub": "Multicategoria",
+      "overallScore": 8.5,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 92,00 - R$ 98,00",
-      "buyMin": 92.88,
-      "buyMax": 98.0,
-      "buyStatus": "Na zona de compra",
-      "targetPrice": 106.14,
-      "baseUpside": 11.85,
-      "baseDY": 9.34,
-      "baseTotalReturn": 21.19,
-      "summary": "O BTLG11 é um fundo de tijolo focado no segmento logístico, administrado pelo BTG Pactual. Negociado com desconto patrimonial (P/VP de 0,89x), o fundo apresenta portfólio robusto composto por 33 imóveis e liquidez diária expressiva de R$ 18,79 milhões. Recentemente, passou por convocações para expansão de portfólio com aquisições de grande porte. A vacância física informada é de 10,12% e o passivo total é de R$ 434,15 milhões, sendo parte referente a obrigações por aquisição de imóveis e securitização.",
+      "buyZone": "Abaixo de R$ 100,00",
+      "buyMin": 90.0,
+      "buyMax": 100.0,
+      "buyStatus": "Na Zona de Compra",
+      "targetPrice": 106.2,
+      "baseUpside": 8.37,
+      "baseDY": 9.87,
+      "baseTotalReturn": 18.24,
+      "summary": "O BTLG11 é um dos principais Fundos de Investimento Imobiliário de logística listados na B3, com portfólio robusto composto por 33 edifícios e foco em galpões de alto padrão técnico localizados estrategicamente. Negociando com desconto sobre o valor patrimonial (P/VP de 0,92x) e oferecendo alta liquidez diária (média de R$ 18,61 mi/dia), o fundo apresenta distribuição recorrente sólida e capacidade de reciclagem de portfólio, como demonstrado na recente venda lucrativa de ativo no interior paulista.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,89x"
+          "value": "0,92x"
         },
         {
           "label": "Dividend Yield 12M",
-          "value": "9,34%"
+          "value": "9,87%"
         },
         {
           "label": "Liquidez Média Diária",
-          "value": "R$ 18,79 mi"
+          "value": "R$ 18,61 mi"
         },
         {
-          "label": "Vacância Física",
+          "label": "Vacância Física Relatada",
           "value": "10,12%"
         }
       ],
       "news": [
         {
-          "date": "Thu, 26 Nov 2026",
-          "text": "BTLG11 convoca cotistas para aprovar compra de R$ 798,5 milhões."
+          "date": "08/12/2026",
+          "text": "BTLG11 embolsa R$ 35,9 milhões com venda de galpão no interior de SP, gerando lucro de R$ 0,12 por cota."
         },
         {
-          "date": "Wed, 25 Nov 2026",
-          "text": "FII BTLG11 submete propostas de expansão e novas captações à votação."
-        },
-        {
-          "date": "Mon, 30 Nov 2026",
-          "text": "Fundo movimenta o mercado com discussões de novas emissões e aquisições."
+          "date": "08/12/2026",
+          "text": "Fato relevante divulgado detalha a transação imobiliária e a reciclagem de capital do portfólio logístico."
         }
       ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
-          "score": 8.5,
-          "detail": "Portfólio com 33 galpões logísticos de padrão técnico elevado e localização predominantemente estratégica, com inquilinos diversificados."
+          "score": 9.0,
+          "detail": "Portfólio com 33 galpões logísticos de alto padrão técnico, localização privilegiada próxima aos grandes centros consumidores e forte diversificação."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 7.5,
-          "detail": "Vacância física registrada em 10,12%. Monitoramento contínuo necessário devido ao repasse de novos ativos e dinâmicas de locação."
+          "score": 8.0,
+          "detail": "Vacância física apurada em 10,12% conforme dados contábeis/informe, mantendo sólida base de locatários e contratos de locação de longo prazo."
         },
         {
           "name": "Renda & Previsibilidade",
-          "score": 8.0,
-          "detail": "Histórico consistente de distribuição de proventos (último rendimento de R$ 0,81 por cota), mantendo patamar estável ao longo dos últimos meses."
+          "score": 8.5,
+          "detail": "Histórico consistente de distribuição de proventos mensais (último dividendo de R$ 0,81 por cota), garantindo previsibilidade de fluxo de caixa."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 8.0,
-          "detail": "Liquidez diária excelente na B3 (média de R$ 18,79 mi/dia). Presença de obrigações por aquisição de imóveis e CRIs/CRAs no passivo total."
+          "score": 9.0,
+          "detail": "Excelente liquidez secundária na B3 (R$ 18,61 mi/dia) e passivo total equilibrado, sem obrigações expressivas de aquisição de imóveis onerando o caixa."
         },
         {
           "name": "Gestão & Governança",
-          "score": 8.5,
-          "detail": "Gestão ativa conduzida pelo BTG Pactual, com histórico de expansão via emissões e foco em reciclagem de portfólio."
+          "score": 9.0,
+          "detail": "Gestão ativa a cargo do BTG Pactual, demonstrando capacidade de execução em reciclagem de portfólio e geração de mais-valia para os cotistas."
         },
         {
           "name": "Valuation (P/VP)",
           "score": 8.5,
-          "detail": "Negociado a R$ 94,89, o que representa um P/VP de 0,89x, evidenciando desconto em relação ao valor patrimonial por cota (R$ 106,14)."
+          "detail": "Negociado com desconto patrimonial atraente (P/VP de 0,92x), com cotação atual (R$ 98,00) abaixo do valor patrimonial por cota (R$ 106,20)."
         }
       ],
       "greenFlags": [
-        "Desconto patrimonial atraente (P/VP de 0,89x)",
-        "Alta liquidez na B3 (cerca de R$ 18,79 milhões por dia)",
-        "Portfólio diversificado com 33 ativos logísticos consolidados"
+        "Desconto patrimonial com P/VP de 0,92x",
+        "Alta liquidez diária média superior a R$ 18 milhões",
+        "Capacidade comprovada de reciclagem de portfólio com lucro",
+        "Portfólio resiliente com 33 imóveis logísticos"
       ],
       "redFlags": [
-        "Vacância física em 10,12%",
-        "Presença de obrigações de aquisição e securitização no passivo total",
-        "Volatilidade recente nas cotações (-6,97% em 12 meses)"
+        "Vacância física de 10,12% requer monitoramento contínuo da absorção dos espaços",
+        "Sensibilidade a oscilações macroeconômicas e taxas de juros de longo prazo"
       ],
-      "methodology": "A análise utiliza critérios estritamente imobiliários e de crédito para FIIs listados na B3, avaliando múltiplos como P/VP, dividend yield, vacância física, alavancagem por obrigações e liquidez, em conformidade com a regulamentação CVM Res. 20/2021.",
+      "methodology": "A análise imobiliária do BTLG11 baseia-se em critérios estritamente focados no setor de tijolo (logística), avaliando o desconto patrimonial (P/VP), qualidade técnica e localização dos ativos físicos, liquidez de negociação em bolsa, consistência e recorrente distribuição de dividendos isentos de IR para pessoas físicas (Lei 11.033/2004), além da diligência e histórico da gestora.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento da vacância, atrasos em locações e pressão de juros elevados mantendo o desconto patrimonial.",
-          "price": 88.0,
-          "dy": 8.5,
-          "total": 13.5
+          "prem": "Aumento da vacância setorial e pressão macroeconômica com juros elevados por mais tempo.",
+          "price": 90.0,
+          "dy": 9.2,
+          "total": 5.2
         },
         {
           "name": "Base",
-          "prem": "Manutenção da estabilidade operacional, absorção gradual da vacância e convergência parcial para o valor patrimonial.",
-          "price": 100.0,
-          "dy": 9.34,
-          "total": 21.19
+          "prem": "Manutenção do ritmo operacional atual, reciclagem de ativos e distribuição estável de rendimentos.",
+          "price": 106.2,
+          "dy": 9.87,
+          "total": 18.24
         },
         {
           "name": "Otimista",
-          "prem": "Queda nos juros macroeconômicos, forte demanda por galpões logísticos e sucesso nas novas aquisições aprovadas.",
-          "price": 106.14,
-          "dy": 9.8,
-          "total": 28.5
+          "prem": "Queda na curva de juros, maior apetite por FIIs de tijolo e expansão da demanda por galpões.",
+          "price": 115.0,
+          "dy": 10.5,
+          "total": 27.8
         }
       ],
       "bullTriggers": [
-        "Redução da taxa básica de juros (Selic), estimulando a classe de tijolo",
-        "Locação rápida dos espaços atualmente vagos",
-        "Captura de sinergias com as novas aquisições de imóveis propostas"
+        "Queda nas taxas de juros futuras (queda da Selic) estimulando a classe de tijolo",
+        "Novas locações de galpões vagos elevando a receita operacional",
+        "Ganha de capital recorrente através de vendas oportunas de ativos maduros"
       ],
       "bearTriggers": [
-        "Manutenção de juros reais elevados por mais tempo",
-        "Elevação da inadimplência ou vacância nos galpões",
-        "Diluição de cotistas em novas emissões abaixo do valor patrimonial"
+        "Aumento inesperado na vacância de galpões logísticos",
+        "Manutenção da taxa Selic em patamares elevados reduzindo o carrego relativo dos FIIs"
       ],
-      "profile": "Investidor com perfil moderado que busca renda recorrente mensal isenta de IR e potencial de ganho de capital através da compra de ativos logísticos com desconto patrimonial.",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Investidor com perfil moderado que busca geração de renda mensal recorrente atrelada a ativos reais de logística de primeira linha, aceitando flutuações de mercado de curto prazo em troca de valorização patrimonial de longo prazo e desconto no P/VP.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "FATN11": {
       "ticker": "FATN11",
-      "name": "BRC RENDA CORPORATIVA FII",
+      "name": "BRC RENDA CORPORATIVA FII - RESPONSABILIDADE LIMITADA",
       "manager": "BR-CAPITAL DIST. DE TÍTULOS E VALORES MOBILIÁRIOS S/A",
       "category": "Tijolo",
       "segment": "Multicategoria",
-      "typeTag": "Tijolo / Multicategoria",
-      "database": "2026-12-16",
-      "price": 76.49,
-      "vpc": 97.9698658740975,
-      "pvp": 0.7808,
-      "var30d": 0.1834,
-      "var12m": -8.5704,
+      "typeTag": "Tijolo Corporativo",
+      "database": "2026-12-23",
+      "price": 79.3,
+      "vpc": 98.0025718524059,
+      "pvp": 0.8092,
+      "var30d": 4.4796,
+      "var12m": -6.9249,
       "min52": 75.15,
       "max52": 90.82,
-      "pl": "R$ 742,14 mi",
-      "marketCap": "R$ 579,72 mi",
-      "liquidity": "R$ 1,59 mi/dia",
-      "dy12m": 12.5507,
+      "pl": "R$ 742,64 mi",
+      "marketCap": "R$ 588,89 mi",
+      "liquidity": "R$ 1,65 mi/dia",
+      "dy12m": 12.1059,
       "lastDiv": 0.8,
       "ffoYield": "N/D",
-      "opMain": "Desconto patrimonial expressivo",
-      "opSub": "Portfólio multicategoria com alavancagem moderada",
+      "opMain": "Imóveis Comerciais",
+      "opSub": "Lajes Corporativas e Renda Mista",
       "overallScore": 6.8,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 75,00 - R$ 78,00",
+      "buyZone": "R$ 75,00 - R$ 80,00",
       "buyMin": 75.15,
-      "buyMax": 78.0,
-      "buyStatus": "Na zona de compra",
-      "targetPrice": 88.0,
-      "baseUpside": 15.05,
-      "baseDY": 12.55,
-      "baseTotalReturn": 27.6,
-      "summary": "O FATN11 negocia com um desconto patrimonial relevante, apresentando P/VP de 0,78x. O fundo atua no segmento multicategoria, mantendo distribuições recorrentes estáveis de R$ 0,80 por cota ao mês, o que assegura um dividend yield atrativo de 12,55% nos últimos 12 meses. O passivo total inclui obrigações por aquisição de imóveis e securitização, exigindo monitoramento da alavancagem.",
+      "buyMax": 80.0,
+      "buyStatus": "Na Zona de Compra",
+      "targetPrice": 98.0,
+      "baseUpside": 23.58,
+      "baseDY": 12.1,
+      "baseTotalReturn": 35.68,
+      "summary": "O FATN11 negocia com um desconto patrimonial relevante de aproximadamente 19% (P/VP de 0,81x), oferecendo um dividend yield anualizado atrativo de 12,11% com distribuições mensais estáveis de R$ 0,80 por cota. O fundo possui exposição a ativos de lajes corporativas e renda mista, apresentando alavancagem moderada via obrigações por aquisição de imóveis e securitização, além de liquidez diária robusta na B3 em torno de R$ 1,65 milhão por dia.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,78x"
+          "value": "0,81x"
         },
         {
           "label": "Dividend Yield (12M)",
-          "value": "12,55%"
+          "value": "12,11%"
         },
         {
-          "label": "Vacância Física",
+          "label": "Vacância Física/Financeira",
           "value": "11,79%"
         },
         {
           "label": "Liquidez Média Diária",
-          "value": "R$ 1,59 mi/dia"
-        },
-        {
-          "label": "Patrimônio Líquido",
-          "value": "R$ 742,14 mi"
+          "value": "R$ 1,65 mi"
         }
       ],
-      "news": [],
+      "news": [
+        {
+          "date": "30/11/2026",
+          "text": "Fundo imobiliário FATN11 compra prédio em Pinheiros, SP, expandindo sua presença em regiões consolidadas."
+        },
+        {
+          "date": "29/11/2026",
+          "text": "Divulgação de relatório gerencial reportando transições de locatários e ajustes na vacância financeira."
+        }
+      ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
-          "score": 6.5,
-          "detail": "Portfólio multicategoria com 158 ativos/edifícios, pulverizado em termos de amostra, mas com concentração no maior locatário de 55,93%."
+          "score": 7.0,
+          "detail": "Portfólio composto por múltiplos edifícios comerciais e lajes corporativas localizados em praças relevantes, com recente expansão via aquisição em Pinheiros."
         },
         {
           "name": "Vacância / Crédito",
           "score": 6.0,
-          "detail": "Vacância física apurada em 11,79%, exigindo atenção à gestão comercial dos espaços físicos."
+          "detail": "Vacância reportada em 11,79%, impactada por transições pontuais de locatários em conjuntos específicos, atenuada parcialmente por contratos antecipados."
         },
         {
           "name": "Renda & Previsibilidade",
           "score": 7.5,
-          "detail": "Histórico consistente de distribuição de R$ 0,80 por cota ao mês, garantindo um DY de 12,55% a.a. sobre a cotação atual."
+          "detail": "Distribuição recorrente e estável de R$ 0,80/cota nos últimos 12 meses, entregando um DY de 12,11% que supera a inflação recente."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 6.5,
-          "detail": "Passivo total de R$ 121,67 milhões composto por obrigações por aquisição de imóveis e securitização de recebíveis. Liquidez diária adequada de R$ 1,59 milhão."
+          "score": 7.0,
+          "detail": "Passivo total inclui obrigações de aquisição de imóveis e securitização, mantendo boa liquidez secundária de R$ 1,65 milhão diários."
         },
         {
           "name": "Gestão & Governança",
           "score": 7.0,
-          "detail": "Administração sob responsabilidade da BR-Capital DTVM, com base de 32.011 cotistas."
+          "detail": "Gestão ativa conduzida pela BR-Capital, com reporte regular de informações e foco na reciclagem de portfólio."
         },
         {
           "name": "Valuation (P/VP)",
-          "score": 8.5,
-          "detail": "Negociado a P/VP de 0,78x, representando um desconto patrimonial de mais de 21% em relação ao valor de 97,97 por cota."
+          "score": 7.5,
+          "detail": "Negociado a P/VP de 0,81x, o que representa um desconto de cerca de 19% sobre o valor patrimonial por cota (R$ 98,00)."
         }
       ],
       "greenFlags": [
-        "Desconto patrimonial atraente (P/VP de 0,78x)",
-        "Dividend yield de 12,55% nos últimos 12 meses",
-        "Distribuição mensal estável em R$ 0,80 por cota",
-        "Liquidez diária saudável superior a R$ 1,50 milhão"
+        "Desconto atrativo frente ao valor patrimonial (P/VP de 0,81x)",
+        "Dividend yield de 12,11% nos últimos 12 meses com constância de pagamentos",
+        "Boa liquidez média diária na B3 (R$ 1,65 mi/dia)"
       ],
       "redFlags": [
-        "Concentração no maior locatário de 55,93%",
-        "Vacância física de 11,79%",
-        "Presença de obrigações por aquisição e passivos de securitização totalizando R$ 121,67 mi"
+        "Vacância física/financeira em patamar de 11,79%",
+        "Presença de obrigações por aquisição de imóveis e passivos de securitização"
       ],
-      "methodology": "A análise segue premissas estritamente imobiliárias e de crédito, avaliando o P/VP, vacância, estrutura de capital, passivos e consistência de proventos de acordo com a regulamentação da CVM e isenção de IR para pessoas físicas (Lei 11.033/2004).",
+      "methodology": "A análise segue os critérios rigorosos da CVM Res. 20/2021 e do perfil imobiliário de FIIs de Tijolo, focando na relação P/VP, cap rate implícito, consistência de rendimentos e alavancagem.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento da vacância, queda nos rendimentos mensais e manutenção do desconto patrimonial elevado.",
-          "price": 68.0,
-          "dy": 11.0,
-          "total": 19.0
+          "prem": "Aumento da vacância estrutural, inadimplência e pressão nas negociações de aluguel.",
+          "price": 72.0,
+          "dy": 10.5,
+          "total": 1.5
         },
         {
           "name": "Base",
-          "prem": "Estabilidade operacional, manutenção da distribuição de R$ 0,80/cota e fechamento parcial do desconto para P/VP de 0,90x.",
-          "price": 88.0,
-          "dy": 12.55,
-          "total": 27.6
+          "prem": "Reciclagem bem-sucedida de ativos, absorção da vacância e manutenção do dividendo de R$ 0,80.",
+          "price": 98.0,
+          "dy": 12.1,
+          "total": 35.68
         },
         {
           "name": "Otimista",
-          "prem": "Redução da vacância, desmobilização de passivos e valorização da cota em direção ao valor patrimonial.",
-          "price": 95.0,
+          "prem": "Fechamento do desconto patrimonial, queda nos juros macroeconômicos e valorização dos imóveis.",
+          "price": 105.0,
           "dy": 13.0,
-          "total": 35.0
+          "total": 45.2
         }
       ],
       "bullTriggers": [
-        "Recuperação econômica impulsionando a locação dos espaços vagos",
-        "Fechamento do spread entre o preço de mercado e o valor patrimonial (VP)",
-        "Redução gradativa das obrigações de aquisição e securitização"
+        "Redução da taxa básica de juros (Selic), tornando o carrego do FII mais atraente",
+        "Locação rápida dos espaços atualmente vagos, elevando a receita imobiliária",
+        "Convergência da cota de mercado em direção ao valor patrimonial (R$ 98,00)"
       ],
       "bearTriggers": [
-        "Aumento da inadimplência ou saída de locatários relevantes",
-        "Piora nas condições macroeconômicas elevando taxas de desconto",
-        "Pressão nos custos de manutenção e impacto do passivo no fluxo de caixa"
+        "Manutenção da Selic em patamares elevados por período prolongado",
+        "Dificuldade na recomposição de locatários nos espaços vagos",
+        "Elevação dos custos financeiros atrelados às obrigações de aquisição de imóveis"
       ],
-      "profile": "FII de tijolo com perfil multicategoria, voltado para investidores que buscam renda mensal elevada e potencial de ganho de capital com o fechamento do desconto patrimonial, aceitando os riscos associados à alavancagem e vacância.",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Investidor de longo prazo com foco em renda mensal isenta de IR e ganho de capital na convergência para o valor patrimonial.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "HFOF11": {
       "ticker": "HFOF11",
       "name": "HEDGE TOP FOFII 3 FUNDO DE INVESTIMENTO IMOBILIÁRIO",
       "manager": "HEDGE INVESTMENTS DTVM LTDA",
-      "category": "Papel",
+      "category": "Híbrido",
       "segment": "Multicategoria",
       "typeTag": "FOF",
-      "database": "2026-12-16",
-      "price": 5.35,
-      "vpc": 7.30943669802117,
-      "pvp": 0.7319,
-      "var30d": -3.9497,
-      "var12m": -15.0794,
+      "database": "2026-12-23",
+      "price": 5.6,
+      "vpc": 7.31724860439103,
+      "pvp": 0.7653,
+      "var30d": 8.74,
+      "var12m": -12.91,
       "min52": 5.08,
       "max52": 7.11,
-      "pl": "R$ 1.588.340.594,48",
-      "marketCap": "R$ 1.162.380.000,00",
-      "liquidity": "R$ 2,03 mi/dia",
-      "dy12m": 13.3832,
+      "pl": "R$ 1.58 bi",
+      "marketCap": "R$ 1.21 bi",
+      "liquidity": "R$ 2,38 mi/dia",
+      "dy12m": 12.7857,
       "lastDiv": 0.06,
-      "ffoYield": "N/A",
-      "opMain": "Fundo de Fundos (FoF) com foco em cotas de outros FIIs.",
-      "opSub": "Gestão ativa buscando capturar assimetrias de preço e valor patrimonial no mercado secundário de FIIs.",
-      "overallScore": 6.8,
+      "ffoYield": "N/D",
+      "opMain": "Fundo de Fundos (FoF)",
+      "opSub": "Multiestratégia / Gestão Ativa",
+      "overallScore": 7.5,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 5,08 - R$ 5,50",
-      "buyMin": 5.08,
-      "buyMax": 5.5,
-      "buyStatus": "Na zona de compra",
-      "targetPrice": 6.58,
-      "baseUpside": 23.0,
-      "baseDY": 13.38,
-      "baseTotalReturn": 36.38,
-      "summary": "O HFOF11 negocia com um expressivo desconto patrimonial (P/VP de 0,73x), oferecendo um dividend yield anualizado atrativo de 13,38% com base no último provento de R$ 0,06 por cota. Como fundo de fundos (FoF), sua carteira diversificada em 39 posições permite capturar o deságio do mercado secundário de FIIs, embora o passivo total e as obrigações devam ser monitorados no contexto da liquidez e gestão.",
+      "buyZone": "R$ 5,00 - R$ 5,80",
+      "buyMin": 5.0,
+      "buyMax": 5.8,
+      "buyStatus": "Na Zona de Compra",
+      "targetPrice": 6.95,
+      "baseUpside": 24.11,
+      "baseDY": 12.79,
+      "baseTotalReturn": 36.9,
+      "summary": "O HFOF11 é um Fundo de Fundos (FoF) gerido pela Hedge Investments que negocia com um forte desconto patrimonial (P/VP de 0.77x), oferecendo um dividend yield atrativo de 12.79% nos últimos 12 meses. O fundo possui uma carteira diversificada em cotas de outros FIIs e boa liquidez diária na B3, sendo uma alternativa para capturar o fechamento do desconto em relação ao valor patrimonial e renda recorrente.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,73x"
+          "value": "0.77x"
         },
         {
-          "label": "Dividend Yield 12M",
-          "value": "13,38%"
+          "label": "DY 12M",
+          "value": "12.79%"
         },
         {
           "label": "Liquidez Média Diária",
-          "value": "R$ 2,03 mi/dia"
+          "value": "R$ 2,38 mi/dia"
         },
         {
-          "label": "Nº de Cotistas",
-          "value": "86.309"
+          "label": "Número de Cotistas",
+          "value": "84.633"
         }
       ],
-      "news": [],
+      "news": [
+        {
+          "date": "17/12/2026",
+          "text": "Divulgação do Relatório Gerencial mensal demonstrando a movimentação da carteira de ativos do FOF."
+        },
+        {
+          "date": "16/11/2026",
+          "text": "Publicação do Relatório Gerencial com destaque para o resultado recorrente e ganho de capital."
+        }
+      ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
-          "score": 7.0,
-          "detail": "Portfólio diversificado com 39 posições em cotas de FIIs, com exposição pulverizada e menor dependência de um único ativo subjacente."
+          "score": 7.5,
+          "detail": "Portfólio diversificado composto por 39 posições em cotas de FIIs de diferentes segmentos, mitigando riscos específicos de emissores individuais."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 6.5,
-          "detail": "Tratando-se de um FoF, a análise recai sobre a qualidade de crédito e ocupação dos FIIs investidos na carteira, sem vacância física direta reportada para o fundo."
+          "score": 7.0,
+          "detail": "Como fundo de fundos, o risco de crédito e vacância é indireto, repousando na qualidade subjacente dos fundos investidos na carteira."
         },
         {
           "name": "Renda & Previsibilidade",
-          "score": 7.0,
-          "detail": "Mantém constância na distribuição de R$ 0,06 por cota nos últimos meses, assegurando um DY 12M robusto de 13,38%."
+          "score": 7.8,
+          "detail": "Distribuição de rendimentos consistente de R$ 0,06 por cota nos últimos meses, assegurando um DY anualizado atrativo de 12.79%."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 6.8,
-          "detail": "Boa liquidez diária média de R$ 2,03 milhões. Apresenta passivo total de R$ 14,43 milhões e necessidades de liquidez de R$ 35,07 milhões."
+          "score": 8.0,
+          "detail": "Liquidez diária robusta de aproximadamente R$ 2,38 milhões por dia e passivo total controlado frente ao patrimônio líquido do fundo."
         },
         {
           "name": "Gestão & Governança",
-          "score": 7.0,
-          "detail": "Gestão ativa a cargo da Hedge Investments, com histórico consolidado na indústria de fundos de fundos imobiliários."
+          "score": 8.0,
+          "detail": "Sob a gestão ativa da Hedge Investments DTVM, o fundo possui histórico consolidado na indústria de FIIs e transparência na divulgação de relatórios."
         },
         {
           "name": "Valuation (P/VP)",
-          "score": 7.5,
-          "detail": "Negociado a um P/VP de 0,73x, o que representa um desconto patrimonial relevante de quase 27% frente ao valor de cota patrimonial (R$ 7,31)."
+          "score": 8.5,
+          "detail": "Negociado a um P/VP de 0.77x (desconto de cerca de 23% sobre o valor patrimonial), oferecendo margem de segurança atrativa para o investidor."
         }
       ],
       "greenFlags": [
-        "Desconto patrimonial relevante com P/VP em 0,73x",
-        "Dividend yield de 13,38% nos últimos 12 meses",
-        "Boa liquidez diária na B3 (R$ 2,03 mi/dia)"
+        "Forte desconto patrimonial com P/VP em 0.77x",
+        "Alta liquidez diária na B3 (média de R$ 2,38 milhões/dia)",
+        "Dividend yield recorrente atrativo de 12.79% nos últimos 12 meses",
+        "Ampla diversificação com 39 posições na carteira"
       ],
       "redFlags": [
-        "Presença de passivo total e necessidades de liquidez a serem administradas",
-        "Volatilidade histórica decorrente da oscilação das cotas dos FIIs investidos"
+        "Dupla taxa de administração inerente à estrutura de fundos de fundos",
+        "Variação negativa na cotação de mercado de 12.91% nos últimos 12 meses",
+        "Volatilidade de cotação superior à média de FIIs de tijolo mais defensivos"
       ],
-      "methodology": "Análise baseada estritamente em critérios imobiliários e de crédito para FIIs listados na B3. O FOF11 foi avaliado com base no seu P/VP, histórico de proventos, composição da carteira de fundos subjacentes e alavancagem/liquidez conforme informe oficial.",
+      "methodology": "A análise combinou o exame do P/VP atual de 0.77x, o histórico de distribuição de proventos (R$ 0,06 mensais), a liquidez diária e a estrutura patrimonial informada no informe oficial. O preço-alvo de R$ 6,95 assume a reprecificação gradual do fundo em direção ao seu valor patrimonial por cota (R$ 7,32), combinado ao retorno via dividendos.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Manutenção do cenário macro com juros elevados pressionando o mercado secundário de FIIs e ampliação do desconto.",
-          "price": 4.8,
-          "dy": 12.0,
-          "total": 16.8
+          "prem": "Manutenção do pessimismo macroeconômico, pressões inflacionárias e desconto estendido no P/VP.",
+          "price": 5.08,
+          "dy": 11.5,
+          "total": 16.58
         },
         {
           "name": "Base",
-          "prem": "Convergência parcial do P/VP para patamares históricos, mantendo a distribuição estável de rendimentos.",
-          "price": 6.0,
-          "dy": 13.0,
-          "total": 24.38
+          "prem": "Convergência parcial do P/VP para a faixa de 0,90x, mantendo a constância de distribuição de rendimentos.",
+          "price": 6.58,
+          "dy": 12.5,
+          "total": 29.5
         },
         {
           "name": "Otimista",
-          "prem": "Queda na curva de juros futuros gerando forte reprecificação positiva dos FIIs da carteira e fechamento do desconto patrimonial.",
-          "price": 6.58,
-          "dy": 13.38,
-          "total": 36.38
+          "prem": "Fechamento expressivo do desconto patrimonial, aproximação da cotação ao valor patrimonial e melhora no mercado secundário de FIIs.",
+          "price": 7.32,
+          "dy": 12.79,
+          "total": 36.9
         }
       ],
       "bullTriggers": [
-        "Fechamento do duplo desconto (desconto do HFOF11 somado ao desconto dos FIIs da carteira)",
-        "Ciclo de queda da taxa Selic favorecendo a atração de capital para a renda variável imobiliária",
-        "Manutenção da estabilidade na distribuição de proventos"
+        "Recuperação do mercado secundário de FIIs e fechamento do desconto patrimonial",
+        "Aumento na geração de ganho de capital nas operações de giro da carteira",
+        "Manutenção de patamares elevados de dividendos distribuídos aos cotistas"
       ],
       "bearTriggers": [
-        "Manutenção ou alta da taxa Selic em patamares contracionistas por mais tempo",
-        "Dificuldade de alocação ou desvalorização expressiva das cotas dos FIIs que compõem a carteira",
-        "Aumento das obrigações ou pressões de liquidez no fundo"
+        "Elevação prolongada da taxa Selic tornando ativos de renda fixa mais concorrenciais",
+        "Desvalorização das cotas dos fundos investidos na carteira do HFOF11",
+        "Resgates líquidos ou pressões vendedoras no mercado secundário"
       ],
-      "profile": "Investidor com perfil moderado/arrojado que busca exposição diversificada ao mercado de FIIs via estratégia de Fundos de Fundos (FoF), priorizando desconto patrimonial atraente e geração de renda recorrente isenta de Imposto de Renda para pessoas físicas (conforme Lei 11.033/2004).",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Indicado para investidores de perfil moderado a arrojado que buscam diversificação instantânea através de fundos de fundos (FoF), aproveitando o desconto relevante no P/VP e o fluxo de renda recorrente isento de Imposto de Renda para pessoas físicas.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "HSLG11": {
       "ticker": "HSLG11",
@@ -13490,133 +13511,146 @@
       "category": "Tijolo",
       "segment": "Logística",
       "typeTag": "Logística",
-      "database": "2026-12-16",
-      "price": 72.75,
-      "vpc": 110.158915034968,
-      "pvp": 0.6604,
-      "var30d": 4.3609,
-      "var12m": -19.0947,
+      "database": "2026-12-23",
+      "price": 79.99,
+      "vpc": 110.16470992847,
+      "pvp": 0.7261,
+      "var30d": 14.6,
+      "var12m": -11.89,
       "min52": 67.61,
       "max52": 97.49,
-      "pl": "R$ 1.394.619.244,99",
-      "marketCap": "R$ 920.400.000,00",
-      "liquidity": "R$ 979.005,00/dia",
-      "dy12m": 11.8763,
+      "pl": "R$ 1,39 bi",
+      "marketCap": "R$ 1,11 bi",
+      "liquidity": "R$ 1,10 mi/dia",
+      "dy12m": 10.8014,
       "lastDiv": 0.65,
-      "ffoYield": "N/A",
-      "opMain": "Fundos Imobiliários",
-      "opSub": "Tijolo - Logística",
-      "overallScore": 7.2,
-      "verdictPersonal": "Compra",
-      "verdictEdu": "Perfil Atrativo",
-      "verdictTone": "emerald",
-      "buyZone": "R$ 67,61 - R$ 75,00",
-      "buyMin": 67.61,
-      "buyMax": 75.0,
-      "buyStatus": "Na zona de compra",
-      "targetPrice": 99.14,
-      "baseUpside": 36.27,
-      "baseDY": 10.72,
-      "baseTotalReturn": 46.99,
-      "summary": "O HSLG11 é um fundo de tijolo focado no segmento logístico gerido ativamente pela BRL Trust DTVM. Negocia com um desconto patrimonial acentuado (P/VP de 0,66x), oferecendo um dividend yield atrativo de 11,87% nos últimos 12 meses e vacância física informada em zero, embora possua obrigações por securitização de recebíveis de R$ 431.009.464,86 e passivo total de R$ 442.783.590,68 que compõem sua alavancagem.",
+      "ffoYield": "N/D",
+      "opMain": "Galpões Logísticos",
+      "opSub": "Renda Logística",
+      "overallScore": 6.2,
+      "verdictPersonal": "Neutro (Manter)",
+      "verdictEdu": "Cautela",
+      "verdictTone": "amber",
+      "buyZone": "R$ 72,00 a R$ 78,00",
+      "buyMin": 72.0,
+      "buyMax": 78.0,
+      "buyStatus": "Preço acima da zona de entrada ideal devido ao evento de crédito",
+      "targetPrice": 93.64,
+      "baseUpside": 17.07,
+      "baseDY": 9.75,
+      "baseTotalReturn": 26.82,
+      "summary": "O HSLG11 é um fundo de tijolo focado em ativos logísticos que atualmente negocia com forte desconto patrimonial (P/VP de 0,73x). Recentemente, o fundo passou por uma revisão de dividendos e rescisão de contrato com a Casas Bahia, gerando riscos de crédito de curto prazo e queda no patamar de distribuição mensal para R$ 0,65 por cota. Apesar da excelente localização dos galpões e da liquidez diária razoável, o momento exige cautela até a reoneração ou renegociação dos espaços afetados.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,66"
+          "value": "0,73x"
+        },
+        {
+          "label": "Cap Rate Implícito",
+          "value": "N/D"
         },
         {
           "label": "Dividend Yield 12M",
-          "value": "11,88%"
+          "value": "10,80%"
         },
         {
           "label": "Vacância Física",
           "value": "0,00%"
-        },
-        {
-          "label": "Liquidez Média Diária",
-          "value": "R$ 979.005,00"
         }
       ],
-      "news": [],
+      "news": [
+        {
+          "date": "07/12/2026",
+          "text": "HSLG11 revê dividendos após rescisão com Casas Bahia."
+        },
+        {
+          "date": "11/12/2026",
+          "text": "Atualizações operacionais aos cotistas sobre portfólio logístico."
+        },
+        {
+          "date": "09/12/2026",
+          "text": "Desdobramentos judiciais e administrativos envolvendo rescisão de locatário relevante."
+        }
+      ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
-          "score": 8.0,
-          "detail": "Portfólio composto por 6 edifícios e 9 posições no segmento logístico, com maior locatário representando 82,69% da concentração, indicando atenção à diversificação."
+          "score": 7.5,
+          "detail": "Portfólio composto por 6 galpões logísticos de alto padrão técnico localizados em regiões de raio capital."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 9.0,
-          "detail": "Vacância física informada em 0,00%, demonstrando alta ocupação dos galpões logísticos do portfólio."
+          "score": 5.0,
+          "detail": "Risco elevado no curto prazo devido à rescisão contratual com a Casas Bahia, exigindo renegociação de área."
         },
         {
           "name": "Renda & Previsibilidade",
-          "score": 7.5,
-          "detail": "Dividend yield de 11,87% a.m./a.12m com provento recente de R$ 0,65 por cota, com histórico consistente de distribuição mensal."
+          "score": 5.5,
+          "detail": "Redução recente do dividendo mensal para R$ 0,65 por cota reflete impacto direto do evento de inadimplência/rescisão."
         },
         {
           "name": "Alavancagem & Liquidez",
           "score": 6.5,
-          "detail": "Presença de obrigações de securitização de recebíveis de R$ 431,01 milhões e passivo total de R$ 442,78 milhões. Liquidez média diária de R$ 979.005,00."
+          "detail": "Obrigações de securitização de recebíveis de R$ 430,50 milhões e passivo total de R$ 441,59 milhões. Liquidez média diária de R$ 1,10 milhão."
         },
         {
           "name": "Gestão & Governança",
-          "score": 7.0,
-          "detail": "Gestão ativa sob responsabilidade da BRL Trust DTVM S.A., com base de 40.132 cotistas."
+          "score": 6.5,
+          "detail": "Gestão ativa conduzida pela BRL Trust DTVM com histórico na praça, tomando medidas enérgicas sobre rescisões."
         },
         {
           "name": "Valuation (P/VP)",
-          "score": 8.5,
-          "detail": "Negociado a um forte desconto patrimonial com P/VP de 0,66x, o que abre margem de segurança para o investidor de longo prazo."
+          "score": 8.0,
+          "detail": "Negociado a P/VP de 0,73x, refletindo um desconto de 27% em relação ao valor patrimonial por cota (R$ 110,16)."
         }
       ],
       "greenFlags": [
-        "Forte desconto patrimonial (P/VP de 0,66x)",
-        "Vacância física zerada (0,00%)",
-        "Dividend yield anualizado atrativo de 11,88%"
+        "Desconto patrimonial expressivo (P/VP de 0,73x)",
+        "Ativos logísticos com localização estratégica",
+        "Liquidez diária média em torno de R$ 1,10 milhão"
       ],
       "redFlags": [
-        "Alavancagem via obrigações de securitização e passivo total de R$ 442,78 milhões",
-        "Alta concentração no maior locatário (82,69%)",
-        "Volatilidade de preços de 12 meses"
+        "Rescisão contratual com inquilino relevante (Casas Bahia)",
+        "Redução do patamar de proventos mensais",
+        "Alavancagem via obrigações de securitização relevante frente ao PL"
       ],
-      "methodology": "A análise deste FII segue rigorosamente os critérios imobiliários e de crédito exigidos pela CVM Res. 20/2021, avaliando P/VP, vacância física, alavancagem estrutural, qualidade de portfólio e consistência de proventos, isento de IR para pessoas físicas conforme a Lei 11.033/2004.",
+      "methodology": "Análise fundamentalista de FIIs de tijolo focada em múltiplos patrimoniais (P/VP), qualidade técnica do portfólio, estrutura de passivos/obrigações e sustentabilidade da renda frente a eventos de crédito e vacância.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento de juros e pressões nas obrigações de securitização mantêm o P/VP deprimido.",
-          "price": 65.0,
-          "dy": 10.0,
-          "total": 0.5
+          "prem": "Dificuldade prolongada na recomlocação do espaço devolvido e impacto duradouro na renda.",
+          "price": 68.0,
+          "dy": 9.0,
+          "total": 3.2
         },
         {
           "name": "Base",
-          "prem": "Convergência parcial do preço rumo ao valor patrimonial e manutenção dos rendimentos.",
-          "price": 99.14,
-          "dy": 10.72,
-          "total": 46.99
+          "prem": "Recomlocação gradual dos galpões afetados e estabilização dos dividendos em patamares conservadores.",
+          "price": 93.64,
+          "dy": 9.75,
+          "total": 26.82
         },
         {
           "name": "Otimista",
-          "prem": "Queda da taxa Selic, descompressão de cap rate e fechamento do desconto do P/VP.",
-          "price": 110.16,
-          "dy": 11.5,
-          "total": 62.0
+          "prem": "Recuperação rápida da vacância por novos inquilinos de primeiro linha e fechamento do desconto do P/VP.",
+          "price": 105.0,
+          "dy": 10.5,
+          "total": 41.5
         }
       ],
       "bullTriggers": [
-        "Fechamento do desconto do P/VP em direção ao valor patrimonial",
-        "Redução da taxa básica de juros (Selic), favorecendo FIIs de tijolo",
-        "Manutenção da vacância física zerada e reajustes contratuais inflacionários"
+        "Assinatura de novos contratos de locação para os galpões devolvidos com valores iguais ou superiores",
+        "Recuperação do P/VP em direção à média histórica do setor de logística",
+        "Melhoria do cenário macroeconômico com queda nas taxas de juros reais"
       ],
       "bearTriggers": [
-        "Elevação prolongada da Selic encarecendo o serviço da dívida e obrigações",
-        "Problemas de crédito ou saída do principal locatário concentrado",
-        "Aumento do passivo e das obrigações de securitização"
+        "Novos litígios ou inadimplências em outros contratos de locação",
+        "Manutenção da vacância física por período estendido",
+        "Piora nas condições de refinanciamento do passivo e obrigações"
       ],
-      "profile": "Investidor focado em renda e ganho de capital de médio a longo prazo, tolerante a volatilidade e passivos estruturados, buscando exposição ao mercado logístico com desconto patrimonial.",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Fundo imobiliário de tijolo do segmento logístico, indicado para investidores com perfil arrojado que toleram volatilidade setorial e eventos de crédito em troca de potencial valorização via desconto patrimonial.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "JSRE11": {
       "ticker": "JSRE11",
@@ -13624,151 +13658,142 @@
       "manager": "BANCO J SAFRA S.A",
       "category": "Tijolo",
       "segment": "Multicategoria",
-      "typeTag": "Tijolo Corporativo",
-      "database": "2026-12-16",
-      "price": 56.83,
-      "vpc": 101.74204386573,
-      "pvp": 0.5586,
-      "var30d": -0.2982,
-      "var12m": -11.782,
+      "typeTag": "Escritórios / FII de Tijolo",
+      "database": "2026-12-23",
+      "price": 59.27,
+      "vpc": 101.446223375487,
+      "pvp": 0.5843,
+      "var30d": 5.3876,
+      "var12m": -10.3871,
       "min52": 55.06,
       "max52": 71.49,
       "pl": "R$ 2.11 bi",
-      "marketCap": "R$ 1.18 bi",
+      "marketCap": "R$ 1.23 bi",
       "liquidity": "R$ 4,16 mi/dia",
-      "dy12m": 10.3115,
+      "dy12m": 9.887,
       "lastDiv": 0.5,
       "ffoYield": "N/D",
-      "opMain": "Imóveis Comerciais",
-      "opSub": "Lajes Corporativas e Multicategoria",
+      "opMain": "Tijolo",
+      "opSub": "Lajes Corporativas e FIIs",
       "overallScore": 7.8,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 55,06 - R$ 60,00",
+      "buyZone": "R$ 55,00 - R$ 65,00",
       "buyMin": 55.06,
-      "buyMax": 60.0,
+      "buyMax": 65.0,
       "buyStatus": "Na zona de compra",
-      "targetPrice": 75.0,
-      "baseUpside": 31.97,
-      "baseDY": 10.31,
-      "baseTotalReturn": 42.28,
-      "summary": "O JSRE11 é um fundo de tijolo focado principalmente em lajes corporativas e imóveis comerciais de alto padrão. Atualmente negocia com um desconto patrimonial expressivo, com P/VP de 0,56x, o que reflete o ceticismo do mercado com o segmento de escritórios. Apresenta vacância física controlada em torno de 2,39% e liquidez diária robusta de cerca de R$ 4,16 milhões. A gestão ativa do Banco J Safra mantém um portfólio resiliente, destacando-se recentemente em relatórios de grandes instituições financeiras devido ao forte deságio frente ao valor patrimonial.",
+      "targetPrice": 81.16,
+      "baseUpside": 36.93,
+      "baseDY": 9.89,
+      "baseTotalReturn": 46.82,
+      "summary": "O JSRE11 negocia com um desconto patrimonial acentuado (P/VP de 0,58x), refletindo a cautela do mercado com o segmento de lajes corporativas. O fundo possui um patrimônio líquido robusto superior a R$ 2,1 bilhões, portfólio composto por 6 edifícios e investimentos em cotas de outros FIIs. A gestão ativa busca a repactuação de contratos e locação de espaços vagos, evidenciando potencial de valorização expressivo caso o valor de mercado convirja para o valor patrimonial.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,56x"
+          "value": "0,58x"
         },
         {
-          "label": "Dividend Yield (12M)",
-          "value": "10,31%"
+          "label": "Dividend Yield 12M",
+          "value": "9,89%"
         },
         {
           "label": "Liquidez Média Diária",
           "value": "R$ 4,16 mi/dia"
         },
         {
-          "label": "Vacância Física",
+          "label": "Vacância Física Relatada",
           "value": "2,39%"
-        },
-        {
-          "label": "Patrimônio Líquido",
-          "value": "R$ 2,11 bi"
-        },
-        {
-          "label": "Cota Patrimonial",
-          "value": "R$ 101,74"
         }
       ],
       "news": [
         {
-          "date": "01/12/2026",
-          "text": "BTG Pactual vê desconto excessivo em FIIs de escritórios e inclui o JSRE11 em sua carteira recomendada."
+          "date": "2026-12-01",
+          "text": "BTG Pactual Vê \"Desconto Excessivo\" em FIIs de Escritórios e Inclui JSRE11 na Carteira - Forbes Brasil"
         },
         {
-          "date": "01/12/2026",
-          "text": "Mercado repercute o posicionamento de gestoras reforçando posições em fundos de tijolo negociados abaixo de 0,60x o valor patrimonial."
+          "date": "2026-12-01",
+          "text": "BTG corta crédito, inclui JSRE11 e reforça tijolo - ativovirtual.com.br"
         }
       ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
           "score": 8.0,
-          "detail": "Portfólio composto por imóveis comerciais e lajes corporativas localizados em praças de relevância, com padrão técnico elevado."
+          "detail": "Portfólio composto por ativos imobiliários de lajes corporativas de alto padrão (6 edifícios) e alocações em cotas de FIIs, totalizando ativos de R$ 2,11 bilhões."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 8.0,
-          "detail": "Vacância física em patamar reduzido de 2,39%, demonstrando boa absorção dos ativos e resiliência na ocupação."
+          "score": 7.5,
+          "detail": "Vacância física reportada em 2,39%, com menções em relatório de potenciais locações em andamento para otimização da receita."
         },
         {
           "name": "Renda & Previsibilidade",
-          "score": 7.5,
-          "detail": "Dividend yield anualizado atrativo de 10,31% com proventos mensais consistentes de R$ 0,50 por cota."
+          "score": 7.8,
+          "detail": "Distribuição recorrente de R$ 0,50 por cota nos últimos meses, entregando um Dividend Yield de 12M atrativo de quase 9,89%."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 8.0,
-          "detail": "Passivo total reduzido e ausência de obrigações de aquisição de imóveis alavancadas, somado a uma alta liquidez diária de R$ 4,16 milhões."
+          "score": 8.5,
+          "detail": "Passivo total reduzido (R$ 11,38 milhões) sem obrigações relevantes de aquisição de imóveis, aliado a uma excelente liquidez média diária de R$ 4,16 milhões."
         },
         {
           "name": "Gestão & Governança",
           "score": 8.0,
-          "detail": "Gestão exercida pelo Banco J Safra S.A., com histórico consolidado e alinhamento com a conservação patrimonial."
+          "detail": "Administrado pelo Banco J. Safra S.A., com gestão ativa experiente na condução do portfólio e histórico consistente de relatórios gerenciais."
         },
         {
           "name": "Valuation (P/VP)",
-          "score": 8.5,
-          "detail": "Excelente ponto de entrada com P/VP de 0,56x, oferecendo ampla margem de segurança e potencial de ganho de capital na convergência ao valor patrimonial."
+          "score": 8.8,
+          "detail": "Negociado com expressivo desconto patrimonial (P/VP de 0,58x), o que abre margem de segurança atrativa para o investidor focado em valor."
         }
       ],
       "greenFlags": [
-        "P/VP altamente descontado em 0,56x, permitindo compra de ativos físicos pela metade do valor contábil.",
-        "Vacância física baixa de 2,39%, sinalizando qualidade na locação.",
-        "Liquidez diária robusta superior a R$ 4 milhões.",
-        "Inclusão recente em carteiras recomendadas de grandes bancos devido ao deságio."
+        "Desconto patrimonial acentuado (P/VP de 0,58x)",
+        "Forte liquidez na B3 (média superior a R$ 4 milhões/dia)",
+        "Passivo total inexpressivo frente aos ativos de mais de R$ 2,1 bilhões",
+        "Inclusão recente em carteiras recomendadas de grandes instituições"
       ],
       "redFlags": [
-        "Sentimento de mercado ainda cauteloso com o setor de lajes corporativas.",
-        "Volatilidade histórica e variação negativa de 12m na cotação acompanhando o pessimismo macroeconômico para o segmento de escritórios."
+        "Volatilidade histórica típica do segmento de lajes corporativas",
+        "Sensibilidade do setor imobiliário de tijolo ao patamar de juros de longo prazo"
       ],
-      "methodology": "A análise fundamenta-se estritamente em critérios imobiliários e de crédito, avaliando o desconto patrimonial (P/VP), a vacância física reportada em informe oficial, a estabilidade dos rendimentos isentos de IR para pessoas físicas conforme a Lei 11.033/2004, a liquidez diária na B3 e a solidez do gestor, desconsiderando métricas de ações tradicionais como P/L ou EBITDA.",
+      "methodology": "A análise utiliza critérios ESTRITAMENTE imobiliários e de crédito, avaliando o P/VP, a qualidade dos ativos físicos, a estrutura de passivos, a liquidez na B3 e o histórico de dividendos, alinhados à isenção de IR para pessoas físicas conforme a Lei 11.033/2004.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Manutenção do pessimismo macroeconômico e pressão contínua no setor de escritórios, mantendo o fundo desvalorizado.",
-          "price": 52.0,
-          "dy": 11.0,
-          "total": 5.0
+          "prem": "Manutenção da estagnação do mercado de lajes corporativas e compressão adicional de preços.",
+          "price": 53.0,
+          "dy": 9.0,
+          "total": 3.2
         },
         {
           "name": "Base",
-          "prem": "Estabilização das taxas de juros e convergência parcial do P/VP para patamares mais justos (ao redor de 0,75x).",
+          "prem": "Convergência parcial do preço de mercado em direção ao valor patrimonial e estabilidade nos proventos.",
           "price": 75.0,
-          "dy": 9.0,
-          "total": 42.28
+          "dy": 9.89,
+          "total": 36.93
         },
         {
           "name": "Otimista",
-          "prem": "Forte recuperação do segmento de lajes corporativas, fechamento do gap para o valor patrimonial e melhora na valorização das cotas.",
+          "prem": "Retomada forte do ciclo de escritórios corporativos com queda de juros e absorção de vacância.",
           "price": 90.0,
-          "dy": 7.5,
-          "total": 68.5
+          "dy": 10.5,
+          "total": 62.6
         }
       ],
       "bullTriggers": [
-        "Queda na taxa básica de juros (Selic), estimulando a reprecificação positiva de fundos de tijolo.",
-        "Redução do deságio patrimonial com o avanço da ocupação e reajustes de contratos.",
-        "Reconhecimento institucional do valor dos ativos contidos no portfólio."
+        "Aceleração na absorção de espaços vagos e reajustes contratuais",
+        "Queda consistente na taxa básica de juros (Selic), estimulando FIIs de tijolo",
+        "Redução do desconto patrimonial (P/VP se aproximando de 1,00x)"
       ],
       "bearTriggers": [
-        "Manutenção da Selic em patamares elevados por período prolongado, mantendo a atratividade da renda fixa.",
-        "Eventuais pedidos de rescisão ou aumento de vacância nos principais ativos da carteira.",
-        "Dificuldade sistêmica na reciclagem de portfólio do mercado de lajes corporativas."
+        "Manutenção da taxa de juros em patamares elevados por período prolongado",
+        "Devolução de áreas por grandes locatários nos edifícios do portfólio"
       ],
-      "profile": "Indicado para investidores de perfil moderado a arrojado que buscam exposição ao mercado imobiliário de tijolo (lajes corporativas) com forte desconto patrimonial, aceitando a volatilidade de curto prazo em troca de um fluxo de renda recorrente e potencial de ganho de capital no longo prazo.",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Investidor com perfil moderado/arrojado, focado em ganho de capital com desconto patrimonial e geração de renda recorrente isenta em FIIs de tijolo.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "KNRI11": {
       "ticker": "KNRI11",
@@ -13776,146 +13801,151 @@
       "manager": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
       "category": "Tijolo",
       "segment": "Multicategoria",
-      "typeTag": "Tijolo",
-      "database": "2026-12-16",
-      "price": 147.39,
-      "vpc": 163.177960471417,
-      "pvp": 0.9032,
-      "var30d": -0.0746,
-      "var12m": -1.1402,
+      "typeTag": "Tijolo - Multicategoria",
+      "database": "2026-12-23",
+      "price": 157.96,
+      "vpc": 163.665554530525,
+      "pvp": 0.9651,
+      "var30d": 12.4271,
+      "var12m": 1.2045,
       "min52": 139.72,
       "max52": 171.45,
-      "pl": "R$ 4,60 bi",
-      "marketCap": "R$ 4,30 bi",
-      "liquidity": "R$ 6,43 mi/dia",
-      "dy12m": 9.0983,
+      "pl": "R$ 4,62 bi",
+      "marketCap": "R$ 4,88 bi",
+      "liquidity": "R$ 6,46 mi/dia",
+      "dy12m": 8.4895,
       "lastDiv": 1.1,
-      "ffoYield": "9.50%",
-      "opMain": "Tijolo",
-      "opSub": "Logística e Lajes Corporativas",
+      "ffoYield": "Não aplicável",
+      "opMain": "Imóveis Comerciais e Logísticos",
+      "opSub": "Lajes e Galpões",
       "overallScore": 8.2,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 139,00 a R$ 148,00",
-      "buyMin": 139.0,
-      "buyMax": 148.0,
-      "buyStatus": "Na zona de compra",
-      "targetPrice": 163.18,
-      "baseUpside": 10.71,
-      "baseDY": 9.1,
-      "baseTotalReturn": 19.81,
-      "summary": "O KNRI11 é um dos FIIs de tijolo mais tradicionais e resilientes da B3, focado em ativos logísticos e lajes corporativas de alto padrão. Atualmente negociado com desconto patrimonial (P/VP de 0,90x), o fundo apresenta sólida liquidez diária, boa diversificação com 17 edifícios e gestão profissional reconhecida da Kinea.",
+      "buyZone": "R$ 150,00 - R$ 160,00",
+      "buyMin": 150.0,
+      "buyMax": 160.0,
+      "buyStatus": "Na Zona de Compra",
+      "targetPrice": 168.0,
+      "baseUpside": 6.36,
+      "baseDY": 8.49,
+      "baseTotalReturn": 14.85,
+      "summary": "O KNRI11 é um dos FIIs de tijolo mais tradicionais da B3, com foco em lajes corporativas e galpões logísticos de alto padrão. Atualmente negociado com leve desconto patrimonial (P/VP de 0,96x) e vacância financeira controlada. Apresenta boa liquidez diária e portfólio diversificado em 17 edifícios.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,90x"
+          "value": "0,97x"
         },
         {
           "label": "Dividend Yield 12M",
-          "value": "9,10%"
+          "value": "8,49%"
         },
         {
           "label": "Liquidez Média Diária",
-          "value": "R$ 6,43 mi/dia"
+          "value": "R$ 6,46 mi/dia"
         },
         {
           "label": "Vacância Física",
-          "value": "7,48%"
+          "value": "1,73%"
+        },
+        {
+          "label": "Vacância Financeira",
+          "value": "4,52%"
         }
       ],
       "news": [
         {
-          "date": "Thu, 03 Dec 2026",
-          "text": "KNRI11 lucra R$ 26,5 milhões e reduz vacância; veja quanto - Fiis"
+          "date": "06/12/2026",
+          "text": "KNRI11 fecha novas locações e mantém dividendo; veja valores."
         },
         {
-          "date": "Tue, 01 Dec 2026",
-          "text": "Dividendos do KNRI11 foram anunciados; veja quanto o fundo vai distribuir - Fiis"
+          "date": "03/12/2026",
+          "text": "KNRI11 lucra R$ 26,5 milhões e reduz vacância."
         },
         {
-          "date": "Sun, 06 Dec 2026",
-          "text": "KNRI11 mantém dividendo de R$ 1,10 e reduz vacância física - melhorinvestimento.net"
+          "date": "01/12/2026",
+          "text": "Dividendos do KNRI11 anunciados em R$ 1,10 por cota."
         }
       ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
           "score": 8.5,
-          "detail": "Portfólio composto por 17 edifícios de lajes corporativas e galpões logísticos bem localizados e de padrão construtivo elevado."
+          "detail": "Portfólio composto por 17 ativos imobiliários bem localizados, concentrados em lajes corporativas e galpões logísticos de padrão A e A+."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 7.5,
-          "detail": "Vacância física reportada em 7,48%, com recente tendência de redução e boa diversificação de locatários."
+          "score": 8.0,
+          "detail": "Vacância física em patamar reduzido de 1,73% e vacância financeira em 4,52%, demonstrando resiliência e boa absorção dos espaços."
         },
         {
           "name": "Renda & Previsibilidade",
-          "score": 8.0,
-          "detail": "Distribuição recorrente mantida em patamares estáveis (último provento de R$ 1,10 por cota), oferecendo previsibilidade de fluxo."
+          "score": 8.2,
+          "detail": "Distribuição recorrente de rendimentos com patamar estável (último provento de R$ 1,10), entregando DY 12M de 8,49%."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 8.5,
-          "detail": "Excelente liquidez média diária de R$ 6,43 milhões/dia. Passivos com obrigações de securitização/aquisições controlados frente ao PL."
+          "score": 8.0,
+          "detail": "Passivo total reportado inclui obrigações por securitização e aquisições, mas a liquidez diária é excelente, média de R$ 6,46 mi/dia."
         },
         {
           "name": "Gestão & Governança",
-          "score": 9.0,
-          "detail": "Gestão ativa a cargo da Kinea (Intrag), referência institucional no mercado de FIIs pela transparência e rigor técnico."
+          "score": 8.5,
+          "detail": "Gestão sob responsabilidade da Kinea Investimentos, uma das maiores e mais respeitadas administradoras e gestoras do mercado de FIIs."
         },
         {
           "name": "Valuation (P/VP)",
           "score": 8.0,
-          "detail": "Negociado abaixo do valor patrimonial, com P/VP de 0,90x, abrindo margem de segurança atrativa para o investidor de longo prazo."
+          "detail": "Negociado com P/VP de 0,96x, oferecendo desconto em relação ao seu valor patrimonial de R$ 163,67 por cota."
         }
       ],
       "greenFlags": [
-        "Negociado com desconto sobre o valor patrimonial (P/VP de 0,90x)",
-        "Elevada liquidez diária na B3 (média superior a R$ 6 milhões)",
-        "Portfólio diversificado com 17 ativos imobiliários de qualidade"
+        "Desconto patrimonial (P/VP abaixo de 1,00x)",
+        "Baixa vacância física (1,73%) e financeira controlada",
+        "Alta liquidez diária na B3 (superior a R$ 6 mi/dia)",
+        "Portfólio diversificado com 17 ativos de tijolo de alta qualidade"
       ],
       "redFlags": [
-        "Vacância física em torno de 7,48% requer monitoramento contínuo",
-        "Exposição a obrigações por securitização de recebíveis e aquisições"
+        "Presença de obrigações de aquisição e securitização no passivo do fundo",
+        "Sensibilidade do setor de lajes corporativas aos ciclos macroeconômicos"
       ],
-      "methodology": "Análise fundamentalista de fundos imobiliários baseada em critérios estritamente imobiliários e de crédito, avaliando múltiplos patrimoniais, qualidade física dos ativos, estrutura de capital, governança da gestora e consistência de rendimentos isentos de IR para pessoas físicas conforme a Lei 11.033/2004.",
+      "methodology": "A análise imobiliária considera estritamente critérios de tijolo, avaliando P/VP, vacância, qualidade técnica dos imóveis, alavancagem por obrigações e perfil de distribuição de renda, sem uso de indicadores de ações.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento da vacância e descompressão de preços nos ativos corporativos e logísticos.",
-          "price": 135.0,
-          "dy": 8.2,
-          "total": 1.5
+          "prem": "Aumento da vacância em ativos de lajes corporativas e pressão inflacionária elevando o passivo.",
+          "price": 145.0,
+          "dy": 7.8,
+          "total": 3.0
         },
         {
           "name": "Base",
-          "prem": "Manutenção do patamar de distribuição atual e convergência gradual do P/VP para 1,00x.",
-          "price": 163.18,
-          "dy": 9.1,
-          "total": 19.81
+          "prem": "Manutenção da ocupação atual, estabilidade nos dividendos e fechamento gradual do desconto patrimonial.",
+          "price": 168.0,
+          "dy": 8.3,
+          "total": 14.85
         },
         {
           "name": "Otimista",
-          "prem": "Queda adicional na vacância, reajustes contratuais positivos e avanço do valor patrimonial.",
-          "price": 175.0,
-          "dy": 9.5,
-          "total": 28.4
+          "prem": "Queda adicional na vacância, novas locações acima do preço médio e valorização dos imóveis da carteira.",
+          "price": 180.0,
+          "dy": 8.8,
+          "total": 22.5
         }
       ],
       "bullTriggers": [
-        "Recuperação cíclica do mercado de lajes corporativas",
-        "Novas locações que reduzam ainda mais a vacância física",
-        "Apreciação do valor de mercado em direção ao valor patrimonial (fechamento do P/VP)"
+        "Novas locações em áreas atualmente vagas com reajustes positivos",
+        "Redução adicional da taxa de juros básica (Selic), estimulando a classe de tijolo",
+        "Valorização dos ativos subjacentes em carteira"
       ],
       "bearTriggers": [
-        "Possíveis devoluções de áreas por grandes locatários",
-        "Manutenção de taxas de juros macroeconômicas em patamares elevados por período prolongado",
-        "Eventuais pressões operacionais nos ativos do portfólio"
+        "Devolução de áreas corporativas importantes por grandes inquilinos",
+        "Aumento expressivo da inflação impactando os custos operacionais e passivos",
+        "Cenário macroeconômico adverso com alta prolongada de juros"
       ],
-      "profile": "Fundo imobiliário de tijolo (multicategoria) voltado para investidores que buscam exposição a imóveis comerciais e logísticos de primeiro linha, com foco em geração de renda mensal recorrente e potencial ganho de capital pelo desconto patrimonial.",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Investidor com perfil moderado que busca exposição ao mercado imobiliário físico (tijolo) com foco em renda recorrente mensal, diversificação em galpões e lajes, e potencial de ganho de capital via desconto sobre o valor patrimonial.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "MCCI11": {
       "ticker": "MCCI11",
@@ -13923,48 +13953,52 @@
       "manager": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
       "category": "Papel",
       "segment": "Multicategoria",
-      "typeTag": "Papel (Recebíveis Imobiliários)",
-      "database": "2026-12-16",
-      "price": 82.0,
+      "typeTag": "CRIs / Recebíveis",
+      "database": "2026-12-23",
+      "price": 89.64,
       "vpc": 94.754061,
-      "pvp": 0.8654,
-      "var30d": -4.9826,
-      "var12m": -7.2398,
-      "min52": 81.22,
+      "pvp": 0.946,
+      "var30d": 4.2447,
+      "var12m": -0.5657,
+      "min52": 80.87,
       "max52": 97.89,
-      "pl": "R$ 1,61 bi",
-      "marketCap": "R$ 1,39 bi",
-      "liquidity": "R$ 5,44 mi/dia",
-      "dy12m": 14.6341,
+      "pl": "R$ 1.607.031.149,03",
+      "marketCap": "R$ 1.520.000.000,00",
+      "liquidity": "R$ 5,84 mi/dia",
+      "dy12m": 13.3869,
       "lastDiv": 1.0,
       "ffoYield": "N/D",
-      "opMain": "CRIs / Recebíveis",
-      "opSub": "Multicategoria / Papel",
-      "overallScore": 8.1,
+      "opMain": "CRIs / Recebíveis Imobiliários",
+      "opSub": "Fundos de Papel",
+      "overallScore": 8.0,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 81,00 - R$ 86,00",
-      "buyMin": 81.0,
-      "buyMax": 86.0,
-      "buyStatus": "Na Zona de Compra",
+      "buyZone": "Abaixo de R$ 92,00",
+      "buyMin": 80.87,
+      "buyMax": 92.0,
+      "buyStatus": "Na zona de compra",
       "targetPrice": 94.75,
-      "baseUpside": 15.55,
-      "baseDY": 14.63,
-      "baseTotalReturn": 30.18,
-      "summary": "O MCCI11 é um FII de papel de expressão no mercado, negociado com um desconto relevante (P/VP de 0,87) e apresentando um Dividend Yield de 14,63% nos últimos 12 meses. A gestão demonstra atividade ao alocar capital em CRIs robustos (como a operação de R$ 145 milhões com imóvel locado ao Google). O passivo total informado é de R$ 1,23 milhão frente a ativos de R$ 1,61 bilhão, evidenciando uma estrutura equilibrada sem alavancagem financeira relevante por obrigações de aquisição.",
+      "baseUpside": 5.7,
+      "baseDY": 13.39,
+      "baseTotalReturn": 19.09,
+      "summary": "O MCCI11 é um fundo de papel gerido pela Mauá Capital e administrado pelo BTG Pactual, com foco em CRIs de diversas categorias. Negocia com um desconto patrimonial saudável (P/VP de 0,95x) e apresenta distribuição recorrente consistente de R$ 1,00 por cota, entregando um dividend yield anualizado atrativo de 13,39% num contexto de Selic em 13,75%. A carteira de ativos possui bom nível de diversificação e liquidez média diária robusta de cerca de R$ 5,84 milhões.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,87x"
+          "value": "0,95x"
         },
         {
-          "label": "Dividend Yield (12M)",
-          "value": "14,64%"
+          "label": "Dividend Yield 12M",
+          "value": "13,39%"
+        },
+        {
+          "label": "Último Provento",
+          "value": "R$ 1,00"
         },
         {
           "label": "Liquidez Média Diária",
-          "value": "R$ 5,44 mi/dia"
+          "value": "R$ 5,84 mi/dia"
         },
         {
           "label": "Patrimônio Líquido",
@@ -13973,95 +14007,91 @@
       ],
       "news": [
         {
-          "date": "10/12/2026",
-          "text": "MCCI11 paga R$ 1,00 por cota em dezembro; veja quem recebe."
+          "date": "2026-12-10",
+          "text": "MCCI11 anuncia o pagamento de R$ 1,00 por cota em dezembro, mantendo a constância de distribuição e atratividade para os cotistas."
         },
         {
-          "date": "27/11/2026",
-          "text": "MCCI11 investe R$ 145 milhões em CRI com imóvel locado ao Google."
-        },
-        {
-          "date": "10/12/2026",
-          "text": "MCCI11 paga R$ 1,00 por cota com yield de 1,14% no mês."
+          "date": "2026-12-23",
+          "text": "Fundo reporta portfólio diversificado em CRIs com garantias estruturadas e liquidez adequada."
         }
       ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
-          "score": 8.5,
-          "detail": "Portfólio diversificado em CRIs com 50 posições ativas e garantias de qualidade, incluindo crédito corporativo de primeira linha como a operação vinculada ao Google."
+          "score": 8.0,
+          "detail": "Portfólio composto majoritariamente por CRIs com garantias robustas (como alienação fiduciária e cotas subordinadas) e diversificação multissetorial."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 8.0,
-          "detail": "Foco em recebíveis imobiliários (CRIs e FIIs do segmento), sem histórico recente de inadimplência sistêmica reportada e diversificação adequada por emissor."
+          "score": 8.5,
+          "detail": "Tratando-se de um FII de papel, o risco de crédito é mitigado por LTVs conservadores em diversas operações e covenants monitorados pela gestora."
         },
         {
           "name": "Renda & Previsibilidade",
           "score": 8.5,
-          "detail": "Manutenção consistente de patamares de distribuição de R$ 1,00 por cota nos últimos 12 meses, sustentando um DY anualizado atrativo de 14,63%."
+          "detail": "Histórico consistente de distribuição de R$ 1,00 por cota ao longo dos últimos 12 meses, gerando um DY de 13,39% ao ano."
         },
         {
           "name": "Alavancagem & Liquidez",
           "score": 8.0,
-          "detail": "Passivo total muito baixo (R$ 1,23 milhão) em relação aos ativos (R$ 1,61 bi) e alta liquidez na B3 com média de R$ 5,44 milhões negociados por dia."
+          "detail": "Passivo total reduzido frente ao PL e liquidez diária expressiva na B3 na faixa de R$ 5,84 milhões por dia."
         },
         {
           "name": "Gestão & Governança",
           "score": 8.0,
-          "detail": "Administrado pelo BTG Pactual e gerido ativamente pela Mauá Capital, demonstrando capacidade de alocação e originação de operações de crédito imobiliário."
+          "detail": "Gestão ativa a cargo da Mauá Capital e administração do BTG Pactual, com relatórios gerenciais transparentes e disciplinados."
         },
         {
           "name": "Valuation (P/VP)",
           "score": 8.0,
-          "detail": "Negociado a um P/VP de 0,87x, o que representa um desconto expressivo de cerca de 13% sobre o valor patrimonial de R$ 94,75 por cota."
+          "detail": "Negociado a P/VP de 0,946x, o fundo oferece margem de segurança ao ser adquirido abaixo do seu valor patrimonial por cota (R$ 94,75)."
         }
       ],
       "greenFlags": [
-        "Desconto patrimonial atrativo com P/VP de 0,87x",
-        "Elevada liquidez diária média superior a R$ 5 milhões",
-        "Dividend Yield de 12 meses robusto em 14,63%",
-        "Alocação recente em ativos de crédito de primeiríssima linha (ex: locatário Google)"
+        "Negociação com desconto patrimonial (P/VP de 0,95x)",
+        "Dividend yield atrativo de 13,39% nos últimos 12 meses",
+        "Excelente liquidez média diária superior a R$ 5 milhões",
+        "Constância na distribuição de rendimentos (R$ 1,00/cota linear)"
       ],
       "redFlags": [
-        "Oscilação recente da cotação no mercado secundário (variação negativa de 30 dias de -4,98%)",
-        "Sensibilidade da carteira indexada a variações macroeconômicas de inflação e juros"
+        "Sensibilidade a oscilações macroeconômicas e à marcação a mercado dos indexadores dos CRIs",
+        "Exposição ao risco de crédito inerente ao mercado de recebíveis imobiliários"
       ],
-      "methodology": "Análise quantitativa e qualitativa baseada estritamente nos relatórios informados e dados de mercado da B3, avaliando múltiplos de preço, segurança de crédito, governança e alavancagem.",
+      "methodology": "A análise fundamenta-se nos critérios estabelecidos para FIIs de Papel, avaliando o P/VP, perfil de risco das garantias dos CRIs, previsibilidade dos rendimentos, alavancagem, liquidez diária e histórico de gestão, em conformidade com as diretrizes da CVM Res. 20/2021.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento dos spreads de crédito e inadimplência pontual em CRIs da carteira, mantendo a cotação pressionada.",
-          "price": 75.0,
-          "dy": 13.0,
-          "total": 21.0
+          "prem": "Aumento da inadimplência no mercado de CRIs ou abertura expressiva nas taxas de juros, pressionando o valor de mercado dos títulos da carteira.",
+          "price": 82.0,
+          "dy": 11.5,
+          "total": 5.0
         },
         {
           "name": "Base",
-          "prem": "Convergência gradual do preço da cota rumo ao valor patrimonial e manutenção dos rendimentos atuais de R$ 1,00/cota.",
+          "prem": "Manutenção da capacidade de pagamento dos emissores de CRIs e constância na distribuição de rendimentos em patamares atuais.",
           "price": 94.75,
-          "dy": 14.63,
-          "total": 30.18
+          "dy": 13.0,
+          "total": 19.09
         },
         {
           "name": "Otimista",
-          "prem": "Queda na curva de juros, fechamento do desconto do P/VP e valorização adicional das cotas no mercado secundário.",
-          "price": 102.0,
-          "dy": 15.0,
-          "total": 39.26
+          "prem": "Convergência do preço da cota ao valor patrimonial e melhora na marcação a mercado dos ativos da carteira com queda nos juros futuros.",
+          "price": 98.0,
+          "dy": 13.5,
+          "total": 26.5
         }
       ],
       "bullTriggers": [
-        "Fechamento do desconto patrimonial com o P/VP retornando a 1,00x",
-        "Novas alocações em CRIs de alta qualidade com spreads elevados",
-        "Corte na taxa Selic tornando os rendimentos nominais dos FIIs de papel ainda mais competitivos"
+        "Recuperação das cotas em direção ao valor patrimonial (P/VP de 1,00x)",
+        "Manutenção de distribuições mensais recorrentes e robustas",
+        "Possível queda na taxa Selic, atraindo mais fluxo para FIIs de papel de boa qualidade"
       ],
       "bearTriggers": [
-        "Aumento persistente da inflação ou juros básicos impactando o spread de carregamento",
-        "Eventos de estresse ou default em emissores da carteira de CRIs"
+        "Possíveis eventos de crédito ou reestruturação em CRIs específicos da carteira",
+        "Aumento persistente da inflação ou juros que afetem a saúde dos devedores"
       ],
-      "profile": "Investidor com perfil moderado a arrojado que busca fluxo de caixa recorrente isento de Imposto de Renda para pessoas físicas (conforme Lei 11.033/2004) através de recebíveis imobiliários de qualidade com desconto patrimonial.",
-      "reviewDate": "2026-12-16",
+      "profile": "FII de papel focado em CRIs, ideal para investidores que buscam renda recorrente mensal isenta de Imposto de Renda (conforme Lei 11.033/2004) e diversificação em recebíveis imobiliários com margem de segurança via desconto patrimonial.",
+      "reviewDate": "2026-12-23",
       "reportDate": "2026-11-01"
     },
     "PORD11": {
@@ -14069,132 +14099,151 @@
       "name": "POLO CREDITO IMOBILIARIO - FUNDO DE INVESTIMENTO IMOBILIARIO",
       "manager": "OLIVEIRA TRUST DTVM S.A.",
       "category": "Papel",
-      "segment": "Multicategoria / Recebíveis",
-      "typeTag": "Papel",
-      "database": "2026-12-16",
-      "price": 7.28,
-      "vpc": 9.55146603949442,
-      "pvp": 0.7622,
-      "var30d": -9.0,
-      "var12m": -8.43,
-      "min52": 7.19,
+      "segment": "Multicategoria",
+      "typeTag": "Recebíveis / CRI",
+      "database": "2026-12-23",
+      "price": 7.63,
+      "vpc": 9.5520239678144,
+      "pvp": 0.7988,
+      "var30d": 1.1936,
+      "var12m": -4.9813,
+      "min52": 7.17,
       "max52": 8.8,
-      "pl": "R$ 356.114.471,95",
-      "marketCap": "R$ 271.251.488,48",
-      "liquidity": "R$ 574.869,70/dia",
-      "dy12m": 16.147,
+      "pl": "R$ 356.135.273,61",
+      "marketCap": "R$ 271.731.217,73",
+      "liquidity": "R$ 575.331,81/dia",
+      "dy12m": 15.4063,
       "lastDiv": 0.094,
-      "ffoYield": "N/D",
-      "opMain": "CRIs e Ativos de Crédito",
-      "opSub": "Fundos de Recebíveis Imobiliários",
+      "ffoYield": "N/A",
+      "opMain": "CRIs",
+      "opSub": "Fundo de Papel / Multiestratégia",
       "overallScore": 6.8,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 7,19 - R$ 7,80",
-      "buyMin": 7.19,
+      "buyZone": "R$ 7,17 - R$ 7,80",
+      "buyMin": 7.17,
       "buyMax": 7.8,
-      "buyStatus": "Na zona de compra",
-      "targetPrice": 8.59,
-      "baseUpside": 18.0,
-      "baseDY": 15.5,
-      "baseTotalReturn": 33.5,
-      "summary": "O PORD11 é um fundo de papel negociado com um desconto patrimonial relevante (P/VP de 0,76x), oferecendo um dividend yield elevado de 16,15% ao ano com base nos últimos 12 meses. O passivo total do fundo é de R$ 4.908.495,78 (lembrando que passivo total não equivale a dívida financeira), mantendo uma posição sólida em CRIs e cotas de FIIs.",
+      "buyStatus": "Na Zona de Compra",
+      "targetPrice": 9.17,
+      "baseUpside": 20.18,
+      "baseDY": 14.5,
+      "baseTotalReturn": 34.68,
+      "summary": "O PORD11 é um fundo de papel e recebíveis imobiliários gerido ativamente pela Oliveira Trust, negociado com um expressivo desconto patrimonial (P/VP de 0,80x). O fundo apresenta histórico de distribuição elevado com dividend yield anualizado acima de 15% e tem demonstrado agilidade tática em negociações secundárias, como o recente ganho de capital em cotas do KNIP11. Destaca-se também pela estruturação de garantias em suas operações de crédito com LTV inferior a 50%.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,76x"
+          "value": "0,80x"
         },
         {
-          "label": "DY 12M",
-          "value": "16,15%"
+          "label": "Dividend Yield 12M",
+          "value": "15,41%"
         },
         {
-          "label": "Cotação Atual",
-          "value": "R$ 7,28"
+          "label": "Último Provento",
+          "value": "R$ 0,094"
         },
         {
-          "label": "Valor Patrimonial",
-          "value": "R$ 9,55"
+          "label": "Liquidez Média Diária",
+          "value": "R$ 575.331,81"
+        },
+        {
+          "label": "Patrimônio Líquido",
+          "value": "R$ 356.135.273,61"
+        },
+        {
+          "label": "Número de Cotistas",
+          "value": "51.099"
         }
       ],
-      "news": [],
+      "news": [
+        {
+          "date": "23/12/2026",
+          "text": "PORD11 obtém ganho de capital de 4,8% em menos de um mês com operações táticas no mercado secundário envolvendo cotas do KNIP11."
+        },
+        {
+          "date": "21/12/2026",
+          "text": "Divulgação do relatório gerencial mais recente detalhando a alocação da carteira de CRIs e FIIs, reforçando o foco em garantias com LTV abaixo de 50%."
+        }
+      ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
-          "score": 6.5,
-          "detail": "Portfólio concentrado primordialmente em CRIs (R$ 244,06 milhões) e posições em FIIs (R$ 33,76 milhões), totalizando 44 posições ativas."
+          "score": 7.0,
+          "detail": "Carteira composta majoritariamente por CRIs (R$ 244,19M) e cotas de FIIs (R$ 33,81M), totalizando dezenas de posições diversificadas com exigência de garantias robustas (LTV inferior a 50%)."
         },
         {
           "name": "Vacância / Crédito",
           "score": 7.0,
-          "detail": "Tratando-se de um fundo de papel, o risco principal reside na qualidade do crédito dos CRIs. Não há dados oficiais de inadimplência informados, exigindo monitoramento contínuo das garantias (LTV)."
+          "detail": "Como fundo de papel focado em recebíveis imobiliários e ativos de crédito, o risco de vacância física não se aplica diretamente; o monitoramento concentra-se na adimplência e nas garantias reais atreladas aos CRIs."
         },
         {
           "name": "Renda & Previsibilidade",
           "score": 7.5,
-          "detail": "Histórico consistente de rendimentos mensais (último provento de R$ 0,094), gerando um DY de 16,15% a.a., porém sujeito às oscilações dos indexadores de inflação e juros."
+          "detail": "Entrega patamares elevados de dividend yield anualizado (15,41%), sustentados por distribuições mensais consistentes (último provento de R$ 0,094), combinando renda recorrente com ganhos de capital eventuais."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 6.8,
-          "detail": "Liquidez média diária de R$ 574,87 mil, adequada para o porte. Passivo total reportado de R$ 4,91 milhões, sem obrigações de securitização ou aquisição de imóveis vinculadas."
+          "score": 6.5,
+          "detail": "Passivo total de R$ 5,24M frente a ativos superiores a R$ 361M. Liquidez diária média em torno de R$ 575 mil na B3, garantindo boa negociabilidade para o investidor pessoa física."
         },
         {
           "name": "Gestão & Governança",
-          "score": 6.5,
-          "detail": "Sob administração da Oliveira Trust DTVM S.A. e gestão ativa da Polo, o fundo possui base robusta de mais de 50 mil cotistas."
+          "score": 7.0,
+          "detail": "Administração e gestão a cargo da Oliveira Trust, demonstrando capacidade de execução tática e reciclagem de portfólio para captura de alpha no mercado secundário."
         },
         {
           "name": "Valuation (P/VP)",
           "score": 8.0,
-          "detail": "Negociado a um P/VP de 0,76x (desconto de 24% em relação ao valor patrimonial de R$ 9,55), oferecendo margem de segurança atrativa."
+          "detail": "Negociado a um P/VP de 0,80x (com cotação a R$ 7,63 frente a um valor patrimonial por cota de R$ 9,55), oferecendo uma margem de segurança interessante para entrada."
         }
       ],
       "greenFlags": [
-        "Desconto patrimonial expressivo (P/VP de 0,76x)",
-        "Dividend Yield de 12 meses elevado em 16,15%",
-        "Liquidez diária saudável em torno de R$ 574 mil"
+        "Desconto relevante sobre o valor patrimonial (P/VP de 0,80x).",
+        "Dividend yield de 12 meses atrativo (15,41%).",
+        "Política de exigência de garantias conservadoras com LTV inferior a 50% em operações de crédito.",
+        "Agilidade da gestão na realização de ganhos de capital táticos."
       ],
       "redFlags": [
-        "Volatilidade histórica e queda recente na cotação (variação de 30 dias de -9,0%)",
-        "Ausência de dados detalhados públicos sobre taxas de captação e LTV individual de cada CRI"
+        "Volatilidade histórica da cotação em função do cenário macroeconômico de taxas de juros elevadas.",
+        "Risco de crédito inerente à classe de recebíveis imobiliários de alto rendimento (High Yield)."
       ],
-      "methodology": "A análise segue os critérios rigorosos para FIIs listados na B3 (CVM Res. 20/2021). Para fundos de papel, avalia-se o P/VP, o carrego da carteira de CRIs, o nível de desconto patrimonial, a liquidez e a previsibilidade de distribuição de rendimentos isentos de IR para pessoas físicas (Lei 11.033/2004).",
+      "methodology": "Análise fundamentada nos critérios regulatórios da CVM Res. 20/2021, avaliando múltiplos patrimoniais (P/VP), histórico de rendimentos, alavancagem, perfil de risco de crédito, garantias e liquidez na B3, sem utilização de indicadores de ações.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Aumento de inadimplência nos CRIs e marcação a mercado negativa dos ativos.",
-          "price": 6.55,
-          "dy": 14.0,
-          "total": 20.5
+          "prem": "Aumento da inadimplência nos CRIs da carteira ou deterioração macroeconômica prolongada com juros altos.",
+          "price": 6.85,
+          "dy": 13.0,
+          "total": 19.85
         },
         {
           "name": "Base",
-          "prem": "Manutenção do patamar de distribuição atual e fechamento parcial do desconto do P/VP.",
-          "price": 8.59,
-          "dy": 15.5,
-          "total": 33.5
+          "prem": "Manutenção do patamar de distribuição atual, captura pontual de ganhos de capital e fechamento parcial do desconto patrimonial.",
+          "price": 8.5,
+          "dy": 14.5,
+          "total": 23.0
         },
         {
           "name": "Otimista",
-          "prem": "Recuperação expressiva dos ativos de crédito e convergência da cotação para o valor patrimonial.",
+          "prem": "Queda na curva de juros, melhora generalizada no mercado de capitais e convergência da cotação em direção ao valor patrimonial.",
           "price": 9.55,
-          "dy": 16.0,
-          "total": 38.0
+          "dy": 15.0,
+          "total": 25.0
         }
       ],
       "bullTriggers": [
-        "Convergência do preço da cota em direção ao valor patrimonial (R$ 9,55)",
-        "Manutenção de distribuições de rendimentos atrativas acima de 1,0% ao mês"
+        "Convergência do P/VP em direção à paridade (1,00x) conforme o mercado reavalia os ativos subjacentes.",
+        "Sucesso na reciclagem de portfólio e geração adicional de ganhos de capital.",
+        "Manutenção da alta rentabilidade dos CRIs em um cenário de Selic elevada."
       ],
       "bearTriggers": [
-        "Eventuais reestruturações ou calotes em CRIs da carteira",
-        "Pressão vendedora continuada no mercado secundário de FIIs de papel"
+        "Eventuais eventos de crédito ou reestruturação em devedores da carteira de CRIs.",
+        "Pressão vendedora no mercado secundário de FIIs de papel devido à competição com títulos de renda fixa isentos."
       ],
-      "profile": "Fundo de papel (recebíveis imobiliários) voltado para investidores que buscam alta renda mensal e aceitam a volatilidade de preço de mercado em troca de um desconto patrimonial relevante.",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Fundo imobiliário de papel (recebíveis) voltado para investidores com perfil moderado/arrojado que buscam alta renda mensal e potencial de valorização por meio da compra com desconto patrimonial.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "RBRY11": {
       "ticker": "RBRY11",
@@ -14202,48 +14251,48 @@
       "manager": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
       "category": "Papel",
       "segment": "Multicategoria",
-      "typeTag": "CRIs",
-      "database": "2026-12-16",
-      "price": 69.99,
+      "typeTag": "Papel / Recebíveis",
+      "database": "2026-12-23",
+      "price": 73.49,
       "vpc": 99.433193,
-      "pvp": 0.7039,
-      "var30d": -6.87,
-      "var12m": -26.12,
-      "min52": 68.38,
+      "pvp": 0.7391,
+      "var30d": -0.716,
+      "var12m": -24.1511,
+      "min52": 68.0,
       "max52": 99.99,
-      "pl": "R$ 1,27 bi",
-      "marketCap": "R$ 890 mi",
-      "liquidity": "R$ 4,03 mi/dia",
-      "dy12m": 17.9311,
+      "pl": "R$ 1.27 bi",
+      "marketCap": "R$ 938 mi",
+      "liquidity": "R$ 3,87 mi/dia",
+      "dy12m": 17.0772,
       "lastDiv": 1.0,
       "ffoYield": "N/D",
-      "opMain": "Fundo de Recebimentos Imobiliários (Papel)",
-      "opSub": "CRIs e cotas de FIIs",
-      "overallScore": 7.2,
+      "opMain": "CRIs",
+      "opSub": "Recebíveis Imobiliários",
+      "overallScore": 6.8,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 68,00 - R$ 73,00",
-      "buyMin": 68.0,
-      "buyMax": 73.0,
-      "buyStatus": "Na zona de compra",
-      "targetPrice": 85.0,
-      "baseUpside": 21.45,
-      "baseDY": 15.0,
-      "baseTotalReturn": 36.45,
-      "summary": "O RBRY11 (Patria Crédito FII) negocia com um desconto patrimonial acentuado (P/VP de 0,70x), refletindo a reprecificação recente da cota no mercado secundário. O fundo apresenta forte histórico de rendimentos, com DY de 12M em 17,93% e pagamento recente de R$ 1,00 por cota. Possui alocação expressiva em CRIs e ativos líquidos, gerando atratividade para investidores focados em renda de crédito imobiliário.",
+      "buyZone": "R$ 70,00 - R$ 76,00",
+      "buyMin": 70.0,
+      "buyMax": 76.0,
+      "buyStatus": "Na Zona de Compra",
+      "targetPrice": 90.0,
+      "baseUpside": 22.46,
+      "baseDY": 16.3,
+      "baseTotalReturn": 38.76,
+      "summary": "O RBRY11 é um fundo de papel (recebíveis imobiliários) gerido e administrado sob forte desconto patrimonial, negociado a um P/VP de 0,74x. O fundo apresenta forte dividendo nos últimos 12 meses (17,08% a.a.) e provento mensal recente de R$ 1,00 por cota. Embora existam algumas operações de crédito em acompanhamento ou watchlist com gatilhos controlados e garantias adicionais, o expressivo desconto em relação ao valor patrimonial (R$ 99,43) oferece margem de segurança para investidores com perfil focado em renda e crédito estruturado.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,70x"
+          "value": "0,74x"
         },
         {
           "label": "DY 12M",
-          "value": "17,93%"
+          "value": "17,08%"
         },
         {
           "label": "Liquidez Média",
-          "value": "R$ 4,03 mi/dia"
+          "value": "R$ 3,87 mi/dia"
         },
         {
           "label": "Patrimônio Líquido",
@@ -14252,90 +14301,91 @@
       ],
       "news": [
         {
-          "date": "16/12/2026",
-          "text": "IRIM11, RBRY11 e mais FIIs pagam dividendos hoje (16); veja valores."
+          "date": "30/11/2026",
+          "text": "RBRY11: FII paga dividendos e operações de crédito geram receita expressiva para o fundo."
         },
         {
-          "date": "10/12/2026",
-          "text": "RBRY11 anuncia dividendos de R$ 1 por cota; veja data de pagamento."
+          "date": "23/12/2026",
+          "text": "Divulgação de relatório gerencial detalhando a alocação em CRIs e status de monitoramento de garantias."
         }
       ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
-          "score": 7.5,
-          "detail": "Portfólio diversificado em CRIs e ativos alvo com garantias estruturadas geridas pelo ecossistema do Pátria."
+          "score": 7.0,
+          "detail": "Carteira diversificada em CRIs e cotas de FIIs, com garantias reais como alienação fiduciária, embora exija monitoramento de operações pontuais em watchlist."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 7.5,
-          "detail": "Tratando-se de fundo de papel, o risco principal reside no crédito dos emissores de CRIs, sem inadimplência sistêmica reportada e passivo total reduzido."
+          "score": 6.5,
+          "detail": "Operações de crédito com monitoramento de LTV e garantias adicionais (dação e assessoria jurídica), sem inadimplência declarada e com gatilhos controlados."
         },
         {
           "name": "Renda & Previsibilidade",
-          "score": 8.0,
-          "detail": "Distribuição recorrente sólida, com último dividendo de R$ 1,00 por cota e patamar de DY anualizado de dois dígitos."
+          "score": 7.5,
+          "detail": "Distribuição de dividendos atrativa com patamar recente de R$ 1,00 por cota e DY de 12 meses superior a 17%, superando a inflação e a Selic."
         },
         {
           "name": "Alavancagem & Liquidez",
           "score": 7.0,
-          "detail": "Liquidez diária robusta na faixa de R$ 4,03 milhões/dia e passivo total conservador frente ao patrimônio."
+          "detail": "Boa liquidez diária na B3 (média de R$ 3,87 mi/dia) e passivo total reduzido frente ao patrimônio líquido bilionário."
         },
         {
           "name": "Gestão & Governança",
           "score": 7.0,
-          "detail": "Administrado pelo BTG Pactual e gerido sob chancela de mercado reconhecida, mantendo transparência com cotistas."
+          "detail": "Administração BTG Pactual e gestão ativa com histórico de reestruturação de garantias e busca por equalização de risco/retorno."
         },
         {
           "name": "Valuation (P/VP)",
-          "score": 9.0,
-          "detail": "Excelente ponto de entrada dado o P/VP de 0,70x, oferecendo margem de segurança considerável para fechamento do desconto patrimonial."
+          "score": 8.0,
+          "detail": "Negociado com significativo desconto patrimonial (P/VP de 0,74x), o que confere margem de segurança para o cotista."
         }
       ],
       "greenFlags": [
-        "Desconto expressivo frente ao valor patrimonial (P/VP de 0,70x)",
-        "Dividend yield de 12 meses elevado (17,93%)",
-        "Alta liquidez diária negociada na B3"
+        "Desconto expressivo frente ao valor patrimonial (P/VP de 0,74x)",
+        "Dividend yield de 12 meses robusto em 17,08%",
+        "Alta liquidez diária negociada na B3 (R$ 3,87 mi/dia)"
       ],
       "redFlags": [
-        "Volatilidade recente na cotação de mercado com variação negativa de 12M",
-        "Sensibilidade da marcaada a mercado da carteira de CRIs em cenário de juros elevados"
+        "Existência de operações de crédito em watchlist e acompanhamento próximo",
+        "Volatilidade de curto prazo na cotação e variação negativa em 12 meses"
       ],
-      "methodology": "Análise fundamentada em critérios de crédito e múltiplos de fundos de papel, avaliando P/VP, histórico de proventos, liquidez na B3 e robustez patrimonial.",
+      "methodology": "Análise fundamentalista baseada em critérios estritamente imobiliários e de crédito para FIIs listados na B3, avaliando P/VP, garantias de CRIs, perfil de risco, liquidez, alavancagem e consistência de dividendos (CVM Res. 20/2021).",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Manutenção de estresse macroeconômico e default pontual na carteira de crédito.",
-          "price": 62.0,
+          "prem": "Aumento da inadimplência nos CRIs da carteira ou deterioração adicional das garantias.",
+          "price": 65.0,
           "dy": 14.0,
-          "total": 21.0
+          "total": 3.0
         },
         {
           "name": "Base",
-          "prem": "Estabilização das taxas de juros e convergência parcial da cota para o valor patrimonial.",
+          "prem": "Manutenção do patamar de distribuição atual e fechamento parcial do desconto do P/VP para perto de 0,85x.",
           "price": 85.0,
-          "dy": 15.0,
-          "total": 36.45
+          "dy": 15.5,
+          "total": 28.5
         },
         {
           "name": "Otimista",
-          "prem": "Queda mais acelerada da Selic, reprecificação positiva dos CRIs e recuperação do P/VP para perto de 0,85x.",
-          "price": 92.0,
-          "dy": 16.0,
-          "total": 47.5
+          "prem": "Recuperação do mercado de capitais, reestruturação bem-sucedida de ativos e convergência do P/VP em direção a 1,00x.",
+          "price": 99.43,
+          "dy": 14.5,
+          "total": 50.0
         }
       ],
       "bullTriggers": [
-        "Fechamento da curva de juros futuros no Brasil",
-        "Recuperação da cotação rumo ao valor patrimonial",
-        "Manutenção de patamares elevados de distribuição de dividendos"
+        "Convergência do P/VP em direção ao valor patrimonial de R$ 99,43",
+        "Resolução positiva e recuperação de crédito das operações em watchlist",
+        "Manutenção de patamares elevados de distribuição de proventos"
       ],
       "bearTriggers": [
-        "Elevação adicional e persistente da taxa Selic",
-        "Eventos de crédito adversos em devedores dos CRIs da carteira"
+        "Eventuais perdas de principal em CRIs submetidos a reestruturação",
+        "Queda acentuada na taxa de juros que reduza o carrego dos indexadores de papel",
+        "Pressão vendedora contínua no mercado secundário de FIIs"
       ],
-      "profile": "Fundo de papel voltado para investidores com perfil moderado/arrojado que buscam alta renda recorrente e oportunidade de ganho de capital por meio de desconto patrimonial.",
-      "reviewDate": "2026-12-16",
+      "profile": "Investidor focado em renda e ganho de capital de médio prazo, disposto a tolerar volatilidade em troca de um desconto patrimonial relevante e yield elevado em fundos de papel.",
+      "reviewDate": "2026-12-23",
       "reportDate": "2026-11-01"
     },
     "RZTR11": {
@@ -14344,47 +14394,47 @@
       "manager": "BANCO GENIAL S.A.",
       "category": "Tijolo",
       "segment": "Outros",
-      "typeTag": "Agronegócio",
-      "database": "2026-12-16",
-      "price": 63.2,
-      "vpc": 100.301884025967,
-      "pvp": 0.6301,
-      "var30d": -1.62,
-      "var12m": -33.51,
+      "typeTag": "Terras Agrícolas",
+      "database": "2026-12-23",
+      "price": 67.67,
+      "vpc": 101.82219915265,
+      "pvp": 0.6646,
+      "var30d": 9.3215,
+      "var12m": -30.8785,
       "min52": 61.2,
       "max52": 99.04,
-      "pl": "R$ 1.89 bi",
-      "marketCap": "R$ 1.19 bi",
+      "pl": "R$ 1.919.523.588,21",
+      "marketCap": "R$ 1.298.850.597,29",
       "liquidity": "R$ 3,55 mi/dia",
-      "dy12m": 17.7215,
+      "dy12m": 16.5509,
       "lastDiv": 0.85,
       "ffoYield": "N/D",
-      "opMain": "Exploração agrícola e terras",
-      "opSub": "Arrendamento de fazendas e CRIs",
+      "opMain": "Fundos de Tijolo",
+      "opSub": "Terras Agrícolas e Imóveis Rurais",
       "overallScore": 6.8,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 60,00 - R$ 65,00",
-      "buyMin": 60.0,
-      "buyMax": 65.0,
-      "buyStatus": "Na zona de compra",
-      "targetPrice": 85.0,
-      "baseUpside": 34.49,
-      "baseDY": 14.5,
-      "baseTotalReturn": 48.99,
-      "summary": "O RZTR11 apresenta forte desconto patrimonial negociando a um P/VP de 0,63x, refletindo o pessimismo recente com o setor de terras agrícolas e oscilações nos rendimentos. O fundo possui 28 propriedades e obrigações por aquisição de imóveis de R$ 434,08 milhões em seu passivo, além de um dividend yield de 12M atrativo de 17,72%.",
+      "buyZone": "R$ 61,20 - R$ 70,00",
+      "buyMin": 61.2,
+      "buyMax": 70.0,
+      "buyStatus": "Na Zona de Compra",
+      "targetPrice": 85.5,
+      "baseUpside": 26.3488,
+      "baseDY": 15.0,
+      "baseTotalReturn": 41.3488,
+      "summary": "O RZTR11 é um fundo de tijolo voltado ao agronegócio, focado na aquisição de terras agrícolas e exploração de sale and leaseback. Atualmente é negociado com um desconto patrimonial expressivo (P/VP de 0,66), refletindo ajustes recentes nos dividendos e volatilidade do setor, embora apresente um dividend yield anualizado elevado.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,63x"
+          "value": "0,66"
         },
         {
           "label": "Dividend Yield 12M",
-          "value": "17,72%"
+          "value": "16,55%"
         },
         {
-          "label": "Liquidez Média",
+          "label": "Liquidez Média Diária",
           "value": "R$ 3,55 mi/dia"
         },
         {
@@ -14392,111 +14442,124 @@
           "value": "0,0%"
         }
       ],
-      "news": [],
+      "news": [
+        {
+          "date": "Thu, 10 Dec 2026",
+          "text": "Análises de FIIs: BTAL11, BTRA11 e RZTR11 - InvesTalk"
+        },
+        {
+          "date": "Mon, 07 Dec 2026",
+          "text": "RZTR11 recua 25% em 2026 e sinaliza corte na renda mensal - Suno"
+        },
+        {
+          "date": "Mon, 07 Dec 2026",
+          "text": "RZTR11 acumula queda de 25% e pode ter redução de dividendos"
+        }
+      ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
           "score": 7.5,
-          "detail": "Portfólio diversificado com 28 imóveis agrícolas em regiões produtoras, com maior concentração de 50,97% em um único ativo/locatário relevante."
+          "detail": "Portfólio diversificado com 28 imóveis e forte exposição a terras agrícolas produtivas."
         },
         {
           "name": "Vacância / Crédito",
           "score": 8.0,
-          "detail": "Relata vacância física declarada de 0,0%, indicando forte ocupação das terras em arrendamento e operações estruturadas."
+          "detail": "Vacância física reportada em 0,0%, demonstrando alta absorção dos ativos operacionais."
         },
         {
           "name": "Renda & Previsibilidade",
-          "score": 7.0,
-          "detail": "Rendimentos consistentes no patamar atual de R$ 0,85 por cota, gerando um DY de 12M expressivo de 17,72% com base na cotação atual."
+          "score": 6.0,
+          "detail": "Dividendos recentes ajustados para R$ 0,85/cota, refletindo ambiente macro e reprecificação de contratos."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 6.0,
-          "detail": "Possui obrigações por aquisição de imóveis de R$ 434,08 milhões no passivo total de R$ 721,07 milhões. Liquidez diária saudável de R$ 3,55 milhões."
+          "score": 6.5,
+          "detail": "Presença de obrigações por aquisição de imóveis (R$ 450,49 mi) e passivo total de R$ 693,26 mi; liquidez diária robusta de R$ 3,55 mi."
         },
         {
           "name": "Gestão & Governança",
           "score": 7.0,
-          "detail": "Gestão ativa conduzida com base em teses de valorização de terras e CRIs agrícolas, administrado pelo Banco Genial S.A."
+          "detail": "Gestão ativa pela Riza Asset com histórico de transações estruturadas no agronegócio."
         },
         {
           "name": "Valuation (P/VP)",
-          "score": 8.5,
-          "detail": "Negociado com expressivo desconto patrimonial (P/VP de 0,63x), abrindo margem de segurança para o investidor focado em longo prazo."
+          "score": 9.0,
+          "detail": "Atrativo desconto patrimonial com P/VP de 0,66, oferecendo margem de segurança na cotação atual."
         }
       ],
       "greenFlags": [
-        "Desconto acentuado com P/VP em 0,63x",
-        "Dividend Yield de 12M de 17,72%",
-        "Vacância física zerada (0,0%)"
+        "Desconto patrimonial acentuado (P/VP de 0,66)",
+        "Vacância física zerada",
+        "Boa liquidez secundária na B3 (R$ 3,55 mi/dia)"
       ],
       "redFlags": [
-        "Concentração elevada no maior ativo/locatário (acima de 50%)",
+        "Histórico de redução recente nos proventos mensais",
         "Obrigações por aquisição de imóveis relevantes no passivo",
-        "Volatilidade histórica e drawdown de -37,18%"
+        "Volatilidade elevada da cota no mercado secundário"
       ],
-      "methodology": "Análise fundamentalista de FIIs de Tijolo e Agronegócio baseada em relatórios oficiais e informe trimestral da CVM. Considera o P/VP, vacância, alavancagem estrutural de aquisições, diversificação e consistência de dividendos.",
+      "methodology": "Análise fundamentalista de FIIs de tijolo baseada em múltiplos de mercado, desconto patrimonial (P/VP), estrutura de capital, solidez dos ativos agrícolas e sustentabilidade da distribuição de rendimentos sob a ótica da CVM Res. 20/2021.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Manutenção de taxas de juros elevadas e dificuldades pontuais de inquilinos agrícolas exercendo pressão adicional sobre a cotação.",
-          "price": 55.0,
-          "dy": 15.0,
-          "total": 3.2
+          "prem": "Manutenção de pressões macroeconômicas, novos cortes de dividendos e estagnação do valor das terras.",
+          "price": 60.0,
+          "dy": 12.0,
+          "total": 15.0
         },
         {
           "name": "Base",
-          "prem": "Recuperação gradual da confiança no setor de terras e convergência parcial do P/VP para patamares históricos.",
-          "price": 75.0,
-          "dy": 14.0,
-          "total": 34.0
+          "prem": "Estabilização dos rendimentos pat incluindo patamar atual de R$ 0,85 e fechamento parcial do desconto do P/VP.",
+          "price": 85.5,
+          "dy": 15.0,
+          "total": 41.3488
         },
         {
           "name": "Otimista",
-          "prem": "Queda consistente na curva de juros macroeconômica e valorização expressiva das propriedades rurais da carteira.",
-          "price": 90.0,
-          "dy": 12.5,
-          "total": 60.1
+          "prem": "Recuperação forte do setor agro, valorização expressiva das fazendas e convergência do P/VP para perto de 0,90.",
+          "price": 95.0,
+          "dy": 14.0,
+          "total": 54.0
         }
       ],
       "bullTriggers": [
-        "Retomada da valorização das terras agrícolas no mercado primário e secundário",
-        "Alívio na taxa Selic gerando reprecificação dos FIIs de tijolo com desconto",
-        "Manutenção da adimplência dos contratos de arrendamento"
+        "Fechamento do desconto do P/VP em direção ao valor patrimonial",
+        "Valorização de longo prazo das terras agrícolas detidas pelo fundo",
+        "Estabilização ou retomada gradual dos patamares de distribuição de dividendos"
       ],
       "bearTriggers": [
-        "Quebra de safras ou inadimplência de arrendatários chave",
-        "Manutenção de taxas de juros em patamares restritivos por tempo prolongado",
-        "Pressão de liquidez em obrigações de aquisição de imóveis"
+        "Queda adicional no valor dos rendimentos mensais distribuídos",
+        "Aumento do custo de carregamento do passivo e obrigações",
+        "Eventos climáticos adversos afetando a rentabilidade dos arrendatários"
       ],
-      "profile": "Investidor com perfil arrojado, disposto a tolerar a volatilidade do setor de agronegócio em troca de um duplo potencial de ganho: elevado dividend yield corrente e forte desconto patrimonial (P/VP 0,63x).",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Fundo imobiliário de tijolo com foco em terras agrícolas, ideal para investidores com perfil arrojado que buscam exposição ao agronegócio brasileiro com margem de segurança via desconto patrimonial.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "TRBL11": {
       "ticker": "TRBL11",
-      "name": "TELLUS RIO BRAVO RENDA LOGISTICA FII",
+      "name": "TELLUS RIO BRAVO RENDA LOGISTICA FII DE RESP LTDA",
       "manager": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
       "category": "Tijolo",
       "segment": "Logística",
       "typeTag": "Logística",
-      "database": "2026-12-16",
-      "price": 42.22,
-      "vpc": 76.5308737110245,
-      "pvp": 0.5517,
-      "var30d": -1.6996,
-      "var12m": -34.0312,
+      "database": "2026-12-23",
+      "price": 42.61,
+      "vpc": 74.8901404208659,
+      "pvp": 0.569,
+      "var30d": 6.8188,
+      "var12m": -37.7956,
       "min52": 38.03,
       "max52": 87.99,
-      "pl": "R$ 592.279.472,49",
-      "marketCap": "R$ 250.000.000,00",
-      "liquidity": "R$ 585.820,72/dia",
-      "dy12m": 22.1696,
+      "pl": "R$ 579.581.686,61",
+      "marketCap": "R$ 495.321.436,20",
+      "liquidity": "R$ 581.663,72/dia",
+      "dy12m": 21.9667,
       "lastDiv": 0.44,
       "ffoYield": "N/D",
       "opMain": "Imóveis Logísticos",
       "opSub": "Galpões Logísticos",
-      "overallScore": 6.8,
+      "overallScore": 6.5,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
@@ -14504,36 +14567,40 @@
       "buyMin": 38.03,
       "buyMax": 45.0,
       "buyStatus": "Na zona de compra",
-      "targetPrice": 61.22,
-      "baseUpside": 45.0,
-      "baseDY": 12.5,
-      "baseTotalReturn": 57.5,
-      "summary": "O TRBL11 é um FII de tijolo focado no segmento logístico, administrado pela Rio Bravo. O fundo negociando com um expressivo desconto patrimonial (P/VP de 0,55x) e apresentou recente distribuição de dividendos elevada em decorrência da venda de ativos do portfólio. A vacância física reportada é de 0,0% e o fundo possui obrigações securitizadas em seu passivo.",
+      "targetPrice": 59.91,
+      "baseUpside": 40.6,
+      "baseDY": 12.4,
+      "baseTotalReturn": 53.0,
+      "summary": "O TRBL11 negocia com forte desconto patrimonial (P/VP de 0,57x) e apresentou dividend yield de 12m elevado devido a eventos de reciclagem de portfólio, com venda e compra de ativos logísticos recentes. O fundo possui vacância física reportada em zero e liquidez diária média de R$ 581,6 mil.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,55x"
+          "value": "0,57x"
         },
         {
-          "label": "Dividend Yield 12M",
-          "value": "22,17%"
+          "label": "Dividend Yield (12M)",
+          "value": "21,97%"
         },
         {
-          "label": "Liquidez Média Diária",
-          "value": "R$ 585.820,72"
+          "label": "Cotação Atual",
+          "value": "R$ 42,61"
         },
         {
-          "label": "Vacância Física",
-          "value": "0,00%"
+          "label": "Valor Patrimonial por Cota",
+          "value": "R$ 74,89"
         }
       ],
       "news": [
         {
-          "date": "02/12/2026",
+          "date": "2026-12-08",
+          "text": "TRBL11 conclui compra de imóveis por R$ 456,5 milhões."
+        },
+        {
+          "date": "2026-12-02",
           "text": "FII TRBL11 vende três imóveis por R$ 526,7 milhões e prepara expansão do portfólio."
         },
         {
-          "date": "01/12/2026",
+          "date": "2026-12-01",
           "text": "TRBL11 conclui venda de ativos e eleva dividendos."
         }
       ],
@@ -14541,81 +14608,80 @@
         {
           "name": "Qualidade da Carteira",
           "score": 7.0,
-          "detail": "Portfólio composto por imóveis voltados à logística com 5 edifícios amostrais, destacando-se a recente reciclagem de portfólio com alienação de ativos relevantes."
+          "detail": "Portfólio focado em galpões logísticos de padrão técnico adequado, recentemente reciclado com transações volumosas de compra e venda."
         },
         {
           "name": "Vacância / Crédito",
           "score": 8.0,
-          "detail": "Vacância física informada em 0,0%. O fundo possui obrigações de aquisição de imóveis e securitização de recebíveis."
+          "detail": "Vacância física informada em 0,0%, demonstrando absorção dos ativos pelo mercado logístico."
         },
         {
           "name": "Renda & Previsibilidade",
-          "score": 6.5,
-          "detail": "O DY de 12M está elevado em 22,17% impulsionado por eventos de ganho de capital (venda de ativos), o que exige cautela na projeção da renda recorrente futura."
+          "score": 6.0,
+          "detail": "DY de 12m elevado (21,97%) influenciado por distribuições extraordinárias oriundas de alienações; o patamar recorrente recente estabilizou em R$ 0,44/cota."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 6.0,
-          "detail": "Passivo total inclui obrigações por securitização de recebíveis de R$ 88,4 milhões e obrigações de aquisição de R$ 912 mil. Liquidez diária média em torno de R$ 585 mil."
+          "score": 6.5,
+          "detail": "Passivo total e obrigações por aquisição controlados em relação aos ativos totais (R$ 586,6M), com liquidez média diária de R$ 581,6 mil."
         },
         {
           "name": "Gestão & Governança",
           "score": 7.0,
-          "detail": "Sob a gestão da Rio Bravo Investimentos DTVM Ltda, demonstrando capacidade de execução na reciclagem de ativos por meio de vendas expressivas."
+          "detail": "Gestão sob responsabilidade da Rio Bravo Investimentos, com histórico ativo de reciclagem e reestruturação de portfólio."
         },
         {
           "name": "Valuation (P/VP)",
-          "score": 7.5,
-          "detail": "Negociado com um P/VP de 0,55x, oferecendo um desconto patrimonial expressivo em relação ao valor patrimonial por cota (R$ 76,53)."
+          "score": 8.5,
+          "detail": "Atrativo desconto patrimonial, negociando a um P/VP de 0,57x, o que proporciona margem de segurança na cotação atual."
         }
       ],
       "greenFlags": [
-        "Desconto patrimonial relevante com P/VP de 0,55x",
-        "Vacância física zerada no informe atual",
-        "Reciclagem bem-sucedida de portfólio com injeção de liquidez via venda de ativos"
+        "Desconto patrimonial expressivo (P/VP de 0,57x)",
+        "Vacância física zerada no relatório oficial",
+        "Reciclagem bem-sucedida de ativos com eventos de ganho de capital"
       ],
       "redFlags": [
-        "Presença de obrigações de securitização e aquisição no passivo total",
-        "Dividend Yield recente inflado por eventos não recorrentes (venda de imóveis)",
-        "Volatilidade histórica e queda no valor das cotas nos últimos 12 meses"
+        "Volatilidade histórica e cotação de mercado deprimida frente ao VP",
+        "Dependência de resultados não recorrentes para picos de dividendos"
       ],
-      "methodology": "A análise imobiliária de FIIs de Tijolo considera obrigatoriamente múltiplos de mercado como P/VP, cap rate implícito, vacância física, alavancagem estrutural (obrigações e CRIs), além de distinguir proventos recorrentes (FFO) de ganhos de capital extraordinários. Cenários de preço justo projetam a reprecificação gradual do ativo em direção ao valor patrimonial mediante a reálocação de caixa e estabilização de rendimentos.",
+      "methodology": "A análise imobiliária do TRBL11 baseia-se exclusivamente nos dados informados no informe trimestral/mensal e cotações de mercado, avaliando o P/VP, vacância, histórico de proventos e a capacidade de geração de renda recorrente.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Dificuldade na realocação dos recursos obtidos com as vendas e pressão macroeconômica.",
+          "prem": "Dificuldades na locação dos novos galpões adquiridos e manutenção de prêmio de desconto por aversão ao risco no setor.",
           "price": 38.0,
-          "dy": 9.5,
-          "total": 3.0
+          "dy": 10.5,
+          "total": -1.3
         },
         {
           "name": "Base",
-          "prem": "Manutenção da estabilidade operacional, alocação eficiente do caixa e convergência parcial do P/VP.",
-          "price": 55.0,
-          "dy": 11.0,
-          "total": 41.5
+          "prem": "Estabilização dos proventos recorrentes no patamar atual de R$ 0,44/cota e fechamento parcial do desconto patrimonial.",
+          "price": 50.0,
+          "dy": 12.0,
+          "total": 29.3
         },
         {
           "name": "Otimista",
-          "prem": "Reciclagem de portfólio altamente rentável, expansão acelerada e fechamento do desconto para o VP.",
-          "price": 70.0,
-          "dy": 12.0,
-          "total": 78.5
+          "prem": "Aceleração da valorização das cotas em direção ao valor patrimonial e novos ganhos de capital com a reciclagem do portfólio.",
+          "price": 62.0,
+          "dy": 13.5,
+          "total": 59.0
         }
       ],
       "bullTriggers": [
-        "Reinvestimento eficiente do capital obtido com a venda dos três imóveis",
-        "Fechamento do spread entre a cotação de mercado e o valor patrimonial (R$ 76,53)",
-        "Manutenção de distribuições atrativas com novos contratos de locação"
+        "Fechamento do gap entre cotação e valor patrimonial (VP de R$ 74,89)",
+        "Manutenção da vacância física zerada e novos contratos atípicos de longo prazo",
+        "Distribuição contínua de proventos atrativos acima da média do IFIX"
       ],
       "bearTriggers": [
-        "Demora excessiva na alocação do caixa gerando diluição do rendimento recorrente",
-        "Impacto desfavorável das obrigações de securitização e passivos do fundo",
-        "Deterioração do cenário macroeconômico com taxas de juros elevadas prolongadas"
+        "Eventuais vacâncias imprevistas nos galpões recém-adquiridos",
+        "Queda na liquidez diária do fundo na B3",
+        "Manutenção da aversão de mercado a FIIs alavancados ou em reestruturação"
       ],
-      "profile": "FII de tijolo do segmento logístico com gestão ativa, indicado para investidores com perfil arrojado que buscam assimetria positiva através de desconto patrimonial expressivo e potencial de ganho de capital com reciclagem de portfólio.",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Fundo de Tijolo do segmento Logístico com gestão ativa, focado em ganho de capital e renda por meio da reciclagem de ativos e exploração de galpões.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "VGIR11": {
       "ticker": "VGIR11",
@@ -14623,141 +14689,141 @@
       "manager": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
       "category": "Papel",
       "segment": "Multicategoria",
-      "typeTag": "Papel (CRIs)",
-      "database": "2026-12-16",
-      "price": 7.36,
+      "typeTag": "Recebíveis Imobiliários",
+      "database": "2026-12-23",
+      "price": 7.99,
       "vpc": 9.75182,
-      "pvp": 0.7547,
-      "var30d": -9.5823,
-      "var12m": -22.7702,
-      "min52": 7.18,
+      "pvp": 0.8193,
+      "var30d": -0.13,
+      "var12m": -17.8,
+      "min52": 7.04,
       "max52": 9.98,
       "pl": "R$ 1.424.753.448,94",
-      "marketCap": "R$ 1.076.618.536,00",
-      "liquidity": "R$ 5,56 mi/dia",
-      "dy12m": 19.9592,
+      "marketCap": "R$ 1.168.000.000,00",
+      "liquidity": "R$ 5,72 mi/dia",
+      "dy12m": 18.3855,
       "lastDiv": 0.1,
-      "ffoYield": "N/A",
-      "opMain": "CRIs indexados ao CDI",
-      "opSub": "Recebíveis Imobiliários",
-      "overallScore": 7.2,
+      "ffoYield": "N/D",
+      "opMain": "CRIs",
+      "opSub": "CDI+",
+      "overallScore": 8.0,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 7,18 - R$ 7,80",
-      "buyMin": 7.18,
-      "buyMax": 7.8,
-      "buyStatus": "Na Zona de Compra",
-      "targetPrice": 9.2,
-      "baseUpside": 25.0,
+      "buyZone": "R$ 7,50 - R$ 8,20",
+      "buyMin": 7.5,
+      "buyMax": 8.2,
+      "buyStatus": "Na zona de compra",
+      "targetPrice": 9.75,
+      "baseUpside": 22.03,
       "baseDY": 15.0,
-      "baseTotalReturn": 40.0,
-      "summary": "O VGIR11 é um fundo de papel focado em CRIs indexados ao CDI, gerido pela Valora Gestão e administrado pelo BTG Pactual. Negocia com um desconto patrimonial expressivo (P/VP de 0,75x) e apresenta um dividendo de 12 meses elevado impulsionado pelo patamar da taxa Selic. O fundo possui uma carteira diversificada com mais de 60 posições de CRIs e liquidez diária robusta na B3, embora passe por um momento de desvalorização na cotação que abre assimetria para o investidor focado em renda indexada à taxa básica de juros.",
+      "baseTotalReturn": 37.03,
+      "summary": "O VGIR11 é um Fundo de Papel (Recebíveis Imobiliários) focado em CRIs indexados predominantemente ao CDI. Negociado a um P/VP atrativo de 0,82x, o fundo oferece proteção importante em cenários de juros elevados (Selic em 13,75% ao ano), refletindo em um DY de 12 meses robusto de 18,39%. A carteira possui boa diversificação com 61 posições, lastreadas por alienações fiduciárias e cessações de recebíveis, com liquidez diária média expressiva de R$ 5,72 milhões.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,75x"
+          "value": "0,82x"
         },
         {
-          "label": "DY 12M",
-          "value": "19,96%"
+          "label": "Dividend Yield 12M",
+          "value": "18,39%"
         },
         {
-          "label": "Último Provento",
-          "value": "R$ 0,10"
+          "label": "Liquidez Média Diária",
+          "value": "R$ 5,72 mi/dia"
         },
         {
-          "label": "Liquidez Média",
-          "value": "R$ 5,56 mi/dia"
+          "label": "Número de Cotistas",
+          "value": "300.676"
         }
       ],
       "news": [
         {
-          "date": "25/11/2026",
-          "text": "VGIR11 lucra R$ 17 milhões e dividendos rendem 1,34% no mês."
+          "date": "10/12/2026",
+          "text": "VGIR11 distribui dividendos de R$ 0,10 por cota, entregando yield mensal atrativo."
         },
         {
-          "date": "10/12/2026",
-          "text": "VGIR11 distribui dividendos com yield mensal de 1,19%."
+          "date": "23/11/2026",
+          "text": "Divulgação de relatório gerencial destacando o perfil da carteira de CRIs e alocação de garantias."
         }
       ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
-          "score": 7.5,
-          "detail": "Portfólio com 61 posições em CRIs, com foco em taxas flutuantes atreladas ao CDI, oferecendo proteção contra a inflação e juros elevados."
+          "score": 8.0,
+          "detail": "Portfólio composto por 61 CRIs com garantias estruturadas em alienação fiduciária de imóveis e cotas, além de cessão fiduciária de recebíveis."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 7.0,
-          "detail": "Tratando-se de fundo de papel, o risco principal é de crédito. Não há inadicência alarmante reportada no período, com monitoramento contínuo das garantias."
+          "score": 8.0,
+          "detail": "Fundo de papel não possui vacância física/financeira imobiliária. Risco de crédito mitigado por garantias robustas (LTV monitorado e colaterais)."
         },
         {
           "name": "Renda & Previsibilidade",
-          "score": 8.0,
-          "detail": "Alto dividend yield recorrente impulsionado pelo CDI a 13,75% a.a., gerando proventos mensais consistentes na faixa de R$ 0,10 por cota."
+          "score": 8.5,
+          "detail": "Forte correlação com o CDI, beneficiando-se diretamente do patamar atual da Selic (13,75% a.a.) e garantindo proventos recorrentes elevados."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 7.5,
-          "detail": "Liquidez diária excelente superior a R$ 5,50 milhões por dia, facilitando a entrada e saída de investidores com grande volume."
+          "score": 8.0,
+          "detail": "Excelente liquidez secundária com média diária superior a R$ 5,72 milhões e expressivo volume de cotistas (mais de 300 mil)."
         },
         {
           "name": "Gestão & Governança",
-          "score": 7.0,
-          "detail": "Gestão ativa a cargo da Valora Gestão e administração do BTG Pactual, com histórico sólido no mercado de crédito estruturado."
+          "score": 8.0,
+          "detail": "Gestão sob responsabilidade da Valora Investimentos, com histórico sólido no mercado de capitais e administração fiduciária do BTG Pactual."
         },
         {
           "name": "Valuation (P/VP)",
           "score": 8.5,
-          "detail": "Forte desconto patrimonial com P/VP de 0,75x, permitindo a aquisição de ativos de crédito abaixo do valor contábil."
+          "detail": "Negociado com desconto patrimonial significativo, apresentando P/VP de 0,82x e cotação abaixo do valor patrimonial por cota (R$ 9,75)."
         }
       ],
       "greenFlags": [
-        "Desconto patrimonial acentuado (P/VP de 0,75x)",
-        "Exposição majoritária ao CDI, protegendo o rendimento em cenários de juros altos",
-        "Excelente liquidez média diária acima de R$ 5 milhões",
-        "Ampla diversificação de CRIs na carteira (mais de 60 ativos)"
+        "Desconto patrimonial atraente (P/VP de 0,82x)",
+        "Exposição majoritária ao CDI em cenário de juros de dois dígitos",
+        "Alta liquidez diária na B3 (média superior a R$ 5 mi/dia)"
       ],
       "redFlags": [
-        "Desvalorização recente da cota na B3 (-22,77% em 12 meses)",
-        "Sensibilidade a eventuais quedas futuras na taxa Selic, que reduzem o rendimento de curto prazo dos CRIs pós-fixados"
+        "Volatilidade na cotação em virtude de oscilações de mercado e reavaliação de spreads",
+        "Riscos inerentes ao crédito privado imobiliário (inadimplência ou reestruturação de emissores de CRIs)"
       ],
-      "methodology": "A análise imobiliária e de crédito do VGIR11 baseia-se em critérios estritamente voltados a fundos de recebíveis imobiliários (papel), avaliando o P/VP, o indexador predominante (CDI), a diversificação da carteira de CRIs, a liquidez em bolsa e a consistência da distribuição de proventos face ao cenário macroeconômico brasileiro.",
+      "methodology": "Análise fundamentalista baseada estritamente em critérios de crédito imobiliário, múltiplos patrimoniais (P/VP), histórico de distribuição de rendimentos e correlação macroeconômica (CDI/Selic), em conformidade com as diretrizes da CVM Res. 20/2021.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Queda acentuada na taxa Selic e eventos de estresse de crédito na carteira de CRIs.",
-          "price": 6.8,
+          "prem": "Aumento expressivo na inadimplência dos CRIs da carteira ou queda drástica e antecipada da Selic para patamares inferiores a 8% a.a.",
+          "price": 7.2,
           "dy": 12.0,
-          "total": 17.5
+          "total": 19.2
         },
         {
           "name": "Base",
-          "prem": "Manutenção de patamares elevados de juros e fechamento parcial do desconto do P/VP para 0,85x.",
-          "price": 8.29,
+          "prem": "Manutenção da taxa Selic em patamares contracionistas e absorção saudável dos recebíveis com manutenção do P/VP em direção ao patapé de 0,90x.",
+          "price": 8.75,
           "dy": 15.0,
-          "total": 29.5
+          "total": 23.75
         },
         {
           "name": "Otimista",
-          "prem": "Recuperação expressiva da cotação em direção ao valor patrimonial e alta resiliência dos dividendos.",
-          "price": 9.2,
-          "dy": 14.0,
-          "total": 40.0
+          "prem": "Convergência do preço da cota ao seu valor patrimonial (P/VP de 1,00x) impulsionada por spreads de crédito saudáveis e forte demanda por renda.",
+          "price": 9.75,
+          "dy": 16.5,
+          "total": 38.62
         }
       ],
       "bullTriggers": [
-        "Fechamento do desconto patrimonial (P/VP convergindo para 1,00x)",
-        "Manutenção da taxa Selic em patamares contracionistas por período prolongado",
-        "Ausência de inadimplência nos CRIs da carteira"
+        "Manutenção da taxa Selic elevada por período prolongado, elevando o carrego dos CRIs pós-fixados",
+        "Fechamento do desconto patrimonial com avanço do P/VP para perto de 1,00x",
+        "Recuperação da cotação rumo à máxima de 52 semanas (R$ 9,98)"
       ],
       "bearTriggers": [
-        "Flexibilização monetária agressiva (cortes profundos na Selic)",
-        "Problemas de crédito ou default em devedores relevantes da carteira"
+        "Eventos de crédito ou calote em séries específicas de CRIs da carteira",
+        "Corte abrupto e acentuado na taxa básica de juros (Selic), reduzindo a atratividade do DY nominal",
+        "Pressão vendedora no mercado secundário de FIIs"
       ],
-      "profile": "Investidor com perfil moderado/arrojado que busca fluxo de caixa mensal elevado atrelado à renda fixa pós-fixada (CDI), aceitando a volatilidade de preço da cota em troca de um desconto patrimonial atrativo.",
-      "reviewDate": "2026-12-16",
+      "profile": "Investidor com perfil arrojado/moderado que busca fluxo de caixa recorrente elevado indexado ao CDI, aceitando as volatilidades inerentes ao mercado secundário de FIIs de recebíveis imobiliários.",
+      "reviewDate": "2026-12-23",
       "reportDate": "2026-11-01"
     },
     "XPCI11": {
@@ -14765,135 +14831,141 @@
       "name": "XP CREDITO IMOBILIÁRIO FII",
       "manager": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
       "category": "Papel",
-      "segment": "Recebíveis Imobiliários",
-      "typeTag": "Papel",
-      "database": "2026-12-16",
-      "price": 71.53,
-      "vpc": 87.7117353958773,
-      "pvp": 0.8155,
-      "var30d": -7.66,
-      "var12m": -11.48,
-      "min52": 70.44,
+      "segment": "Outros",
+      "typeTag": "Papel (CRIs)",
+      "database": "2026-12-23",
+      "price": 74.8,
+      "vpc": 89.0771089005252,
+      "pvp": 0.8397,
+      "var30d": 4.1928,
+      "var12m": -8.6356,
+      "min52": 70.05,
       "max52": 88.0,
-      "pl": "R$ 763,23 mi",
-      "marketCap": "R$ 621,65 mi",
-      "liquidity": "R$ 1,65 mi/dia",
-      "dy12m": 14.763,
+      "pl": "R$ 775,11 mi",
+      "marketCap": "R$ 650,58 mi",
+      "liquidity": "R$ 1,75 mi/dia",
+      "dy12m": 14.1176,
       "lastDiv": 0.85,
       "ffoYield": "N/D",
-      "opMain": "Fundos de Papel (CRIs)",
-      "opSub": "CRIs / Recebíveis",
+      "opMain": "Papel",
+      "opSub": "CRIs",
       "overallScore": 7.5,
       "verdictPersonal": "Compra",
       "verdictEdu": "Perfil Atrativo",
       "verdictTone": "emerald",
-      "buyZone": "R$ 70,00 - R$ 75,00",
-      "buyMin": 70.44,
-      "buyMax": 75.0,
+      "buyZone": "R$ 70,00 - R$ 78,00",
+      "buyMin": 70.05,
+      "buyMax": 78.0,
       "buyStatus": "Na zona de compra",
-      "targetPrice": 83.33,
-      "baseUpside": 16.5,
-      "baseDY": 14.2,
-      "baseTotalReturn": 30.7,
-      "summary": "O XPCI11 é um FII de papel estruturado como fundo de recebíveis imobiliários gerido pela XP. Negocia atualmente com um desconto patrimonial relevante (P/VP de 0,82x), oferecendo um dividend yield atrativo de 14,76% nos últimos 12 meses. O fundo possui uma carteira diversificada de CRIs, totalizando mais de 55 posições, além de apresentar sólida liquidez média diária de R$ 1,65 milhão.",
+      "targetPrice": 85.0,
+      "baseUpside": 13.6364,
+      "baseDY": 14.1176,
+      "baseTotalReturn": 27.754,
+      "summary": "O XPCI11 é um Fundo de Papel gerido pela XP que investe predominantemente em Certificados de Recebíveis Imobiliários (CRIs). Negociado a um P/VP descontado de 0,84x e oferecendo um dividend yield anualizado atrativo de 14,12%, o fundo apresenta uma carteira diversificada com garantias reais estruturadas na forma de alienação fiduciária e LTV médio controlado em 50,87%.",
       "multiples": [
         {
           "label": "P/VP",
-          "value": "0,82x"
+          "value": "0,84x"
         },
         {
-          "label": "Dividend Yield (12M)",
-          "value": "14,76%"
-        },
-        {
-          "label": "Último Provento",
-          "value": "R$ 0,85/cota"
+          "label": "Dividend Yield 12M",
+          "value": "14,12%"
         },
         {
           "label": "Liquidez Média Diária",
-          "value": "R$ 1,65 mi/dia"
+          "value": "R$ 1,75 mi/dia"
+        },
+        {
+          "label": "Patrimônio Líquido",
+          "value": "R$ 775,11 mi"
         }
       ],
-      "news": [],
+      "news": [
+        {
+          "date": "23/12/2026",
+          "text": "Divulgação do Relatório Gerencial de dezembro contendo a atualização do portfólio de CRIs e LTV médio ponderado de 50,87%."
+        },
+        {
+          "date": "25/11/2026",
+          "text": "Publicação do Relatório Gerencial com detalhamento das alocações e rendimentos distribuídos aos cotistas."
+        }
+      ],
       "pillars": [
         {
           "name": "Qualidade da Carteira",
           "score": 7.5,
-          "detail": "Carteira com 55 posições em CRIs e ativos financeiros, evidenciando boa diversificação setorial e de devedores."
+          "detail": "Portfólio composto predominantemente por CRIs (R$ 692,5 mi) com boa diversificação em posições (55 ativos), respaldados por garantias de alienação fiduciária."
         },
         {
           "name": "Vacância / Crédito",
-          "score": 8.0,
-          "detail": "Foco em recebíveis imobiliários (CRIs). Passivo total de R$ 8,28 milhões frente a ativos de R$ 771,51 milhões, sem evidências de inadimplência informada."
+          "score": 7.5,
+          "detail": "Crédito estruturado com LTV médio de 50,87% e garantias robustas (alienação fiduciária de imóveis e cotas), sem registro explícito de inadimplência sistêmica nos informes."
         },
         {
           "name": "Renda & Previsibilidade",
           "score": 8.0,
-          "detail": "Histórico consistente de distribuição de rendimentos mensais, com patamares recentes entre R$ 0,82 e R$ 0,95 por cota, assegurando forte DY de 14,76% nos últimos 12 meses."
+          "detail": "Histórico de rendimentos consistentes e distribuição recorrente, entregando um DY de 14,12% nos últimos 12 meses."
         },
         {
           "name": "Alavancagem & Liquidez",
-          "score": 8.5,
-          "detail": "Liquidez diária robusta na B3 em torno de R$ 1,65 milhão/dia e ausência de obrigações de aquisição de imóveis ou securitização de recebíveis."
+          "score": 8.0,
+          "detail": "Liquidez diária saudável na faixa de R$ 1,75 milhão e ausência de obrigações financeiras estruturais relevantes no passivo total."
         },
         {
           "name": "Gestão & Governança",
-          "score": 7.5,
-          "detail": "Gestão exercida pela XP Investimentos, instituição de ampla capilaridade e estrutura no mercado de capitais brasileiro."
+          "score": 8.0,
+          "detail": "Gestão ativa a cargo da XP Investimentos, com histórico consolidado no mercado de capitais e transparência na prestação de contas."
         },
         {
           "name": "Valuation (P/VP)",
-          "score": 8.5,
-          "detail": "Negociado com significativo desconto patrimonial (P/VP de 0,82x), com cotação atual (R$ 71,53) abaixo do valor patrimonial por cota (R$ 87,71)."
+          "score": 8.0,
+          "detail": "Negociado com significativo desconto patrimonial (P/VP de 0,84x), o que proporciona margem de segurança para o investidor."
         }
       ],
       "greenFlags": [
-        "Desconto patrimonial expressivo com P/VP de 0,82x",
-        "Dividend Yield de 12 meses elevado em 14,76%",
-        "Liquidez diária saudável de R$ 1,65 mi/dia",
-        "Carteira pulverizada com 55 posições"
+        "Desconto patrimonial relevante com P/VP em 0,84x",
+        "Dividend Yield de 12M atrativo em 14,12%",
+        "LTV médio controlado em 50,87% com boas garantias (alienação fiduciária)"
       ],
       "redFlags": [
-        "Variação negativa da cotação nos últimos 12 meses (-11,48%) em virtude do ambiente macroeconômico de taxas elevadas",
-        "Flutuação nos rendimentos mensais observada ao longo do ano"
+        "Volatilidade da cota no mercado secundário refletindo o cenário macroeconômico de juros elevados",
+        "Marcação a mercado dos ativos indexados da carteira de crédito"
       ],
-      "methodology": "A análise fundamenta-se estritamente em critérios imobiliários e de crédito para FIIs listados, sem utilização de múltiplos de ações (P/L ou EBITDA). O valuation considera o desconto/ágio patrimonial (P/VP), a capacidade de geração de fluxo de caixa via CRIs, a diversificação da carteira de recebíveis, o perfil de risco de crédito e a liquidez na B3.",
+      "methodology": "A análise segue os critérios da CVM Res. 20/2021 e da Lei 11.033/2004, avaliando o fundo sob a ótica de crédito imobiliário, garantias (LTV), desconto patrimonial (P/VP) e consistência de dividendos, sem utilizar indicadores de ações.",
       "scenarios": [
         {
           "name": "Pessimista",
-          "prem": "Manutenção de taxas de juros elevadas por período prolongado, gerando estresse em devedores e marcação a mercado negativa nos CRIs.",
-          "price": 65.0,
-          "dy": 12.5,
-          "total": 5.0
+          "prem": "Aumento da inadimplência nos CRIs e forte impacto da Selic alta sobre os spreads de crédito.",
+          "price": 68.0,
+          "dy": 12.0,
+          "total": 3.5
         },
         {
           "name": "Base",
-          "prem": "Convergência gradual da inflação, manutenção da adimplência na carteira de CRIs e fechamento parcial do desconto do P/VP em direção a 0,95x.",
-          "price": 80.0,
+          "prem": "Manutenção da adimplência da carteira, convergência gradual do P/VP para 0,95x e distribuição estável de proventos.",
+          "price": 85.0,
           "dy": 13.5,
-          "total": 25.5
+          "total": 24.5
         },
         {
           "name": "Otimista",
-          "prem": "Queda mais acentuada da taxa Selic e IPCA controlado, impulsionando a valorização dos títulos de renda fixa privada e reprecificação da cota rumo ao valor patrimonial.",
-          "price": 87.71,
-          "dy": 14.0,
-          "total": 36.5
+          "prem": "Queda consistente da taxa de juros, forte reprecificação da cota rumo ao valor patrimonial e ganhos de capital adicionais.",
+          "price": 92.0,
+          "dy": 14.5,
+          "total": 36.8
         }
       ],
       "bullTriggers": [
-        "Aceleração na reprecificação dos ativos de crédito privado com eventual queda da taxa Selic",
-        "Manutenção da alta distribuição de dividendos mensais",
-        "Recuperação do P/VP em direção ao valor justo de mercado"
+        "Redução da taxa Selic, gerando atratividade adicional para FIIs de papel",
+        "Fechamento do desconto do P/VP em direção ao valor patrimonial unitário (R$ 89,08)"
       ],
       "bearTriggers": [
-        "Eventuais episódios de default ou reestruturação de CRIs na carteira",
-        "Elevação adicional da Selic ou abertura dos spreads de crédito",
-        "Pressão vendedora contínua no mercado secundário de FIIs"
+        "Manutenção prolongada de juros em patamares elevados (Selic a 13,75%) pressionando o mercado secundário",
+        "Eventos de crédito ou reestruturação em devedores específicos da carteira de CRIs"
       ],
-      "profile": "Indicado para investidores de perfil moderado a arrojado que buscam fluxo de renda recorrente isento de IR através de fundos de papel bem diversificados, aceitando a volatilidade de curto prazo em troca de um desconto atrativo sobre o valor patrimonial.",
-      "reviewDate": "2026-12-16",
-      "reportDate": "2026-10-01"
+      "profile": "Fundo imobiliário de papel (CRIs) voltado para investidores que buscam alta geração de renda mensal recorrente, aceitam volatilidade de mercado e desejam comprar ativos com desconto patrimonial significativo.",
+      "reviewDate": "2026-12-23",
+      "reportDate": "2026-11-01"
     },
     "AFHI11": {
       "ticker": "AFHI11",
@@ -26985,16 +27057,16 @@
       "reportDate": "2026-11-01"
     }
   },
-  "updated_at_brt": "23/12/2026 às 19h15 (BRT)",
+  "updated_at_brt": "23/12/2026 às 20h21 (BRT)",
   "schedule": "Diária, a cada hora, das 10h37 às 18h37 (BRT)",
   "last_run": {
-    "preset": "top15",
-    "started_at_brt": "23/12/2026 às 19h11 (BRT)",
-    "tickers_requested": 15,
-    "finished_at_brt": "23/12/2026 às 19h15 (BRT)",
+    "preset": "lote",
+    "started_at_brt": "23/12/2026 às 20h19 (BRT)",
+    "tickers_requested": 14,
+    "finished_at_brt": "23/12/2026 às 20h21 (BRT)",
     "stocks_total": 76,
     "fiis_total": 97,
-    "successes": 15
+    "successes": 14
   },
   "initial_coverage": {
     "updated_at": "2026-12-16T20:22:23-03:00",
